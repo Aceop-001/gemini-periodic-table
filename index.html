@@ -130,6 +130,9 @@ h1{font-size:3.2vw;gap:6px}
 }
 @media(max-width:759px){#grid:before{content:'';grid-area:1/3/4/13;background:radial-gradient(ellipse,#ffc5dd55,transparent 68%)}}</style><style>
 .art{cursor:pointer;touch-action:manipulation;outline-offset:2px}
+.art,#hero{-webkit-user-select:none;user-select:none}
+.art{-webkit-tap-highlight-color:transparent}
+.art:focus:not(:focus-visible){outline:none}
 .art:focus-visible{outline:2px dashed var(--pink);border-radius:45%}
 .art .aura{transform-origin:89px 116px}
 .tail{transform-origin:121px 119px;animation:swish 3s ease-in-out infinite}

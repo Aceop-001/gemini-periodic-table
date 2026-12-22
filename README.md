@@ -1,20 +1,36 @@
-# Gemini Periodic Table
+# [![Gemini Periodic Table — an interactive field guide with a calico kitten and five unlocked elements](assets/field-guide.png)](https://gemini-periodic-table.vercel.app/)
 
-Explore Gemini models through the periodic table. Pick an element to compare models, try a task-specific prompt, or download a reusable `SKILL.md` file.
+<p align="center">
+  <strong><a href="https://gemini-periodic-table.vercel.app/">Open the table</a></strong> &nbsp; · &nbsp;
+  <a href="https://gemini-periodic-table.vercel.app/#skills">Browse skills</a> &nbsp; · &nbsp;
+  <a href="https://gemini-periodic-table.vercel.app/#reviews">Read reviews</a> &nbsp; · &nbsp;
+  <a href="#quick-start">Run locally</a> &nbsp; · &nbsp;
+  <a href="CONTRIBUTING.md">Contribute</a>
+</p>
 
-[Live website](https://gemini-periodic-table.vercel.app/) · [Screenshots](#screenshots) · [Quick start](#quick-start) · [Model workflows](#model-workflows) · [Community reviews](#community-reviews) · [Skills directory](#skills-directory) · [Legal & credits](https://gemini-periodic-table.vercel.app/#legal)
+What do Hydrogen, Helium, Carbon, Neon and Argon have in common? On this table, each opens a Gemini model profile with a release history, a comparison and a practical task to try.
 
-[![Gemini Periodic Table in the Day theme, showing five unlocked elements and the color-coded element families](assets/Gemini-Day-4K.png)](assets/Gemini-Day-4K.png)
+**Start with Carbon.** Open **Compare** to see how it differs from nearby releases. Then choose **Try a skill** to turn a bug report into a reproducible test. Copy the prompt or download the [Regression tracker](skills/regression-tracker/SKILL.md) workflow.
 
-[Download the full-resolution preview (3840 × 2160)](https://raw.githubusercontent.com/Aceop-001/gemini-periodic-table/main/assets/Gemini-Day-4K.png)
+Pick any locked element to save your guess for the next model. The prediction stays in your browser. The kitten keeps you company while you decide.
 
 ## Screenshots
 
-| Rose | Blue Moon |
-| --- | --- |
+| Day | Night |
+| :---: | :---: |
+| [![Day garden with pink gingham and a calico kitten](assets/day.jpg)](assets/day.jpg) | [![Night table with violet tiles and a sleepy kitten](assets/night.jpg)](assets/night.jpg) |
+| **Rose** | **Blue Moon** |
 | [![Rose table with red blossoms and the calico kitten](assets/rose.jpg)](assets/rose.jpg) | [![Blue Moon table with a headphone-wearing kitten](assets/blue-moon.jpg)](assets/blue-moon.jpg) |
 | **Skills directory** | **Community reviews** |
 | [![Day theme showing Gemini and design resources](assets/skills.jpg)](assets/skills.jpg) | [![Night theme showing the review wall](assets/reviews.jpg)](assets/reviews.jpg) |
+
+<p align="center"><a href="https://raw.githubusercontent.com/Aceop-001/gemini-periodic-table/main/assets/Gemini-Day-4K.png">Download the Day artwork in 4K</a> &nbsp; · &nbsp; 3840 × 2160</p>
+
+## Meet the calico
+
+Switch themes to change the kitten’s outfit and expression. Click the kitten for a shower of hearts, or use **Tab** to focus it and press **Enter** or **Space**. The table also follows your device’s reduced-motion setting.
+
+The pink record pauses or resumes the [four-track playlist](#music-credits). The button beside it skips to the next song. If your browser blocks autoplay, click the record to start listening.
 
 ## Quick start
 
@@ -29,8 +45,6 @@ node server.cjs
 ```
 
 Open [the table](http://127.0.0.1:4182/#table), [reviews](http://127.0.0.1:4182/#reviews), or [skills](http://127.0.0.1:4182/#skills). On Windows, `start.cmd` launches the same server and opens the table.
-
-The pink record pauses or resumes the four-track loop. The button beside it skips to the next song. If your browser blocks autoplay, click the record or interact with the page to start playback.
 
 ## Model workflows
 
@@ -60,10 +74,19 @@ The directory links to external repositories. Check each project's prerequisites
 
 ## How it works
 
-- [`index.html`](index.html) contains the interface, CSS, JavaScript, SVG artwork, model data, reviews, and skill guides. The app uses hash routes, so each view can be bookmarked.
-- [`server.cjs`](server.cjs) serves the app locally on port `4182`. Vercel runs [`build.cjs`](build.cjs) to copy the page and audio into `dist/`.
-- The app stores your theme and prediction in browser local storage. Day, Blue Moon, Rose, and Night are available offline. External links and third-party downloads require a connection.
-- The interface respects the system's reduced-motion preference.
+The interface uses HTML, CSS, JavaScript and inline SVG. The downloaded project works offline, including the kitten, music and model profiles. Following source links or installing third-party skills requires a connection.
+
+| If you want to… | Start here |
+| --- | --- |
+| Change the kitten, orbits or theme colors | [`index.html`](index.html) · SVG artwork, animation rules and `scenes` |
+| Update a model comparison | [`index.html`](index.html) · `library` entries and their Google sources |
+| Edit a downloadable workflow | [`skills/`](skills/) and its matching profile in `library` |
+| Curate the review wall or skill directory | [`index.html`](index.html) · `posts`, `catalog` and `notes` |
+| Check what gets published | [`build.cjs`](build.cjs) and [`vercel.json`](vercel.json) |
+
+**Local state.** The theme and prediction live in browser storage. Clearing site data resets both. Each view has its own bookmarkable address.
+
+**Deployment.** Run `node build.cjs` to prepare the static site in `dist/`. The build copies the page and playlist. The screenshot gallery and contributor documentation stay in the repository.
 
 ## Music credits
 
