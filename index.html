@@ -356,8 +356,83 @@ footer,.credits{flex-wrap:wrap}
 <button class="pill" id="nextSong" type="button" aria-label="Next song">
   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.6Q4 4 6.3 5.4L15 10.7Q17 12 15 13.3L6.3 18.6Q4 20 4 17.4Z"/><rect x="17" y="5" width="3.6" height="14" rx="1.8"/></svg>
 </button></div></header><section id=shelf><div class=top><div class="cuddle"></div><div class="heading"><h2>Skills <svg viewBox="0 0 96 76"><use href="#bowtie"/></svg></h2><p>Copy a command, then run it in your project folder.</p></div><input type=search class=pill id=skillQuery aria-label="Search skills" placeholder="Search GitHub skills"></div><div id=filters></div><div id=repoList></div><dialog id=manual><form method="dialog"><button aria-label="Close">×</button></form><label>Copy this command<textarea readonly></textarea></label></dialog></section><section id=reviews aria-label="Gemini reviews from X and Reddit"></section>
+<style>
+.phoneViews{display:none}
+@media(pointer:coarse){
+ button,a,.art{touch-action:manipulation}
+ #search,#skillQuery{font-size:16px}
+ .cell:hover:not(:focus-visible){transform:none;box-shadow:0 2px var(--edge)}
+ dialog{overscroll-behavior:contain;overflow-wrap:anywhere}
+ body:has(dialog[open]){overflow:hidden}
+}
+@media(max-width:759px){
+ main{padding-inline:3vw}
+ header{padding:12px 0;gap:10px}
+ header .tools,.reading header .tools,.catalogue header .tools{gap:9px 6px;width:100%}
+ header .tools .find{order:5;flex-basis:100%}
+ #skillsNav,#route,#random,#theme,#music,#nextSong{min-width:42px;min-height:42px}
+ #skillsNav,#route{padding-inline:9px}
+ #search,#skillQuery{font-size:16px}
+ #mobile #hero{height:auto;min-height:110px;padding:6px 0;gap:0;justify-content:space-evenly}
+ #mobile #hero .art{width:32%;height:106px}
+ #mobile #hero .stats{font-size:clamp(18px,5.65cqw,30px);justify-content:center}
+ #mobile .names{display:none}
+ .bar{margin:0 0 6px;gap:4px}
+ .tabs{justify-content:center;width:100%}
+ .tabs button,#filters button,#legend button{min-height:40px}
+ #pick{min-height:40px;margin:auto;font-size:clamp(12px,3.4vw,15px)}
+ #pick:before{width:20px;height:20px}
+ #mobile #hero>div{min-width:0}
+ #mobile .stats{white-space:nowrap}
+ .bar .tabs{background:color-mix(in srgb,var(--paper) 56%,transparent);border:1px solid var(--line);border-radius:26px;padding:3px;gap:0}
+ .bar .tabs button{flex:1;padding:0 4px;white-space:nowrap}
+ .bar .tabs span{margin-left:3px}
+ .phoneViews{display:flex;align-items:center;gap:4px;margin:0 0 8px;color:var(--muted)}
+ .phoneViews button{font-size:13px;font-weight:600;border-radius:20px;min-height:38px;padding:0 15px}
+ .phoneViews [aria-pressed=true]{background:var(--paper);box-shadow:0 2px var(--line);color:var(--pink)}
+ #layoutHint{font-size:12px;margin-left:auto;padding-right:4px}
+ .scroll{overscroll-behavior-x:contain;padding:8px}
+ #grid.compact{min-width:0;grid-template-columns:repeat(6,minmax(0,1fr));grid-template-rows:none;grid-auto-rows:clamp(55px,15vw,76px);gap:7px 5px;padding:3px 1px 5px}
+ #grid.compact:before,#grid.compact :is(.range,.series,.dim){display:none}
+ #grid.compact .cell{grid-area:auto!important;order:var(--number);min-width:0}
+ #grid.compact .cell b{margin-top:19%}
+ #grid.compact.noMatches:after{content:"No matches. Try another symbol or filter.";grid-column:1/-1;text-align:center;align-self:center;font-size:14px;color:var(--muted)}
+ #grid.compact .open strong{font-size:clamp(9px,2.4vw,12px)}
+ #grid.compact .open .gem{height:49%;top:20%}
+ #legend{gap:2px;margin:14px 0}
+ footer{justify-content:center;gap:6px 12px;text-align:center;padding-bottom:calc(18px + env(safe-area-inset-bottom))}
+ .credits{width:100%;justify-content:center}
+ #modal.reader #close{width:40px;height:40px}
+ .reader nav{padding:0 14px;justify-content:space-around;gap:6px}
+ .reader nav button{font-size:14px}
+ .skillbuttons{flex-wrap:wrap}
+ .skillbuttons button{min-height:42px}
+ .booklet button{min-height:40px}
+ .reading main{height:max(100dvh,760px)}
+ .reading #reviews{touch-action:pan-y pinch-zoom}
+ .arc{will-change:transform}
+}
+@media(prefers-reduced-motion:reduce){
+ .reading #reviews{overflow-y:auto;touch-action:auto;padding:8px}
+ #reviews .arc{position:relative;transform:none!important;width:min(100%,650px);height:auto;margin:0 auto 10px;padding:12px;will-change:auto}
+ #reviews .arc span{display:block}
+}
+@media(min-width:530px) and (max-width:759px){#grid.compact{grid-template-columns:repeat(8,minmax(0,1fr))}}
+@media(max-width:365px){
+ #grid.compact{grid-template-columns:repeat(5,minmax(0,1fr))}
+ #skillsNav,#route{padding-inline:5px}
+ header .tools{column-gap:4px}
+ .tabs button{font-size:13px;padding-inline:6px}
+ h1,.reading h1{font-size:6.5vw}
+}
+</style>
 <div id=mobile></div><div class=bar><div class=tabs><button>All <span>118</span></button><button>Unlocked <span>5</span></button><button>Locked <span>113</span></button></div><button id=pick>Which element is next? →</button></div>
-<div class=scroll><div id=grid><div id=hero>
+<div class="phoneViews" role="group" aria-label="Element layout">
+  <button id="compactView" aria-pressed="true">Grid</button>
+  <button id="classicView" aria-pressed="false">Table</button>
+  <span id="layoutHint">Atomic number order</span>
+</div>
+<div class=scroll><div id=grid class="compact"><div id=hero>
 <svg class=art viewBox="0 0 180 160"><defs><linearGradient id="orb"><stop stop-color="#ef7ab3"/><stop offset="1" stop-color="#9073e8"/></linearGradient></defs><g fill="none" stroke="url(#orb)" stroke-width="3">
 <ellipse cx="90" cy="80" rx="78" ry="31" transform="rotate(-32 90 80)"/><ellipse cx="90" cy="80" rx="78" ry="31" transform="rotate(32 90 80)"/><circle fill="#ffabd4" cx="24" cy="38" r="8"/><circle fill="#ffd984" cx="146" cy="127" r="7"/><circle fill="#c9afff" cx="132" cy="26" r="6"/></g><g class="kitty" stroke="#733c50" stroke-width="3.3" stroke-linejoin="round" stroke-linecap="round" fill="#fff9ee">
 <path class="tail" d="M117 123Q145 135 151 111C156 96 137 95 137 109Q137 119 117 112Z" fill="#ffbe90"/>
@@ -494,7 +569,7 @@ let c=j+1+(i>6?3:i===0&&j?16:i>0&&i<3&&j>1?10:0)
 if(s.includes('-')){add(grid,'div','range',s).style.gridArea=r+' / 3';n+=15;return}
 let f=i>6?i+1:c===18?7:c===17?6:[1,6,7,8,15,16,34].includes(n)?5:[5,14,32,33,51,52].includes(n)?4:c<3?c-1:c<=12?2:3
 let name=models[s],el=add(grid,'button','cell'+(name?' open':''),'<small>'+n+'</small>'+(name?'<svg class=gem><use href="#star"/></svg><strong>'+name+'</strong>':'<svg class=lock><use href="#pad"/></svg><b>'+s+'</b>'))
-el.style.gridArea=r+' / '+c;paint(el,f)
+el.style.gridArea=r+' / '+c;el.style.setProperty('--number',n);paint(el,f)
 let t={el,s,f,n,name};tiles.push(t);el.title=(name||s)+' · '+n+' · '+families[f]+(name?' · Unlocked':' · Locked');el.setAttribute('aria-label',el.title)
 el.onclick=()=>detail(t)
 if(name)add($('.names'),'button','',name).onclick=el.onclick
@@ -510,6 +585,7 @@ tabs.forEach((b,i)=>b.setAttribute('aria-pressed',i===mode));legend.forEach((b,i
 $('#count').textContent=visible.length+' of 118 highlighted'
 pick.textContent=marked?'Your pick: '+marked+' →':'Which element is next? →'
 $('#random').disabled=!visible.length
+grid.classList.toggle('noMatches',!visible.length)
 }
 const library=[["Ar","13 Oct","Visual reasoning","Google combined visual perception with multi-step reasoning. Its teams used repeated visual reviews in Antigravity to refine detailed 3D scenes.","Earlier Gemini models","Argon improved spatial reasoning and visual coding. Give it a design reference and ask it to find layout issues before writing code.","Carbon","Move to Carbon when a visual fix turns into a long debugging task across multiple components.","Layout detective","Review a screenshot against a design reference and prioritize visible fixes.",["Ask for both images and their viewport sizes. Identify the reference and the current result.","Compare hierarchy, alignment, spacing, type and contrast. Separate observed differences from guesses.","Return the three most noticeable fixes with a likely CSS property and a visual check for each. Do not claim a pixel measurement without a scale."]],["C","28 Oct","Long debugging sessions","Google built Carbon on Argon and trained it to avoid shortcuts under pressure. Its engineers tested whether it could keep investigating a problem through repeated dead ends.","Argon","Argon is a good starting point for visual design. Carbon is the better fit for tracing a stubborn regression across files.","Hydrogen","Once the cause is clear, hand the small implementation and test runs to Hydrogen.","Regression tracker","Isolate the cause of a software regression and design a reproducible check.",["Collect expected behavior, observed behavior and the smallest reproducible example.","Trace the data flow and rank two likely causes. For each, propose one check that would rule it out.","Use available local tests to verify the leading explanation. Keep tests intact. Report the smallest proposed patch, supporting evidence and remaining uncertainty."]],["H","12 Nov","Fast implementation","Google designed Hydrogen for rapid execution. Its Antigravity Orchestrator can delegate implementation work to Hydrogen while another model handles planning.","Carbon","Carbon can investigate a difficult bug. Hydrogen is useful for the short edit, test and repeat cycle once the plan is settled.","Helium","For many independent edits, Helium is the efficiency upgrade. Google reports lower latency and cost on its tests.","Patch sprint","Turn one clearly scoped change into a small patch with a focused test.",["Restate the requested behavior and one acceptance criterion. Check the relevant files for existing conventions.","Make only the smallest requested change. Avoid unrelated refactoring and new dependencies.","Run the closest relevant test if available. Report changed files, test results and any manual check still needed."]],["Ne","18 Nov","Complex instructions","Google focused on following multi-step instructions and adapting to mid-task corrections. It evaluated Neon on tasks including dense charts and spreadsheet modeling.","Hydrogen","Use Hydrogen for a clear implementation task. Choose Neon when you need to reconcile several constraints or adjust a plan after feedback.","Helium","Neon can coordinate a plan. Helium can handle the repeated, independent checks within that plan.","Chart fact-checker","Check a written summary against a chart or spreadsheet for unsupported claims.",["Request the chart or table and the draft. Note units, date range, filters and missing labels.","Map each quantitative claim to a visible value or formula. Check denominators, rounding and percentage points.","Return a compact claim, evidence and correction table. Mark unreadable data as unknown. End with a corrected two-sentence summary."]],["He","18 Dec","High-volume work","Google optimized Helium for speed and parallel tasks. At default thinking, Google reports it matched Hydrogen’s best intelligence score with over 40% fewer output tokens.","Hydrogen","Use Helium for many small jobs, such as extracting actions from a batch of notes. Its efficiency matters most when the work repeats.","Neon","Choose Neon when the separate results need a single plan that accounts for changing instructions.","Inbox to actions","Turn a batch of notes or messages into a deduplicated task list.",["Read each provided item separately. Extract explicit actions, owners, due dates and a short source reference.","Merge duplicate actions and flag conflicting dates. Leave missing fields unassigned.","Return a table grouped by owner, followed by open questions. Keep source references and do not send messages or create calendar events."]]]
 const order=library.map(d=>tiles.find(t=>t.s===d[0]))
@@ -523,7 +599,7 @@ art.setAttribute('role','button')
 art.setAttribute('tabindex','0')
 art.setAttribute('aria-label','Pet the kitten')
 document.addEventListener('pointermove',e=>{
-  if(motion.matches)return
+  if(motion.matches||e.pointerType==='touch')return
   const area=(modal.querySelector('.art')||art).getBoundingClientRect()
   wantX=Math.tanh((e.clientX-area.left-area.width/2)/100)*4
   wantY=Math.tanh((e.clientY-area.top-area.height*.45)/95)*3.3
@@ -574,15 +650,24 @@ const x=Math.cos(a)*78,y=Math.sin(a)*31
 dot.setAttribute('cx',90+x*Math.cos(angle)-y*Math.sin(angle));dot.setAttribute('cy',80+x*Math.sin(angle)+y*Math.cos(angle))
 dot.style.visibility=(j>=5)===(y>=0)?'visible':'hidden'
 }))
-if(!document.body.classList.contains('paused'))frame=requestAnimationFrame(draw)
+if(orbits.length&&!document.body.classList.contains('paused'))frame=requestAnimationFrame(draw)
 }
+const offscreenArt=new WeakSet()
+const artVisibility=new IntersectionObserver(entries=>{
+ for(const entry of entries){
+  if(entry.isIntersecting)offscreenArt.delete(entry.target)
+  else offscreenArt.add(entry.target)
+ }
+ syncMotion()
+},{rootMargin:'64px'})
+artVisibility.observe(art)
 function syncMotion(){
 cancelAnimationFrame(frame);last=0
 const stop=motion.matches
 document.body.classList.toggle('paused',stop)
 
 
-orbits=[...document.querySelectorAll('.art')].filter(a=>!modal.open||modal.contains(a)).map(a=>[...a.querySelectorAll('.dot')])
+orbits=[...document.querySelectorAll('.art')].filter(a=>!offscreenArt.has(a)&&a.getClientRects().length&&(!modal.open||modal.contains(a))).map(a=>[...a.querySelectorAll('.dot')])
 draw(0)
 }
 
@@ -631,12 +716,12 @@ if(!modal.open)modal.showModal()
 }
 tabs.forEach((b,i)=>b.onclick=()=>{mode=i;category=-1;search.value='';update()})
 search.placeholder='Search'
-search.oninput=()=>{update();if(visible.length)visible[0].el.scrollIntoView({inline:'center',block:'nearest'})}
+search.oninput=()=>{update();if(visible.length&&!(mq.matches&&grid.classList.contains('compact')))visible[0].el.scrollIntoView({inline:'center',block:'nearest'})}
 search.onkeydown=e=>{if(e.key==='Enter'&&visible.length)detail(visible.find(t=>t.s.toLowerCase()===search.value.toLowerCase())||visible[0])}
 $('#close').onclick=()=>modal.close()
 modal.onclick=e=>{if(e.target===modal)modal.close()}
 $('#random').onclick=()=>detail(visible[Math.floor(Math.random()*visible.length)])
-pick.onclick=()=>{if(marked)detail(tiles.find(t=>t.s===marked));else{tabs[2].click();pick.textContent='Choose a locked element below';tiles.find(t=>!t.name).el.focus()}}
+pick.onclick=()=>{if(marked)detail(tiles.find(t=>t.s===marked));else{search.value='';category=-1;tabs[2].click();pick.textContent='Choose a locked element below';tiles.find(t=>!t.name).el.focus()}}
 const scenes=['day','blue','rose','night'],labels=['Day','Blue Moon','Rose','Night']
 const paintFX=['#ff82b1','#65d8ff','#eb2148','#bd99ff']
 const iconPaths={
@@ -706,7 +791,20 @@ switcher.onclick=async()=>{
  finally{shifting=false}
 }
 let mq=matchMedia('(max-width:759px)')
-function resize(){(mq.matches?$('#mobile'):grid).prepend(hero)}
+function setLayout(compact){
+ grid.classList.toggle('compact',compact)
+ $('#compactView').setAttribute('aria-pressed',compact)
+ $('#classicView').setAttribute('aria-pressed',!compact)
+ $('#layoutHint').textContent=compact?'Atomic number order':'Swipe sideways to explore'
+ grid.parentElement.scrollLeft=0
+}
+$('#compactView').onclick=()=>setLayout(true)
+$('#classicView').onclick=()=>setLayout(false)
+function resize(){
+ (mq.matches?$('#mobile'):grid).prepend(hero)
+ const pickHost=mq.matches?hero.querySelector('.stats').parentElement:$('.bar')
+ pickHost.append(pick)
+}
 mq.onchange=resize;resize();update()
 const posts=[["The first time I asked Helium a question In gemini chat it hallucinated on a basic question even after web search.","GeminiAI","https://www.reddit.com/r/GeminiAI/comments/1yp5yrg/helium_is_unbelievably_fast_it_finished_a_task/"],["After lots of testing, Gemini 3 is a mixed bag – but a useful addition.","@hrishioa","https://x.com/hrishioa/status/1991691037035884754"],["I like better how gemini 3 pro talks, but yeah, gemini pro 2.5 kept way better track of the details.","GeminiAI","https://www.reddit.com/r/GeminiAI/comments/1pi1x16/gemini_3_pro_feels_dumber_and_more_annoying_than/"],["And I made more tests and Gemini 3 seems not capable at all to read the audio content and just make everything up.","Bard","https://www.reddit.com/r/Bard/comments/1p1i2vk/is_gemini3_a_let_down_for_noncoders/"],["Things like picking the right skill or MCP tool based on the prompt failed consistently on Hydrogen (on my experience).","GeminiAI","https://www.reddit.com/r/GeminiAI/comments/1yo3286/with_helium_out_what_are_the_use_cases_for/"],["Argon was great, though at some moment I questioned it's decisions and overconfidence.","GeminiAI","https://www.reddit.com/r/GeminiAI/comments/1xcbqfu/1_week_later_thoughts_on_gemini_4_argon/"],["For me carbon was good quality but slow.","GeminiAI","https://www.reddit.com/r/GeminiAI/comments/1ycl0ny/gemini_4_neons_benchmarks_when_i_saw_them_at/"],["Got terrible results for instruction following, reverted to 2.5 for now.","Bard","https://www.reddit.com/r/Bard/comments/1pp7zib/gemini_30_flash_is_fucking_amazing/"],["I feel Gemini is lazy, it tried to answer without using Internet until explicitly asked.","GeminiAI","https://www.reddit.com/r/GeminiAI/comments/1pn5ylb/g3_pro_or_chatgpt_52_which_one_feels_smarter_to/"],["Overall, for quick sites and prototypes, I'm reaching for Helium first now.","GeminiAI","https://www.reddit.com/r/GeminiAI/comments/1ypfsjd/helium_is_scary_good_crazy_fast/"],["I hit the limit in around 4–6 prompts with Argon.","GeminiAI","https://www.reddit.com/r/GeminiAI/comments/1xp4u4z/gemini_4_argon_looks_impressive_on_benchmarks_but/"],["Gemini 3.5 seems worse than the old free tier from a chatbot perspective.","GeminiAI","https://www.reddit.com/r/GeminiAI/comments/1ti22ud/is_35_flash_good_or_bad/"],["Gemini 2.5 Flash Lite seems very dumb right now, can't follow a schema (unless you set a 5k sys prompt).","Bard","https://www.reddit.com/r/Bard/comments/1lebwu8"],["Claude is really good for writing drafts but I still prefer Gemini for research and deep dives","GeminiAI","https://www.reddit.com/r/GeminiAI/comments/1ujj31x/35_flash_is_the_best_fast_model/"],["Sometimes Gemini 3 might be a little too instruction following.","@emollick","https://x.com/emollick/status/1991394644039766069"],["2.5 Pro was genuinely great. 3.0 Pro was very solid for a while. 3.1 Pro is a regression so sharp it's impressive.","GeminiAI","https://www.reddit.com/r/GeminiAI/comments/1swe1gp/genuine_question_to_longtime_gemini_subscribers/"],["What I don’t like that much is that Carbon is much slower than Argon, but uses less tokens generally.","GeminiAI","https://www.reddit.com/r/GeminiAI/comments/1xhu2sn/gemini_4_carbon_annonced/"],["gemini 3.0 has been consistently worse in all of my chats","Bard","https://www.reddit.com/r/Bard/comments/1p4u7lk/about_3_pro/"],["I hit rate limit in 3.1 with one message","Bard","https://www.reddit.com/r/Bard/comments/1rpnbdw/gemini_3_pro_gone_on_ai_studio/"],["Coding for prod stuff with Gemini CLI using 3.1 Pro has been great though!","Bard","https://www.reddit.com/r/Bard/comments/1r93jns/gemini_31_pro_sucks_at_vibecoding/"],["I like Argon's writing style and literate approach to philosophical and social issues.","GoogleGeminiAI","https://www.reddit.com/r/GoogleGeminiAI/comments/1x5nuyn/out_of_gemini_4_argon_usage_after_10_messages/"],["Havent used argon cause it drained my limit quickly.","GeminiAI","https://www.reddit.com/r/GeminiAI/comments/1y05tog/how_does_the_new_neon_model_feel_to_use_in_coding/"],["Gemini 3 Pro is even worse than 2.5 at RP for some reason.","Bard","https://www.reddit.com/r/Bard/comments/1p0y9dx/gemini_3_pro_is_trash_at_rp/"],["I have no issues with creative writing with Gemini pro in that regard.","GeminiAI","https://www.reddit.com/r/GeminiAI/comments/1ryp826/gemini_piss_me_off_creative_writing/"],["I have been using Gemini models since a few months. 3.5 Flash worked pretty good for my properly documented codebase.","GeminiAI","https://www.reddit.com/r/GeminiAI/comments/1v5htdr/gemini_36_flash_has_been_really_good/"],["I never faced these problems with 2.5 pro that model had excellent memory and a strong context window.","GeminiAI","https://www.reddit.com/r/GeminiAI/comments/1s1rwn6/gemini_31_pro_is_sht/"],["Gemini struggles with hallucinations and instruction-following.","GeminiAI","https://www.reddit.com/r/GeminiAI/comments/1oaqy5z"],["Gemini 2.5 Pro used to be a great model, with a huge context window and it never said you were out of credits.","GeminiAI","https://www.reddit.com/r/GeminiAI/comments/1s1rwn6/gemini_31_pro_is_sht/"],["In Antigravity, 3.5 flash is highly poor.","GeminiAI","https://www.reddit.com/r/GeminiAI/comments/1ti22ud/is_35_flash_good_or_bad/"],["Neon just blasted through the same task with no complaints where Astra failed miserably.","GeminiAI","https://www.reddit.com/r/GeminiAI/comments/1yo7xrr/neon_is_impressive_and_i_am_not_easily_impressed/"],["I just tried flash 3.5, and to be fair, I didn’t hit any limits (I’m a free user).","GeminiAI","https://www.reddit.com/r/GeminiAI/comments/1tj1xxn/is_usage_limit_the_only_problem_with_35/"],["I've been using 3.6 flash now for a bit and actually really enjoy the changes over 3.5.","GeminiAI","https://www.reddit.com/r/GeminiAI/comments/1v5ttnb/36_flash_review_after_a_few_days/"],["argon really is that guy. neon has lots of drift and mistakes honestly. i havent bothered w carbon as i only have pro sub","GeminiAI","https://www.reddit.com/r/GeminiAI/comments/1ybf85v/is_gemini_4_that_much_better_or_just_hype/"],["I tried it out in 3D-Modeling in Blender and the speed is insane, way better than Neon AND lower usage.","GeminiAI","https://www.reddit.com/r/GeminiAI/comments/1yo0jov/what_do_yall_think_about_gemini_helium/"],["I got google workplace with the gemini expanded access addon and it has been terrible lately","GeminiAI","https://www.reddit.com/r/GeminiAI/comments/1ubumtf/guys_seriously_what_happened_to_gemini_is_it_the/"],["Argon, is barely useful on Pro plan (my experience).","GeminiAI","https://www.reddit.com/r/GeminiAI/comments/1xp4u4z/gemini_4_argon_looks_impressive_on_benchmarks_but/"],["I'm pretty decided after a couple of weeks of intense experimentation - Gemini 3 is not a good model.","Bard","https://www.reddit.com/r/Bard/comments/1p8zudk/gemini_3_pro_it_just_doesnt_work/"],["One of the most striking thing about gemini-3-pro is how much better it is with several iterations.","@htihle","https://x.com/htihle/status/1991137526480810470"],["In my experience, Gemini 2.5 Flash-Lite is better suited for the tasks it's designed for.","Bard","https://www.reddit.com/r/Bard/comments/1qsw48h/the_gemini_25_flashlight_is_faster_and_more/"],["Gemini is unusable for me until hallucinations are dealt with.","GeminiAI","https://www.reddit.com/r/GeminiAI/comments/1oaqy5z"],["I always thought Gemini 2.5 was the smartest AI around and constantly told people to use it over chatGPT etc.","GeminiAI","https://www.reddit.com/r/GeminiAI/comments/1pi1x16/gemini_3_pro_feels_dumber_and_more_annoying_than/"],["Gemini 3 Pro did surprisingly well, but it did miss a few. 23 out of 33.","GeminiAI","https://www.reddit.com/r/GeminiAI/comments/1pn5ylb/g3_pro_or_chatgpt_52_which_one_feels_smarter_to/"],["I was tired of chat gpt business lack of context/memory and Gemini pro is much better.","GeminiAI","https://www.reddit.com/r/GeminiAI/comments/1nr3vb6/its_gemini_pro_worth_it/"],["But I have noticed that 3.6 flash is a really really good model for code implementations.","GeminiAI","https://www.reddit.com/r/GeminiAI/comments/1v5htdr/gemini_36_flash_has_been_really_good/"],["If there's one weakness that Gemini genuinely has, it is a hallucination issue.","GeminiAI","https://www.reddit.com/r/GeminiAI/comments/1ujj31x/35_flash_is_the_best_fast_model/"],["For creative writing Gemini 2.5 pro has taken a few steps backwards.","Bard","https://www.reddit.com/r/Bard/comments/1kvu4bi/creative_writing_gemini_25_pro_was_perfect_for_my/"],["3.6 has been much better and erased the mistakes of 3.5","GeminiAI","https://www.reddit.com/r/GeminiAI/comments/1v5htdr/gemini_36_flash_has_been_really_good/"],["I think it is quite good at coding, but it is not as good as Claude at UI (neon vs opus).","GeminiAI","https://www.reddit.com/r/GeminiAI/comments/1ypi0u6/whats_your_take_on_gemini_for_coding/"],["I've been using Gemini 3.0 Deep Think for a couple of days now, and it's giving me super accurate results.","Bard","https://www.reddit.com/r/Bard/comments/1p37vxk/gemini_30_deep_think/"],["2.5 pro is better in instruction following and much better creative writting","Bard","https://www.reddit.com/r/Bard/comments/1pod0wu/at_what_is_gemini_25_pro_better_than_30_pro/"],["Argon is a big step up : less sycophantic, which is good cause 3.8 was too much of a yes man.","GeminiAI","https://www.reddit.com/r/GeminiAI/comments/1xcbqfu/1_week_later_thoughts_on_gemini_4_argon/"],["The 2.5 version of the model had such a distinct rhythm that felt a bit more raw in a good way.","GeminiAI","https://www.reddit.com/r/GeminiAI/comments/1ypv4u5/creative_writing/"],["Yes, Argon eats up tokens/credits FAST...","GoogleGeminiAI","https://www.reddit.com/r/GoogleGeminiAI/comments/1x5nuyn/out_of_gemini_4_argon_usage_after_10_messages/"],["Gemini 3 comes out, it's... not great, but, in the end, it's not completely unusable.","Bard","https://www.reddit.com/r/Bard/comments/1qql952/gemini_3_pro_in_app_is_a_catastrophe/"],["I also use Kilocode, but Gemini 2.5 Pro is by far the worst model — it’s even weaker than GPT-5-Nano or Qwen3-Coder-480B.","GeminiAI","https://www.reddit.com/r/GeminiAI/comments/1oaqy5z"],["Writing is Gemini3’s greatest weakness.","Bard","https://www.reddit.com/r/Bard/comments/1p8zudk/gemini_3_pro_it_just_doesnt_work/"],["Over 1000 of my C++ and C# coding threads on Gemini 1.5 Pro just vanished.","GeminiAI","https://www.reddit.com/r/GeminiAI/comments/1sfbumw/is_anyone_elses_gemini_advanced_wiping_out/"],["Helium is pretty good, but the rates seem exceedingly low in AI Studio.","GeminiAI","https://www.reddit.com/r/GeminiAI/comments/1ypv4u5/creative_writing/"],["I replaced them with 3.6 flash in Antigravity and it just implements so fast and runs the proper tests.","GeminiAI","https://www.reddit.com/r/GeminiAI/comments/1v5htdr/gemini_36_flash_has_been_really_good/"],["I still use Gemini 2.5 Pro for my QBASIC 64 Phoenix Edition coding.","Bard","https://www.reddit.com/r/Bard/comments/1pod0wu/at_what_is_gemini_25_pro_better_than_30_pro/"],["So far, I can say that 3.1 is unbelievably dumb, 3.8 is just dumb, but Argon genuinely surprised me.","GeminiAI","https://www.reddit.com/r/GeminiAI/comments/1xcbqfu/1_week_later_thoughts_on_gemini_4_argon/"],["3.0 was able to rewrite locale files on its own without errors","Bard","https://www.reddit.com/r/Bard/comments/1r93jns/gemini_31_pro_sucks_at_vibecoding/"],["Also I prefer to use 2.5 flash over 2.5 pro for translation of long text.","Bard","https://www.reddit.com/r/Bard/comments/1pp177o/gemini_30_flash_is_insane_benchmarks_are_in/"],["Gemini 2.5 was bad and everytime u have to correct it.","GoogleGeminiAI","https://www.reddit.com/r/GoogleGeminiAI/comments/1p0r8wx/how_are_you_all_feeling_about_gemini_3_im/"],["I’ve had really good luck with Neon and like the cadence and output I get from it.","GeminiAI","https://www.reddit.com/r/GeminiAI/comments/1ycl0ny/gemini_4_neons_benchmarks_when_i_saw_them_at/"],["I think 3.1 pro was not made for coding.","Bard","https://www.reddit.com/r/Bard/comments/1raa4uc/31_pro_performance/"],["Today Gemini’s hallucinating very hard at images","GeminiAI","https://www.reddit.com/r/GeminiAI/comments/1pdr66f/what_happen_to_gemini_3_pro/"],["I haven't tried Helium yet, but Hydrogen worked fine for me on coding tasks.","GeminiAI","https://www.reddit.com/r/GeminiAI/comments/1yo3286/with_helium_out_what_are_the_use_cases_for/"],["My experience with Gemini Pro 2.5 has revealed several instances of unreliable behavior.","GeminiAI","https://www.reddit.com/r/GeminiAI/comments/1nr3vb6/its_gemini_pro_worth_it/"],["Writing skills : 3.8 flash was fun, but Argon is downright hilarious.","GeminiAI","https://www.reddit.com/r/GeminiAI/comments/1xcbqfu/1_week_later_thoughts_on_gemini_4_argon/"],["Neon isn't bad at writing though. it's very, very intelligent","GeminiAI","https://www.reddit.com/r/GeminiAI/comments/1ypv4u5/creative_writing/"],["And still unuseable for creative tasks, but that's how Gemini is.","Bard","https://www.reddit.com/r/Bard/comments/1pp7zib/gemini_30_flash_is_fucking_amazing/"],["Chatgpt responses have been nerfed for a long time and it hallucinates way more than Gemini.","GeminiAI","https://www.reddit.com/r/GeminiAI/comments/1ujj31x/35_flash_is_the_best_fast_model/"],["I can tell what ChatGPT-5.1 is doing and what tools it is using, I can’t with Gemini 3.","@emollick","https://x.com/emollick/status/1993022071836717206"],["I think Gemini 2.5 Pro is better at analyzing videos.","Bard","https://www.reddit.com/r/Bard/comments/1qp3k23/gemini_25_pro_vs_3_pro/"],["I find Gemini 3.0 Pro (on AI Studio) the most intelligent AI model when it comes to conversation.","Bard","https://www.reddit.com/r/Bard/comments/1pccgkr/extremely_impressed_by_gemini_30_pro_please_dont/"],["Neon is faster but less creative but can make a game in antigravity quickly and competently.","GeminiAI","https://www.reddit.com/r/GeminiAI/comments/1ybf85v/is_gemini_4_that_much_better_or_just_hype/"],["Personally, I preferred Hydrogen though... hopefully Helium improves over time.","GeminiAI","https://www.reddit.com/r/GeminiAI/comments/1ynxvtt/anyone_else_on_gemini_4_hydrogen_high_noticing/"],["I think argon 4 is the first usable model for the agentic coding task but, the reality is that opus 5.5 is just too good.","GeminiAI","https://www.reddit.com/r/GeminiAI/comments/1xcbqfu/1_week_later_thoughts_on_gemini_4_argon/"],["There's one thing, Argon really impressed me with: Writing poems or song texts in German.","GeminiAI","https://www.reddit.com/r/GeminiAI/comments/1xcbqfu/1_week_later_thoughts_on_gemini_4_argon/"],["Gemini 2.5 flash with thinking off was the best balance speed-cost with one-shot extraction.","Bard","https://www.reddit.com/r/Bard/comments/1lebwu8"],["Agree, Pro 3.1 directly via AI Studio (where it is just the raw API) is still really good.","GeminiAI","https://www.reddit.com/r/GeminiAI/comments/1ueyjss/31_pro_is_really_good/"],["Then Pro 2.5 comes for me, it is again excellent at understanding nuances.","Bard","https://www.reddit.com/r/Bard/comments/1owrfry"],["I have to admit since 3.0 that frontend is where it excels.","Bard","https://www.reddit.com/r/Bard/comments/1raa4uc/31_pro_performance/"],["NO, even on paid tiers this new Gemini Flash model performs extremely bad!","GeminiAI","https://www.reddit.com/r/GeminiAI/comments/1tykr8h/am_i_the_only_one_feeling_that_gemini_is/"],["The new 3.5 flash is great and compensates for all the quota limits we've got.","GeminiAI","https://www.reddit.com/r/GeminiAI/comments/1tiehbf/i_love_35_flash_and_hate_31_flashlite/"],["In my experience, 2.5 could handle up to 250,000 at its upper limits. 3.0 could barely do 210,000.","GeminiAI","https://www.reddit.com/r/GeminiAI/comments/1pi1x16/gemini_3_pro_feels_dumber_and_more_annoying_than/"],["Gemini 3.5 Flash handles more complex and creative stuff a little better than Flash-Lite.","GeminiAI","https://www.reddit.com/r/GeminiAI/comments/1u69ait/does_gemini_feel_more_useful_for_quick_answers/"],["Neon has actually been so good that I haven't even bothered with Carbon yet.","GeminiAI","https://www.reddit.com/r/GeminiAI/comments/1yknccy/gemini_neon_has_been_invaluable_as_a_reviewer_to/"],["I tried Gemini 3 Flash and it was a real pain.","Bard","https://www.reddit.com/r/Bard/comments/1pwlkun/gemini_3_pro_and_flash_are_good_but_still_not_top/"],["Best features for me is the Gemini 2.5 Pro, the NotebookLM Pro and the 2tb Storage that can be shared with family.","GeminiAI","https://www.reddit.com/r/GeminiAI/comments/1nr3vb6/its_gemini_pro_worth_it/"],["It's not, pro 3.1 is a better model at everything, including code","GeminiAI","https://www.reddit.com/r/GeminiAI/comments/1ssonw8/gemini_3_pro_is_broken_for_everydayacademic_use/"],["Did a v1 in argon, and my v2 in Neon, and neon is amazing.","GeminiAI","https://www.reddit.com/r/GeminiAI/comments/1ypi0u6/whats_your_take_on_gemini_for_coding/"],["Not perfect, and this is just a first impression, but the jump from Hydrogen surprised me.","GeminiAI","https://www.reddit.com/r/GeminiAI/comments/1ypfsjd/helium_is_scary_good_crazy_fast/"],["So I switched to Gemini 3.0 Flash since this model worked way better before.","Bard","https://www.reddit.com/r/Bard/comments/1tja9ci/is_gemini_35_flash_better_or_is_gemini_3_flash/"],["Gemini 2.5 Flash lite is so bad, just use Deepseek v3.2 at this point, considering it is better BY A MILE.","SillyTavernAI","https://www.reddit.com/r/SillyTavernAI/comments/1yjo43u/a_question_about_gemini_25/"],["ATM I pref Neon over Opus 5.5 as well in coding.","GeminiAI","https://www.reddit.com/r/GeminiAI/comments/1ybf85v/is_gemini_4_that_much_better_or_just_hype/"],["The quality of pictures and text is crap on Gemini.","Bard","https://www.reddit.com/r/Bard/comments/1pqjtov/what_the_hell_is_happening_with_this_tool/"],["While Gemini is like a very smart but grumpy RP partner.","Bard","https://www.reddit.com/r/Bard/comments/1owrfry"],["Essentially, Hydrogen is much better as just a chatbot rather than for coding.","GeminiAI","https://www.reddit.com/r/GeminiAI/comments/1xwxs1b/hydrogen_review/"],["I think Pro 3.1 and Flash 3.5 are great and they work really well for me.","GeminiAI","https://www.reddit.com/r/GeminiAI/comments/1ueyjss/31_pro_is_really_good/"],["Neon is best but I find hydrogen and older flash is much capable.","GeminiAI","https://www.reddit.com/r/GeminiAI/comments/1ycqz51/i_thought_gemini_4_neon_was_just_propaganda_and/"]]
 const route=$('#route'),reviews=$('#reviews')
@@ -732,7 +830,7 @@ for(let i=0;i<10;i++){
   a.onblur=()=>lane.focus=null
   a.onclick=e=>{
    if(dragged){e.preventDefault();dragged=false;return}
-   if(lastTouch&&!a.classList.contains('chosen')){
+   if(lastTouch&&!motion.matches&&!a.classList.contains('chosen')){
     e.preventDefault();clearChoice();a.classList.add('chosen');lane.chosen=a
    }
   }
@@ -745,7 +843,7 @@ document.addEventListener('pointerdown',e=>{
  dragged=false;lastTouch=e.pointerType==='touch'
  const tile=e.target.closest('.arc')
  if(!tile?.classList.contains('chosen'))clearChoice()
- if(tile)drag={x:e.clientX,lane:lanes.find(l=>l.items.includes(tile))}
+ if(tile&&!motion.matches)drag={x:e.clientX,lane:lanes.find(l=>l.items.includes(tile))}
 })
 document.addEventListener('pointermove',e=>{
  if(!drag||e.clientX-drag.x<4)return
@@ -756,6 +854,10 @@ let step,w,h,pitch
 function measure(){
  w=reviews.clientWidth;h=reviews.clientHeight
  if(!w)return
+ if(motion.matches){
+  for(const lane of lanes)for(const a of lane.items)a.hidden=false
+  return
+ }
  step=Math.min(400,Math.max(270,w*.245))
  pitch=h/10
  reviews.style.setProperty('--width',step-12+'px')
@@ -765,6 +867,8 @@ function measure(){
 function paintRows(dt){
  if(!w)return
  lanes.forEach((lane,i)=>{
+  const active=lane.chosen||lane.focus||lane.hover
+  const activeHeight=active?.offsetHeight||0
   if(!lane.hover&&!lane.focus&&!lane.chosen&&drag?.lane!==lane)lane.offset+=dt*lane.speed/1000/step
   const count=lane.items.length
   lane.items.forEach((a,j)=>{
@@ -775,7 +879,7 @@ function paintRows(dt){
    const y=4+i*pitch
    const open=lane.hover===a||lane.focus===a||lane.chosen===a
    const left=open?Math.max(0,Math.min(w-step+12,x)):x
-   const top=open?Math.min(y,h-a.offsetHeight-6):y
+   const top=open?Math.max(0,Math.min(y,h-activeHeight-6)):y
    a.style.transform='translate3d('+left+'px,'+top+'px,0)'
   })
  })
@@ -800,6 +904,7 @@ const query=$('#skillQuery'),results=$('#repoList')
 const mascot=art.cloneNode(true)
 mascot.querySelectorAll('defs,.dot,:scope>g:first-of-type').forEach(n=>n.remove())
 $('.cuddle').append(mascot)
+artVisibility.observe(mascot)
 const choices={
  'Leonxlnx/taste-skill':'design-taste-frontend',
  'anthropics/skills':'frontend-design',
@@ -929,7 +1034,7 @@ function changePage(){
  route.href=on?'#table':'#reviews';route.textContent=on?'← Table':'Reviews'
  skillLink.href=skills?'#table':'#skills';skillLink.textContent=skills?'← Table':'Skills'
  document.title=(on?'Reviews · ':skills?'Skills · ':legal?'Legal & credits · ':'')+'Gemini periodic table'
- window.scrollTo(0,0);restart()
+ window.scrollTo(0,0);restart();syncMotion()
 }
 addEventListener('hashchange',changePage);changePage()
 
