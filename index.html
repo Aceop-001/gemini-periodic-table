@@ -306,6 +306,11 @@ body[data-look=rose] .happy .eyes{display:none!important}
 .eyes .lash{display:none}
 body[data-look=rose] .lash{display:block}
 @media(prefers-reduced-motion:reduce){.wall{overflow:auto;mask:none}.noteTile[aria-hidden]{display:none}}
+footer,.credits{flex-wrap:wrap}
+.credits{display:flex;align-items:center;gap:4px 16px}
+.credits a{display:inline-flex;gap:6px;align-items:center;color:var(--pink);font-weight:650;text-decoration:none;min-height:36px}
+.credits a:hover{text-decoration:underline;text-underline-offset:4px}
+.credits svg{width:16px;height:16px;fill:currentColor}
 </style><main><header><h1><a id="home" href="#table" aria-label="Gemini periodic table home"><svg><use href="#star"/></svg>Gemini periodic table<svg class="bow" viewBox="0 0 96 76" aria-hidden="true"><use href="#bowtie"/></svg></a></h1>
 <div class=tools><a class=pill id=skillsNav href="#skills">Skills</a><a class=pill id=route href="#reviews">Reviews</a><div class=find><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg><input type=search id=search placeholder="Search elements" aria-label="Search elements"></div>
 <button class=pill id=random><svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.8" transform="rotate(-12)"><rect x="3" y="3" width="18" height="18" rx="4"/><path stroke-width="3" stroke-linecap="round" d="M8 8h0m8 0h0m-4 4h0m-4 4h0m8 0h0"/></svg>Surprise me</button>
@@ -344,7 +349,20 @@ body[data-look=rose] .lash{display:block}
 <path d="M57 108c-8 13 12 24 18 12 4-10-8-12-11-12m57 0c8 13-12 24-18 12-4-10 8-12 11-12"/>
 </g></svg>
 <svg class="garden" viewBox="0 0 80 140" aria-hidden="true"><g class="sprig"><use href="#stem"/></g></svg><svg class="garden left" viewBox="0 0 80 140" aria-hidden="true"><g class="sprig"><use href="#stem"/></g></svg><div><div class=stats><em>5 unlocked</em><i></i>113 locked</div><div class=names></div></div></div></div></div>
-<div id=legend></div><footer><b>@aceop_xyz</b><span>Fan project · December 2026</span><span id=count aria-live=polite></span></footer></main>
+<div id=legend></div>
+<footer>
+  <div class="credits">
+    <a href="https://x.com/aceop_xyz" target="_blank" rel="noopener noreferrer" aria-label="@aceop_xyz on X">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 2H22l-7.2 8.25L23.3 22h-6.65l-5.22-6.82L5.46 22H2.3l7.66-8.76L1.8 2h6.82l4.72 6.24ZM17.56 20h1.85L7.61 3.9H5.63Z"/></svg>
+      @aceop_xyz
+    </a>
+    <a href="https://github.com/Aceop-001/gemini-periodic-table" target="_blank" rel="noopener noreferrer" aria-label="Gemini periodic table repository on GitHub">
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.39v-1.49c-2.23.48-2.7-.95-2.7-.95-.36-.92-.89-1.17-.89-1.17-.73-.49.05-.48.05-.48.8.05 1.23.82 1.23.82.72 1.23 1.88.88 2.34.67.07-.52.28-.88.51-1.08-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.35-1.02.08-2.12 0 0 .67-.22 2.2.82a7.66 7.66 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.43 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.74.54 1.49v2.19c0 .22.15.46.55.38A8 8 0 0 0 8 0Z"/></svg>
+      GitHub
+    </a>
+  </div>
+  <span>Fan project · December 2026</span><span id=count aria-live=polite></span>
+</footer></main>
 <dialog id=modal><button id=close aria-label=Close>×</button><div id=info></div><button class=pill id=action></button></dialog>
 <script>
 const $=s=>document.querySelector(s),grid=$('#grid'),modal=$('#modal'),search=$('#search'),pick=$('#pick'),hero=$('#hero')
