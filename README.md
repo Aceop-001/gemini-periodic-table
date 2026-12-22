@@ -30,7 +30,7 @@ node server.cjs
 
 Open [the table](http://127.0.0.1:4182/#table), [reviews](http://127.0.0.1:4182/#reviews), or [skills](http://127.0.0.1:4182/#skills). On Windows, `start.cmd` launches the same server and opens the table.
 
-The pink record pauses or resumes the two-track playlist. The button beside it skips to the next song. If your browser blocks autoplay, click the record or interact with the page to start playback.
+The pink record pauses or resumes the four-track loop. The button beside it skips to the next song. If your browser blocks autoplay, click the record or interact with the page to start playback.
 
 ## Model workflows
 
@@ -64,6 +64,19 @@ The directory links to external repositories. Check each project's prerequisites
 - [`server.cjs`](server.cjs) serves the app locally on port `4182`. Vercel runs [`build.cjs`](build.cjs) to copy the page and audio into `dist/`.
 - The app stores your theme and prediction in browser local storage. Day, Blue Moon, Rose, and Night are available offline. External links and third-party downloads require a connection.
 - The interface respects the system's reduced-motion preference.
+
+## Music credits
+
+These unofficial edits are listed in playback order. Each link opens the editor’s YouTube upload.
+
+| Track | Artist | Editor |
+| --- | --- | --- |
+| Cupid | FIFTY FIFTY | [EveCity](https://youtu.be/RoHkRfQ-CQk) |
+| NOT CUTE ANYMORE | ILLIT | [wr1te](https://youtu.be/8xL2HtngE9Y) |
+| Safari | Serena | [Siutezy](https://youtu.be/8_8dYq_J7RI) |
+| Parano | Frozy ft. DDB | [HanEditx](https://youtu.be/IlwQet8uZYQ) |
+
+This repository grants no license to reuse the audio. Do not redistribute these files or include them in another deployment without permission or a legal basis for doing so. See [Legal & credits](https://gemini-periodic-table.vercel.app/#legal) for corrections and removal requests.
 
 ## Contributing
 

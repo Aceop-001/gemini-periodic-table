@@ -1,5 +1,5 @@
 const http=require('node:http'),fs=require('node:fs')
-const tracks=new Set(['/assets/cupid.mp3','/assets/not-cute-anymore.mp3'])
+const tracks=new Set(['/assets/cupid.mp3','/assets/not-cute-anymore.mp3','/assets/safari.mp3','/assets/parano.mp3'])
 http.createServer((req,res)=>{
   const path=req.url.split('?')[0]
   const music=tracks.has(path)

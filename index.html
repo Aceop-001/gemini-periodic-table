@@ -406,14 +406,23 @@ footer,.credits{flex-wrap:wrap}
   <p>Gemini Periodic Table is an independent, non-commercial fan project by <a href="https://x.com/aceop_xyz">@aceop_xyz</a>. It explores model names through chemistry and illustration. It has no paid placements or sponsored recommendations.</p>
   <h3>Independence</h3>
   <p>Google and the other brands shown here have no affiliation with this project and do not endorse it. The table is a fan interpretation. Locked elements and visitor predictions do not indicate planned releases.</p>
-  <h3>Music &amp; artwork</h3>
-  <p>The playlist features edits of “Cupid” by FIFTY FIFTY and “NOT CUTE ANYMORE” by ILLIT. Rights to the compositions, recordings, and edits remain with their respective owners. This project grants no license to reuse them.</p>
+  <h3>Music &amp; edit credits</h3>
+  <p>The playlist features unofficial edits. Each editor’s name links to their YouTube upload.</p>
+  <ul>
+    <li><strong>Cupid</strong> — FIFTY FIFTY · Edit by <a href="https://youtu.be/RoHkRfQ-CQk">EveCity</a></li>
+    <li><strong>NOT CUTE ANYMORE</strong> — ILLIT · Sped-up edit by <a href="https://youtu.be/8xL2HtngE9Y">wr1te</a></li>
+    <li><strong>Safari</strong> — Serena · Slowed edit by <a href="https://youtu.be/8_8dYq_J7RI">Siutezy</a></li>
+    <li><strong>Parano</strong> — Frozy ft. DDB · Edit by <a href="https://youtu.be/IlwQet8uZYQ">HanEditx</a></li>
+  </ul>
+  <p>Rights to the music, recordings, and edits remain with their respective owners. This project grants no license to reuse the audio. Do not copy, redistribute, remix, or use these files commercially unless you have permission or applicable law allows it.</p>
+  <p>For a missing credit or a removal request, <a href="#rightsContact" onclick="event.preventDefault();document.getElementById('rightsContact').focus()">contact the project creator</a>.</p>
+  <h3>Artwork &amp; brands</h3>
   <p>Brand names and logos belong to their respective owners. The review icons come from <a href="https://simpleicons.org/">Simple Icons</a>.</p>
   <h3>Community posts &amp; external links</h3>
   <p>Review excerpts reflect the views of their authors. Follow each tile to the original post for context. External repositories have their own licenses and terms.</p>
   <h3>Privacy</h3>
   <p>Your theme and element prediction are stored in this browser. Clear site data to remove them. Vercel hosts the site and may process request data under its <a href="https://vercel.com/legal/privacy-policy">privacy policy</a>.</p>
-  <h3>Corrections &amp; removal requests</h3>
+  <h3 id="rightsContact" tabindex="-1">Corrections &amp; removal requests</h3>
   <p>Contact <a href="https://x.com/aceop_xyz">@aceop_xyz on X</a> or <a href="https://github.com/Aceop-001/gemini-periodic-table/issues/new">open a GitHub issue</a> with the page link and the material in question. GitHub issues are public. Keep personal details private.</p>
 </section></main>
 <audio id="playlist" preload="auto" src="assets/cupid.mp3"></audio>
@@ -424,7 +433,9 @@ footer,.credits{flex-wrap:wrap}
   const next=document.getElementById('nextSong')
   const tracks=[
     ['assets/cupid.mp3','Cupid — FIFTY FIFTY'],
-    ['assets/not-cute-anymore.mp3','Not Cute Anymore — ILLIT']
+    ['assets/not-cute-anymore.mp3','Not Cute Anymore — ILLIT'],
+    ['assets/safari.mp3','Safari — Serena'],
+    ['assets/parano.mp3','Parano — Frozy ft. DDB']
   ]
   let index=0
   audio.volume=.45
