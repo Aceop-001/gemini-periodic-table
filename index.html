@@ -1,0 +1,816 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Gemini periodic table</title>
+<style>
+*{box-sizing:border-box}body{--bg:#fff9fa;--paper:#fffdfe;--fg:#42263d;--muted:#886879;--line:#ebdce4;--pink:#c03574;--dot:#ebdce45a;margin:0;background:radial-gradient(var(--dot) 1px,transparent 1.3px) 0 0/18px 18px,var(--bg);color:var(--fg);font:15px 'Segoe UI',sans-serif}
+body.dark{--bg:#241b2a;--paper:#37283f;--fg:#fff2fb;--muted:#d3bace;--line:#58425f;--pink:#ff9ac7;--dot:#ffffff09;color-scheme:dark}
+button,input{font:inherit;color:inherit}button{cursor:pointer;background:none;border:none;padding:0}button:focus-visible,input:focus-visible{outline:3px solid #9664ea;outline-offset:2px}
+main{max-width:1580px;margin:auto;padding:0 3.6vw}header,.tools,.pill,h1,footer,#legend,.stats,.tabs{display:flex;align-items:center;gap:12px}
+header,footer{justify-content:space-between}header{padding:20px 0 16px;border-bottom:1px solid var(--line)}h1{margin:0;font:normal clamp(29px,3.1vw,52px) Georgia;letter-spacing:-.045em}h1 svg{width:1.08em;height:1.08em}
+svg{width:19px;height:19px;vertical-align:middle;flex:none}
+.pill,#search{background:var(--paper);border:1px solid var(--line);height:42px;border-radius:26px;padding:0 16px;gap:8px;font-weight:600;font-size:14px;transition:.18s}
+.pill:hover,.tabs button:hover,#legend button:hover{transform:translateY(-2px);box-shadow:0 3px 10px #74375112}
+#theme{padding:0;width:42px;justify-content:center}
+#random,#action{background:var(--fg);color:var(--bg);border-color:transparent}
+.find{position:relative;color:var(--muted)}.find svg{position:absolute;left:14px;top:12px}#search{width:215px;padding-left:40px;font-weight:400;color:var(--fg)}
+.bar{display:flex;justify-content:space-between;align-items:center;margin:12px 0;gap:10px}.tabs{gap:4px}.tabs button,#legend button{border-radius:30px;padding:8px 14px;font-size:14px;font-weight:600;color:var(--muted);transition:.18s}
+.tabs [aria-pressed=true],#legend [aria-pressed=true]{color:var(--pink);background:color-mix(in srgb,var(--pink) 11%,var(--paper))}
+.tabs span{font-size:12px;margin-left:5px;opacity:.8}#pick{color:var(--pink);font-weight:600;font-size:14px}
+#grid{display:grid;grid-template-columns:repeat(18,1fr);gap:clamp(4px,.45vw,8px);container-type:inline-size;min-width:940px;padding:8px 4px;grid-template-rows:repeat(7,clamp(52px,4.4vw,77px)) 5px repeat(2,clamp(52px,4.4vw,77px))}
+.scroll{overflow:auto;padding:4px;margin:-4px}
+.cell{background:var(--c);color:#402e45;border:1px solid var(--edge);border-radius:clamp(8px,.85cqw,14px);box-shadow:0 2px var(--edge),inset 0 1px #ffffff99;display:grid;place-items:center;position:relative;transition:transform .18s,opacity .18s,box-shadow .18s}
+.cell b{font:650 clamp(19px,1.78cqw,29px) 'Segoe UI',sans-serif;letter-spacing:-.05em;margin-top:10%}.cell small,.cell .lock{position:absolute;top:6%;font-size:clamp(9px,.81cqw,13px);opacity:.72;font-weight:600}.cell small{left:10%}.cell .lock{right:8%;width:1.05em;height:1.05em;top:10%;opacity:.54}
+.cell:hover,.cell:focus-visible{transform:translateY(-5px) scale(1.08);z-index:2;box-shadow:0 6px 0 var(--edge),0 10px 16px #62204222;opacity:1}
+.open{background:linear-gradient(155deg,white 35%,var(--c));border:2px solid #ee78aa;--edge:#ec88b3!important;box-shadow:0 2px var(--edge),0 0 12px #ff86c545}
+.open .gem{width:52%;height:54%;position:absolute;top:17%;transition:.38s;transform:translateY(-14%)}.open:hover .gem{transform:translateY(-14%) rotate(90deg)}
+.open strong{font-size:clamp(9px,.81cqw,14px);position:absolute;bottom:6%;letter-spacing:-.035em}
+.dim{opacity:.19}.chosen{outline:2px dashed var(--pink);outline-offset:1px}
+#hero{grid-area:1/3/4/13;display:flex;justify-content:center;align-items:center;gap:3%;padding-bottom:2%}
+#hero .art{width:29%;height:96%;overflow:visible;animation:bob 4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-5px) rotate(-2deg)}}
+.stats{font:normal 2.48cqw Georgia;letter-spacing:-.05em;gap:.45em}.stats em{font-style:normal;color:var(--pink)}.stats i{width:1px;height:.9em;background:var(--line)}
+.names{display:flex;gap:.7cqw;margin-top:1.05cqw}.names button{font-size:1.02cqw;font-weight:600;color:var(--muted);border-bottom:1px dashed currentColor;padding-bottom:2px}.names button:hover{color:var(--pink)}
+.range,.series{align-self:center;text-align:center;color:var(--muted);font-size:1cqw}.series{text-align:left;font-weight:600;font-size:1.1cqw;padding-left:8%}
+#legend{justify-content:center;flex-wrap:wrap;gap:3px;margin:19px 0}#legend button{display:flex;align-items:center;gap:6px;color:var(--fg);padding:6px;font-size:clamp(11px,.91vw,15px);font-weight:500}#legend i{width:13px;height:13px;border-radius:4px;background:var(--c);border:1px solid var(--edge)}
+footer{padding:16px 0 26px;border-top:1px solid var(--line);color:var(--muted);font-size:13px}footer b{color:var(--pink)}dialog{background:var(--paper);color:var(--fg);border:none;border-radius:28px;padding:30px;width:min(395px,94vw);text-align:center}dialog::backdrop{background:#28112666;backdrop-filter:blur(5px)}#close{position:absolute;right:18px;top:12px;font-size:28px}.big{margin:6px auto 20px;width:112px;height:112px;background:var(--c);display:grid;place-items:center;font:bold 52px Georgia;border-radius:25px;color:#433043}.big svg{width:72%;height:72%}h2{font:36px Georgia;margin:10px 0}p{line-height:1.55;color:var(--muted)}#action{margin:18px auto 0;justify-content:center;text-decoration:none}#info small{color:var(--pink);font-weight:600}
+@media(max-width:960px){header{flex-wrap:wrap;gap:18px;padding:18px 0}.tools{width:100%;gap:6px}.find{flex:1;min-width:0}#search{width:100%}.bar{flex-wrap:wrap;margin:12px 0}.tabs button{padding:7px 9px}.pill{padding:0 10px}.scroll{padding-bottom:12px}footer{flex-wrap:wrap}#legend{margin:12px 0}#hero{grid-area:auto;display:none}#mobile{container-type:inline-size}#mobile #hero{display:flex;height:124px;gap:1%}.stats{font-size:5.4cqw}.names button{font-size:2.55cqw}.names{gap:1.4cqw}.series{font-size:12px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.open .gem{animation:glint 4.8s ease-in-out infinite;animation-delay:var(--phase)}
+.open::before{content:"";position:absolute;inset:-2px;border-radius:inherit;box-shadow:0 0 14px 3px #ff77b780;animation:halo 4.8s ease-in-out infinite;animation-delay:var(--phase);pointer-events:none}
+@keyframes glint{0%,100%{scale:.92;rotate:-6deg;translate:0 1px}50%{scale:1.09;rotate:7deg;translate:0 -1px}}
+@keyframes halo{0%,100%{opacity:.05}50%{opacity:.8}}
+.art{filter:drop-shadow(0 3px 9px #c477e033)}
+.aura{transform-origin:124px 117px;animation:breathe 5s ease-in-out infinite}
+@keyframes breathe{50%{transform:scale(1.09);filter:drop-shadow(0 0 7px #ff8dcf99)}}
+
+.paused *,.paused *:before{animation-play-state:paused!important}
+#modal.reader{width:min(555px,94vw);padding:0;text-align:left;max-height:92dvh;overflow:auto;box-shadow:0 20px 90px #46214842}
+#modal.reader #close{z-index:2;border-radius:50%;background:var(--paper);width:34px;height:34px;font-size:23px}
+.reader #action{display:none}
+.cover{display:flex;align-items:center;gap:18px;background:linear-gradient(120deg,color-mix(in srgb,var(--tone) 54%,var(--paper)),var(--paper));padding:24px 44px 22px 24px}
+.cover .art{width:105px;height:94px;overflow:visible}
+.cover h2{font-size:clamp(25px,5vw,35px);letter-spacing:-.045em;margin:6px 0}
+.cover span{color:var(--muted);font-weight:500}
+.reader nav,.foot,.skillbuttons{display:flex;align-items:center;gap:8px}
+.reader nav{padding:0 24px;border-bottom:1px solid var(--line);gap:24px}
+.reader nav button{color:var(--muted);border-bottom:3px solid transparent;padding:14px 0 10px;font-weight:600}
+.reader nav [aria-pressed=true]{border-color:var(--pink);color:var(--pink)}
+.sheet{padding:22px 26px 26px;animation:rise .28s ease-out}
+@keyframes rise{from{opacity:0;transform:translateY(6px)}}
+.reader[open]{animation:rise .28s ease-out}
+.sheet h3{margin:0;font:25px Georgia;letter-spacing:-.03em}
+.sheet p,.sheet li{margin:8px 0 15px;color:var(--fg);line-height:1.55}
+.sheet ol{padding-left:22px;font-size:14px}.sheet li::marker{color:var(--pink);font-weight:700}
+.sheet a,.sheet button,.foot button{color:var(--pink);font-weight:600;text-decoration:none}
+.sheet a:hover{text-decoration:underline}
+.sheet .note{font-size:13px;color:var(--muted);margin:12px 0 0}
+.sheet .tip{border-radius:16px;padding:16px;background:color-mix(in srgb,var(--tone) 27%,var(--paper));margin:18px 0 0}
+.tip b{display:block;margin-bottom:4px}
+.foot{padding:16px 22px;border-top:1px solid var(--line);justify-content:space-between;font-size:14px}
+.foot button:disabled{opacity:.35;cursor:default}
+.foot span{color:var(--muted);font-size:12px}
+.skillbuttons{flex-wrap:wrap}.skillbuttons .primary{background:var(--fg);color:var(--bg)}
+@media(max-width:600px){.tools{gap:4px}.tools .pill{font-size:12px}.cover{gap:12px;padding-left:15px}.cover .art{width:70px}.reader nav{gap:18px}.sheet{padding:18px}.foot{padding:15px 12px}.foot span{font-size:10px}}
+@media(prefers-reduced-motion:reduce){.open:before{animation:none!important;opacity:0}}</style>
+<svg style="position:absolute;width:0;height:0" xmlns="http://www.w3.org/2000/svg"><defs>
+<radialGradient id="blue" cx="84%" cy="50%" r="59%"><stop offset="30%" stop-color="#1674ff"/><stop offset="100%" stop-color="#3867fc" stop-opacity="0"/></radialGradient>
+<linearGradient id="rain" x1="0" y1="0" x2=".15" y2="1"><stop offset=".2" stop-color="#ff4339"/><stop offset=".52" stop-color="#ffd91c"/><stop offset=".85" stop-color="#43ce4e"/></linearGradient>
+<path id="shape" d="M48 3Q50 -3 52 3Q62 38 97 48Q103 50 97 52Q62 62 52 97Q50 103 48 97Q38 62 3 52Q-3 50 3 48Q38 38 48 3"/>
+<symbol id="star" viewBox="0 0 100 100"><use href="#shape" fill="url(#rain)"/><use href="#shape" fill="url(#blue)"/></symbol>
+<symbol id="pad" viewBox="0 0 16 16"><path d="M4 8V5a4 4 0 018 0v3" stroke="currentColor" stroke-width="2" fill="none"/><rect x="1.5" y="6.5" width="13" height="9" rx="2.5" fill="currentColor"/></symbol></defs></svg>
+<style>
+body{--bg:#fff8fa;--paper:#fffefe;--fg:#713754;--pink:#bd376b;--muted:#85576b;--line:#efcfdb;--check:#ef95ac16;--rose:#ff8fb5;--leaf:#96b491;background:linear-gradient(90deg,var(--check) 50%,transparent 50%) 0 0/26px 26px,linear-gradient(var(--check) 50%,transparent 50%) 0 0/26px 26px,var(--bg)}
+body.dark{--bg:#321d32;--paper:#42283f;--check:#ee87b209;--fg:#ffedf5;--pink:#ffabc5;--muted:#e7bfd5;--line:#78405b;--rose:#ce6592;--leaf:#8f9e85}
+main{position:relative;padding:0 3.7vw 4px}
+header{border-bottom:2px dashed var(--line);padding:21px 0 17px}
+h1{font-family:Georgia;gap:10px;letter-spacing:-.04em}
+h1 .bow{width:1.55em;height:1.3em;transform:rotate(12deg);overflow:visible;filter:drop-shadow(0 2px 0 #fff9)}
+#random,#action,.skillbuttons .primary{background:#bb386f;color:white;box-shadow:inset 0 1px 0 #ffffff50,0 3px #942952;border:1px solid #aa325b}
+#random:hover{background:#cf477f}
+.pill,#search{box-shadow:0 2px 0 var(--line)}
+.scroll{background:color-mix(in srgb,var(--paper) 82%,transparent);border:1px solid var(--line);border-radius:24px;padding:clamp(10px,1.25vw,20px);box-shadow:0 5px 0 var(--line),0 12px 28px #9d405810;margin:0}
+.bar{margin:14px 0}.tabs [aria-pressed=true]{background:var(--paper);box-shadow:0 2px 0 var(--line)}
+.cell{background:linear-gradient(#ffffff30,transparent 65%),var(--c);border-radius:clamp(9px,1.12cqw,18px);color:#583c4e}
+.cell.open{background:linear-gradient(150deg,#fff 26%,#ffe2ef);border-color:#ff88ae}
+#hero{gap:4%;position:relative}
+#hero .art{width:31%;height:93%;filter:drop-shadow(0 4px 7px #b7437726)}
+.stats{font-size:2.48cqw}.names button{border-color:var(--rose)}
+#legend{margin:22px 0 15px}
+footer{border-top:2px dashed var(--line)}
+.cover{background:linear-gradient(110deg,transparent,color-mix(in srgb,var(--paper) 77%,transparent)),repeating-linear-gradient(90deg,#ffb6ca30 0 12px,transparent 12px 24px),repeating-linear-gradient(#ffb6ca30 0 12px,transparent 12px 24px),var(--paper)}
+#modal.reader{border:2px solid var(--paper);box-shadow:0 5px var(--line),0 22px 70px #55213533}
+#modal.reader #close{box-shadow:0 2px 0 var(--line)}
+#modal.reader nav{border-bottom:2px dashed var(--line)}
+#pick{display:flex;align-items:center;gap:7px}
+#pick:before{content:'';display:block;width:24px;height:24px;background:radial-gradient(circle at center,#ffdb70 0 15%,transparent 16%),radial-gradient(circle at 50% 23%,var(--rose) 0 21%,transparent 23%),radial-gradient(circle at 76% 42%,var(--rose) 0 21%,transparent 23%),radial-gradient(circle at 67% 74%,var(--rose) 0 21%,transparent 23%),radial-gradient(circle at 33% 74%,var(--rose) 0 21%,transparent 23%),radial-gradient(circle at 24% 42%,var(--rose) 0 21%,transparent 23%);transition:transform .5s}
+#pick:hover:before{transform:rotate(72deg)}
+.garden{position:absolute;pointer-events:none;width:12%;height:75%;bottom:5%;right:0;overflow:visible}
+.garden.left{left:0;transform:scaleX(-1)}
+.garden .sprig{transform-origin:40px 122px;animation:sway 5s ease-in-out infinite}
+@keyframes sway{50%{transform:rotate(4deg)}}
+@media(max-width:1120px){#search{width:160px}header .tools{gap:7px}}
+@media(max-width:960px){#search{width:100%}.garden{display:none}header{justify-content:center}.bar{justify-content:center}#mobile #hero{height:145px;gap:3%}#mobile .stats{font-size:min(5.2cqw,32px)}.names button{font-size:min(2.65cqw,15px)}.scroll{border-radius:18px}h1{font-size:clamp(23px,7vw,38px)}}
+@media(prefers-reduced-motion:reduce){.garden .sprig{animation:none}}
+</style>
+<svg aria-hidden="true" style="position:absolute;width:0;height:0"><defs>
+<g id="bowtie" stroke="#b9587c" stroke-width="2.8" stroke-linejoin="round"><path fill="#ffa1bf" d="M48 35Q16 2 8 21Q-3 61 22 54L48 42Q96 74 89 27Q85 3 48 35Z"/><path fill="#ec739d" d="M43 36Q17 24 22 38Q23 46 43 39M52 36Q79 24 74 38Q73 46 52 39"/><rect x="37" y="28" width="22" height="19" rx="9" fill="#ffb1c9"/><path d="M13 29Q14 15 28 23M65 25Q80 15 82 29M43 34L48 33" fill="none" stroke="white" stroke-linecap="round" stroke-width="4"/></g>
+<g id="bloom"><path transform="rotate(0)" d="M0 1C-23-15-9-30 0-22C9-30 23-15 0 1" fill="currentColor"/><path transform="rotate(72)" d="M0 1C-23-15-9-30 0-22C9-30 23-15 0 1" fill="currentColor"/><path transform="rotate(144)" d="M0 1C-23-15-9-30 0-22C9-30 23-15 0 1" fill="currentColor"/><path transform="rotate(216)" d="M0 1C-23-15-9-30 0-22C9-30 23-15 0 1" fill="currentColor"/><path transform="rotate(288)" d="M0 1C-23-15-9-30 0-22C9-30 23-15 0 1" fill="currentColor"/><circle r="6" fill="#ffdc75"/><circle r="2" cy="-2" cx="-2" fill="#fff6db"/></g>
+<g id="stem"><path d="M68 124Q25 113 17 53M59 119Q43 82 60 38M45 107Q29 90 9 93" fill="none" stroke="var(--leaf)" stroke-width="2.8"/><path fill="var(--leaf)" d="M52 98Q36 90 39 72Q55 79 52 98M54 82Q55 63 73 61Q70 80 54 82M29 87Q8 84 4 69Q25 68 29 87M36 103Q15 99 15 112Q28 117 36 103"/><use href="#bloom" transform="translate(58 38) rotate(20) scale(.84)" color="var(--rose)"/><use href="#bloom" transform="translate(16 56) scale(.57)" color="#ffc0d3"/><use href="#bloom" transform="translate(11 95) scale(.4)" color="#d3a3e9"/><use href="#bloom" transform="translate(50 110) scale(.62)" color="#f482a5"/></g>
+</defs></svg><style>@media(min-width:760px) and (max-width:1060px){
+main{padding:0 2vw}
+header{padding:14px 0;flex-wrap:nowrap;justify-content:space-between}
+h1{font-size:3.2vw;gap:6px}
+.tools{width:auto;gap:7px}.find{flex:none}#search{width:17vw;font-size:12px}
+#random{font-size:12px;padding:0 10px}
+#grid{min-width:0;grid-template-rows:repeat(7,5.5vw) 3px repeat(2,5.5vw);gap:4px;padding:4px}
+#hero{display:flex;grid-area:1/3/4/13;gap:3%}
+.garden{display:block;width:10%}
+.stats{font-size:2.65cqw}.names button{font-size:1.22cqw}.series{font-size:1.28cqw}
+.cell b{font-size:2cqw}.open strong{font-size:1.03cqw}.cell small,.cell .lock{font-size:1cqw}
+.cell{border-radius:1cqw}.cell.open{border-width:1px}
+.bar{justify-content:space-between;margin:9px 0}
+}
+@media(max-width:759px){#grid:before{content:'';grid-area:1/3/4/13;background:radial-gradient(ellipse,#ffc5dd55,transparent 68%)}}</style><style>
+.art{cursor:pointer;touch-action:manipulation;outline-offset:2px}
+.art:focus-visible{outline:2px dashed var(--pink);border-radius:45%}
+.art .aura{transform-origin:89px 116px}
+.tail{transform-origin:121px 119px;animation:swish 3s ease-in-out infinite}
+@keyframes swish{50%{transform:rotate(-24deg)}}
+.eyes{transform-origin:90px 71px;animation:wink 5.7s infinite}
+@keyframes wink{0%,47%,51%,100%{scale:1}49%{scale:1 .05}}
+.head{transform-origin:90px 95px;transition:rotate .4s}
+.art:hover .head{rotate:-5deg}
+.smile,.happy .eyes{display:none}.happy .smile{display:block}
+.happy .kitty{transform-origin:90px 120px;animation:hop .7s ease-in-out}
+@keyframes hop{30%{transform:translateY(-9px) rotate(-5deg)}60%{transform:translateY(0) scale(1.04,.96)}}
+.dot{pointer-events:none}
+.love{position:fixed;pointer-events:none;z-index:10;color:#ff6196;font-size:19px;animation:floatup 1.15s ease-out forwards}
+@keyframes floatup{0%{opacity:0;transform:scale(.4)}20%{opacity:1}100%{opacity:0;transform:translate(var(--dx),-74px) rotate(var(--tilt))}}
+@media(prefers-reduced-motion:reduce){.art *{animation:none!important;transition:none!important}.love{display:none}}
+</style><style>
+body{--accent:#bf386f;--spark:#ff76ab;--coat:#ffacc7;--ink:#853550;--glint:#ffd77d}
+body[data-look=night]{--bg:#19132e;--paper:#2d2346;--fg:#fff2ff;--muted:#d8c5eb;--line:#59406c;--pink:#edbaff;--rose:#bd9af3;--leaf:#9297dc;--accent:#8055bf;--spark:#c79bff;--coat:#9372d8;--ink:#613a99;--glint:#ffe698}
+body[data-look=blue]{--bg:#071e42;--paper:#113456;--fg:#effbff;--muted:#b6e1ff;--line:#315e83;--pink:#89ecff;--rose:#79dafa;--leaf:#65aecb;--accent:#2169aa;--spark:#60dafa;--coat:#6dbefc;--ink:#205088;--glint:#b8faff}
+body[data-look=rose]{--bg:#fff2ee;--paper:#fffaf5;--fg:#6c152e;--muted:#944059;--line:#efb4b6;--pink:#b21539;--rose:#ed4261;--leaf:#679473;--accent:#a50f32;--spark:#ff4663;--coat:#dc2144;--ink:#900d2d;--glint:#ffbb94;background:radial-gradient(#e6475b25 1.5px,transparent 2px) 0 0/19px 19px,linear-gradient(125deg,#ffe3df,#fff5eb 46%,#ffd2da)}
+body.dark{background:radial-gradient(1px 1px at 30% 50%,#fff,transparent) 0 0/73px 61px,radial-gradient(1.5px 1.5px at 70% 70%,var(--glint),transparent) 0 0/113px 97px,radial-gradient(ellipse at 72% 0%,color-mix(in srgb,var(--accent) 54%,var(--bg)),transparent 73%),var(--bg);min-height:100vh}
+body.dark .cell:not(.open){background:linear-gradient(155deg,color-mix(in srgb,var(--c) 25%,var(--bg)),color-mix(in srgb,var(--c) 10%,var(--bg)));color:var(--c);border-color:color-mix(in srgb,var(--c) 40%,var(--bg));box-shadow:0 2px #0004}
+body.dark .cell small,body.dark .lock{opacity:.88}
+body.dark .garden,h1 .bow{filter:drop-shadow(0 2px 2px #ffffff30)}
+body[data-look=night] .bow{filter:hue-rotate(-65deg)}body[data-look=blue] .bow{filter:hue-rotate(-130deg)}body[data-look=rose] .bow{filter:saturate(2) hue-rotate(15deg)}
+#random,#action,.skillbuttons .primary{background:var(--accent);border-color:var(--ink);box-shadow:0 3px var(--ink)}
+#random:hover{background:color-mix(in srgb,var(--accent),white 10%)}
+.cell.open{background:linear-gradient(140deg,#fff 35%,color-mix(in srgb,var(--spark) 40%,white));border-color:var(--spark);--edge:var(--spark)!important;box-shadow:0 2px var(--spark)}
+.open::before{box-shadow:0 0 16px var(--spark)}
+.cover{background:linear-gradient(115deg,color-mix(in srgb,var(--spark) 26%,var(--paper)),var(--paper))}
+#theme{width:auto;min-width:108px;padding:0 12px 0 6px;gap:6px;justify-content:flex-start;font-size:13px;white-space:nowrap}
+#theme svg{width:37px;height:32px}#theme:hover svg{transform:rotate(-8deg);transition:.25s}
+@media(max-width:1120px){#search{width:13vw}.tools{gap:6px}#random{padding:0 11px}}
+@media(max-width:960px){header{flex-wrap:wrap;justify-content:center;gap:9px}.tools{width:100%;justify-content:center}.find{flex:1}#search{width:100%}h1{font-size:clamp(23px,6.8vw,33px)}}
+@media(max-width:490px){#theme{min-width:0;padding:0 6px;font-size:11px;gap:2px}#theme svg{width:28px}#random{font-size:0;gap:0}#random svg{width:20px}}
+
+.gear,.mood{display:none}
+[data-look=night] .night,[data-look=rose] .rose,[data-look=blue] .blue{display:block}
+body:not([data-look=day]) .daybow,body:not([data-look=day]) .eyes,.happy .mood{display:none!important}
+.kitty .jumper{fill:var(--coat)}
+body[data-look=night] .head{rotate:-8deg}
+body[data-look=blue] .tail{animation-duration:1.9s}
+.happy .head{rotate:5deg!important}
+.fx{position:fixed;pointer-events:none;z-index:9999;line-height:0;filter:drop-shadow(0 2px 3px #77354c20)}
+.fx svg{width:100%;height:100%}
+::view-transition-image-pair(root){isolation:isolate}::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
+</style><style>
+#reviews,[hidden]{display:none!important}
+.reading #reviews{display:block!important}
+.reading main>:not(header,#reviews){display:none!important}
+.reading .find,.reading #random{display:none}
+#route{color:var(--pink);text-decoration:none;white-space:nowrap;padding:0 12px}
+@media(min-width:961px) and (max-width:1230px){#search{width:128px}h1{font-size:2.7vw}.tools{gap:7px}}
+@media(max-width:550px){.tools{flex-wrap:wrap}#route{padding:0 8px;font-size:12px}#route svg{display:none}.find{min-width:86px}#search{padding-right:4px}}
+@media(pointer:fine){body,body :is(a,button,.art){cursor:var(--mini),auto}body :is(a,button,.art){cursor:var(--miniHover),pointer}}
+
+.arc{position:absolute;left:0;top:0;width:var(--width);height:var(--height);display:flex;align-items:center;gap:9px;padding:0 12px;border-radius:13px;border:1px solid color-mix(in srgb,var(--tint) 48%,transparent);background:linear-gradient(112deg,color-mix(in srgb,var(--tint) 17%,#122344),#152341e8);text-decoration:none;color:#fff9f2;box-shadow:0 2px 5px #06143838;will-change:transform}
+.arc b{flex:none;background:var(--tint);color:#181f38;font:700 12px/22px 'Segoe UI',sans-serif;text-align:center;border-radius:50%;width:22px}
+.arc span{font:clamp(12px,1vw,16px)/1.2 'Segoe UI',sans-serif;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.arc:is(:hover,:focus-visible,.chosen){z-index:5;background:#fff9fe;color:#312343;height:auto;min-height:var(--height);padding-block:10px;box-shadow:0 6px 24px #0006;border:2px solid var(--tint)}
+.arc:is(:hover,:focus-visible,.chosen) span{display:block;font-size:15px}
+.reading #reviews:has(.arc:is(:hover,:focus-visible,.chosen)){mask-image:none}
+.arc:is(:hover,:focus-visible,.chosen):after{content:"";position:absolute;inset:-8px 0}
+.arc:is(:hover,:focus-visible,.chosen) span:before{content:attr(data-source) " ↗";display:block;color:#954565;font:bold 12px/1.7 'Segoe UI'}
+#shelf,.catalogue main>:not(header,#shelf),.catalogue .find,.catalogue #random{display:none}
+.catalogue #shelf{display:block;margin:24px auto 64px;max-width:1180px}
+#skillsNav{color:var(--pink);text-decoration:none;padding:0 12px}
+.catalogue .tools{width:auto}
+#shelf h2{font:normal clamp(30px,3vw,46px) Georgia;margin:0}
+#shelf .top,#filters{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#shelf .top{justify-content:space-between}
+#filters{margin:20px 0}
+#filters button{border:1px solid var(--line);border-radius:20px;background:var(--paper);padding:7px 14px}
+#filters [aria-pressed=true]{background:var(--accent);color:white}
+#shelf h3{margin:24px 0 12px;font:24px Georgia}
+.repos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(290px,100%),1fr));gap:12px}
+.repos a{display:grid;gap:7px;padding:18px;border:1px solid var(--line);border-radius:17px;color:var(--fg);text-decoration:none;background:var(--paper);box-shadow:0 3px var(--line);transition:transform .2s}
+.repos a:hover{transform:translateY(-3px)}
+.repos small{color:var(--pink);overflow-wrap:anywhere}
+.repos strong{font:21px Georgia}
+.repos span{color:var(--muted);font-size:14px}
+@media(max-width:1120px){header .tools{gap:5px}#skillsNav,#route{padding:0 8px;font-size:12px}#search{width:115px}}
+@media(max-width:960px){#search{width:100%}.reading header{justify-content:center}.reading main{height:max(100svh,745px)}}
+@media(max-width:560px){.reading main:before{mask-image:linear-gradient(transparent 45%,black 70%)}.tools .find{order:5;flex-basis:100%}.reading h1{font-size:24px}}
+
+
+#home{display:flex;align-items:center;gap:inherit;color:inherit;text-decoration:none}
+#home:hover .bow{rotate:-9deg}
+#home .bow{transition:rotate .24s}
+.catalogue #shelf{max-width:1120px;margin-top:18px}
+#shelf .top{position:relative;justify-content:flex-start;gap:18px;padding:12px 28px 12px 16px;background:linear-gradient(115deg,color-mix(in srgb,var(--rose) 22%,var(--paper)),var(--paper) 58%,color-mix(in srgb,#c4a5ff 18%,var(--paper)));border:1px solid var(--line);box-shadow:0 4px var(--line);border-radius:32px}
+.top:before,.patch:before{content:"";position:absolute;inset:6px;border:1.5px dashed color-mix(in srgb,var(--rose) 49%,transparent);border-radius:26px;pointer-events:none}
+#shelf .cuddle{width:124px;position:relative}
+.cuddle .art{width:100%;overflow:visible;display:block;animation:bob 4s ease-in-out infinite}
+.heading h2 svg{width:1.1em;vertical-align:middle;transform:rotate(14deg)}
+#shelf .heading h2{font-size:44px;letter-spacing:-1.6px}
+.heading p{margin:3px 0 0;color:var(--muted);font-size:14px}
+#skillQuery{margin-left:auto;width:clamp(190px,24vw,285px);padding-left:19px}
+#filters{justify-content:center;margin:22px 0 10px}
+#filters button{font-weight:600;border-radius:17px;box-shadow:0 2px var(--line);transition:transform .2s}
+#filters button:hover{transform:translateY(-2px)}
+#shelf h3{display:flex;align-items:center;gap:10px;margin:22px 0 18px}
+#shelf h3:before{content:"";width:24px;height:22px;background:radial-gradient(ellipse 19% 21% at 14% 37%,var(--rose) 80%,transparent 90%),radial-gradient(ellipse 16% 22% at 40% 18%,var(--rose) 82%,transparent 90%),radial-gradient(ellipse 16% 22% at 69% 19%,var(--rose) 82%,transparent 90%),radial-gradient(ellipse 17% 21% at 90% 44%,var(--rose) 80%,transparent 90%),radial-gradient(ellipse 36% 34% at 50% 72%,var(--rose) 85%,transparent 93%);transform:rotate(-16deg)}
+#shelf h3:after{content:"";flex:1;border-bottom:2px dashed var(--line)}
+.repos{gap:24px 18px}
+.patch{position:relative;display:flex;flex-direction:column;gap:12px;padding:21px 18px 17px;border-radius:23px;background:linear-gradient(155deg,color-mix(in srgb,var(--ribbon) 14%,var(--paper)),var(--paper) 66%);border:1px solid color-mix(in srgb,var(--ribbon) 72%,var(--line));box-shadow:0 4px color-mix(in srgb,var(--ribbon) 45%,var(--line));transition:transform .24s}
+.patch:hover{transform:translateY(-3px)}
+.patch:before{border-color:color-mix(in srgb,var(--ribbon) 68%,transparent);border-radius:17px}
+.patch:after{content:"";position:absolute;right:20px;top:-8px;width:53px;height:17px;rotate:8deg;background:repeating-linear-gradient(120deg,#fff4 0 4px,transparent 4px 9px),var(--ribbon);opacity:.88;clip-path:polygon(0 0,100% 0,96% 30%,100% 54%,96% 80%,100% 100%,0 100%,4% 70%,0 45%,4% 25%)}
+.patch:nth-child(even):after{rotate:-7deg}
+.repos .patch a{display:flex;flex-direction:column;background:none;border:0;padding:0;transform:none;box-shadow:none;flex:1}
+.patch a:hover strong{text-decoration:underline;text-decoration-color:var(--ribbon);text-underline-offset:4px}
+.patch .learn small{font-weight:600;font-size:12px}
+.patch .learn strong{font-size:23px;letter-spacing:-.5px}
+.patch .learn span{font-size:14px;line-height:1.4}
+.copies{display:flex;gap:7px}
+.copies button{display:flex;gap:5px;justify-content:center;align-items:center;flex:1;padding:8px 2px;font-weight:600;border-radius:14px;background:color-mix(in srgb,var(--ribbon) 21%,var(--paper));border:1px solid color-mix(in srgb,var(--ribbon) 68%,var(--line));transition:background .2s,transform .18s}
+.copies button span{font-size:12px;color:inherit}
+.copies button:hover,.copies .copied{background:var(--accent);color:white}
+.copies button:active{transform:scale(.96)}
+#manual{padding:25px}#manual button{float:right;font-size:24px}#manual textarea{width:100%;margin-top:16px;height:90px}
+@media(max-width:800px){#shelf .top{justify-content:center;padding:14px;gap:8px}#skillQuery{width:92%;margin:4px auto}#shelf .cuddle{width:94px}.heading{max-width:60%}#shelf .heading h2{font-size:33px}.heading p{font-size:13px}#filters button{padding:7px 10px;font-size:13px}}
+
+
+#shelf .cuddle .art{width:100%;height:103px;max-height:none}
+#shelf .heading h2 svg{height:.9em;width:1.1em}
+@media(max-width:800px){#shelf .cuddle .art{height:80px}}
+
+body:has(.booklet[open]){overflow:hidden}
+.booklet{width:min(545px,94vw);max-height:91svh;overflow:auto;text-align:left;padding:24px;border:2px solid var(--line);background:linear-gradient(155deg,color-mix(in srgb,var(--rose) 15%,var(--paper)),var(--paper) 37%);box-shadow:0 6px var(--line),0 20px 70px #36112944;scrollbar-width:thin}
+.booklet[open]{animation:unfold .22s ease-out}
+@keyframes unfold{from{opacity:0;transform:translateY(9px) scale(.98)}}
+.booklet .dismiss{position:absolute;top:16px;right:16px;background:var(--paper);border:1px solid var(--line);width:32px;height:32px;border-radius:50%;font-size:22px}
+.booklet .knot{float:left;width:45px;height:36px;margin-right:9px;rotate:-12deg}
+.booklet h2{font:30px/1.2 Georgia;letter-spacing:-1px;margin:0 26px 8px 0}
+.booklet p{font-size:14px;margin:10px 0;line-height:1.5}
+.booklet .platform,.booklet .cmd,.booklet button:not(.dismiss){display:flex;align-items:center;gap:6px}
+.booklet .platform{padding:4px;border-radius:16px;background:var(--bg);border:1px solid var(--line);margin-top:16px}
+.booklet .platform button{flex:1}
+.booklet button:not(.dismiss){padding:9px 12px;border-radius:12px;font-weight:600;font-size:13px;justify-content:center}
+.booklet button[aria-pressed=true],.booklet .copyPrompt{background:var(--accent);color:white}
+.booklet button:hover{filter:brightness(1.08)}
+.booklet .cmd{padding:8px 8px 8px 12px;border:1px solid var(--line);background:var(--bg);border-radius:14px;justify-content:space-between}
+.booklet code{color:var(--fg);font-size:12px;overflow-wrap:anywhere}
+.booklet .cmd button{background:var(--paper);color:var(--pink);border:1px solid var(--line)}
+.booklet .sample{margin:15px 0 12px;background:color-mix(in srgb,var(--coat) 17%,var(--paper));border:1.5px dashed var(--rose);border-radius:18px;padding:15px}
+.booklet strong{font:21px Georgia}
+.booklet .sample p{color:var(--fg);margin:6px 0 12px}
+.booklet .source{color:var(--pink);font-size:13px;text-decoration:none;font-weight:600}
+.booklet .source:hover{text-decoration:underline}
+.booklet .copyPrompt{width:100%}
+.repos .patch .learn{display:flex;flex-direction:column;align-items:flex-start;gap:7px;text-align:left;flex:1}
+.learn:hover strong{ text-decoration:underline;text-decoration-color:var(--ribbon);text-underline-offset:4px }
+.patch .learn small{color:var(--pink);font-weight:600}
+.patch .learn span{font-size:14px;line-height:1.4}
+.patch .learn strong{font:23px Georgia;letter-spacing:-.5px}
+body.reading{background-color:var(--bg)}
+.reading main{background:transparent;min-height:0;height:max(100dvh,630px);padding:0;max-width:none;display:flex;flex-direction:column;overflow:hidden}
+.reading header{padding:10px 2vw;border:none}
+.reading h1{color:var(--fg);text-shadow:none}
+.reading #reviews{position:relative;flex:1;padding:0;touch-action:pan-y;mask:none}
+.arc{color:var(--fg);background:linear-gradient(120deg,color-mix(in srgb,var(--tint) 28%,var(--paper)),var(--paper));border:1px solid color-mix(in srgb,var(--tint) 65%,var(--line));box-shadow:0 3px 0 color-mix(in srgb,var(--tint) 52%,var(--line));border-radius:17px}
+.arc b{display:grid;place-items:center;width:29px;height:29px;background:white;box-shadow:0 0 0 1px var(--tint)}
+.arc b img{display:block;width:22px;height:22px}
+.arc b img[alt="X"]{width:17px;height:17px}
+.arc span{font:clamp(13px,1vw,17px)/1.28 'Segoe UI',sans-serif}
+.arc:is(:hover,:focus-visible,.chosen){background:var(--paper);color:var(--fg);box-shadow:0 5px 18px #512f4e36}
+.arc:is(:hover,:focus-visible,.chosen) span:before{color:var(--pink)}
+@media(max-width:680px){.reading header{justify-content:center;padding:8px}.reading .tools{width:auto}.reading main{height:max(100dvh,690px)}.booklet{padding:17px}.booklet h2{font-size:25px}}
+
+
+body[data-look=rose] .eyes{display:block!important;fill:#713247}
+body[data-look=rose] .happy .eyes{display:none!important}
+.eyes .lash{display:none}
+body[data-look=rose] .lash{display:block}
+@media(prefers-reduced-motion:reduce){.wall{overflow:auto;mask:none}.noteTile[aria-hidden]{display:none}}
+</style><main><header><h1><a id="home" href="#table" aria-label="Gemini periodic table home"><svg><use href="#star"/></svg>Gemini periodic table<svg class="bow" viewBox="0 0 96 76" aria-hidden="true"><use href="#bowtie"/></svg></a></h1>
+<div class=tools><a class=pill id=skillsNav href="#skills">Skills</a><a class=pill id=route href="#reviews">Reviews</a><div class=find><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg><input type=search id=search placeholder="Search elements" aria-label="Search elements"></div>
+<button class=pill id=random><svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.8" transform="rotate(-12)"><rect x="3" y="3" width="18" height="18" rx="4"/><path stroke-width="3" stroke-linecap="round" d="M8 8h0m8 0h0m-4 4h0m-4 4h0m8 0h0"/></svg>Surprise me</button>
+<button class=pill id=theme aria-label="Toggle color theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 14A9.5 9.5 0 1110 3a8 8 0 0011 11Z"/></svg></button></div></header><section id=shelf><div class=top><div class="cuddle"></div><div class="heading"><h2>Skills <svg viewBox="0 0 96 76"><use href="#bowtie"/></svg></h2><p>Copy a command, then run it in your project folder.</p></div><input type=search class=pill id=skillQuery aria-label="Search skills" placeholder="Search GitHub skills"></div><div id=filters></div><div id=repoList></div><dialog id=manual><form method="dialog"><button aria-label="Close">×</button></form><label>Copy this command<textarea readonly></textarea></label></dialog></section><section id=reviews aria-label="Gemini reviews from X and Reddit"></section>
+<div id=mobile></div><div class=bar><div class=tabs><button>All <span>118</span></button><button>Unlocked <span>5</span></button><button>Locked <span>113</span></button></div><button id=pick>Which element is next? →</button></div>
+<div class=scroll><div id=grid><div id=hero>
+<svg class=art viewBox="0 0 180 160"><defs><linearGradient id="orb"><stop stop-color="#ef7ab3"/><stop offset="1" stop-color="#9073e8"/></linearGradient></defs><g fill="none" stroke="url(#orb)" stroke-width="3">
+<ellipse cx="90" cy="80" rx="78" ry="31" transform="rotate(-32 90 80)"/><ellipse cx="90" cy="80" rx="78" ry="31" transform="rotate(32 90 80)"/><circle fill="#ffabd4" cx="24" cy="38" r="8"/><circle fill="#ffd984" cx="146" cy="127" r="7"/><circle fill="#c9afff" cx="132" cy="26" r="6"/></g><g class="kitty" stroke="#733c50" stroke-width="3.3" stroke-linejoin="round" stroke-linecap="round" fill="#fff9ee">
+<path class="tail" d="M117 123Q145 135 151 111C156 96 137 95 137 109Q137 119 117 112Z" fill="#ffbe90"/>
+<path class="jumper" d="M57 91Q44 111 58 128Q89 144 123 127Q135 112 121 90Z"/>
+<path fill="#ffd3da" stroke="none" d="M55 109Q88 127 125 107Q129 100 123 92H56Z"/>
+<g class="head">
+<path d="M38 62Q32 6 49 14Q63 19 76 32Q91 29 104 32Q120 15 132 14Q146 12 141 62C157 99 117 108 89 108C55 108 22 97 38 62Z"/>
+<path fill="#ffc699" stroke="none" d="M40 60Q35 10 49 16Q64 23 73 32Q69 58 40 60"/>
+<path fill="#dfac91" stroke="none" d="M107 32Q132 7 137 20L139 60Q114 61 107 32"/>
+<path fill="#ff9fb5" stroke="none" d="M45 48Q42 22 49 25L63 38ZM118 38L132 25Q137 25 134 48Z"/>
+<path d="M80 35l5 8m5-9 3 7" stroke="#ffbc8f" stroke-width="5"/>
+<g stroke="none" fill="#ffacc2"><ellipse cx="53" cy="84" rx="11" ry="6"/><ellipse cx="126" cy="84" rx="11" ry="6"/></g>
+<path fill="none" stroke-width="2.4" d="M40 78l-14-3m14 11-13 4m112-12 14-4m-14 12 13 4"/>
+<g class="eyes" fill="#502e43" stroke="none"><g class="lash"><path d="M62 66l-5-3m61 3 5-3" stroke="#713247" stroke-width="3"/><path d="M67 59v24M112 59v24" stroke="#713247" stroke-width="17" stroke-linecap="round" opacity="0"/></g>
+<ellipse cx="67" cy="71" rx="8" ry="10"/><ellipse cx="112" cy="71" rx="8" ry="10"/>
+<g fill="white"><circle cx="65" cy="67" r="3.2"/><circle cx="110" cy="67" r="3.2"/><path class="lash" d="M70 68q0 5 4 5-4 0-4 5 0-5-4-5 4 0 4-5M115 68q0 5 4 5-4 0-4 5 0-5-4-5 4 0 4-5" fill="#ffbbcf"/><circle cx="70" cy="75" r="1.6"/><circle cx="115" cy="75" r="1.6"/></g></g>
+<path class="smile" stroke-width="4" fill="none" d="M58 73q8-12 17 0m29 0q8-12 17 0"/>
+<path fill="#ff91aa" stroke="none" d="M85 76Q89 73 94 76L90 81Z"/>
+<path stroke-width="2.6" fill="none" d="M81 81q4 8 9 0 5 8 9 0"/>
+<g class="gear night" stroke="#573b82"><path d="M46 40Q75 -14 133 20L152 44Q125 30 125 49Z" fill="#8766ca"/><path d="M45 36Q86 17 129 40L125 51Q83 32 44 46Z" fill="#dfceff"/><circle cx="151" cy="45" r="9" fill="#ffe6a4"/><path d="M82 11q-3 12 12 9-15 15-12-9" fill="#ffe48b" stroke="none"/></g>
+<g class="gear rose" transform="translate(122 34)" stroke-width="2"><path d="M0 9Q-25 13-27-5Q-7-9 0 9M0 12Q16-7 28-4Q27 14 0 12" fill="#88ba82"/><path d="M-4 9L0 25L6 20L13 24L8 9" fill="#f13e58"/><circle r="16" fill="#ea244a"/><path d="M-14-5Q1 -13 6 0Q-4 8-6-2Q2-11 12-6M-14-3Q0 16 14 0" fill="none" stroke="#941433"/></g>
+<g class="gear blue" stroke="#315186" stroke-width="2.6"><path d="M42 53Q44-1 90 8Q136 0 138 55" fill="none" stroke-width="7"/><rect x="29" y="49" rx="10" width="18" height="30" fill="#7cdafa"/><rect x="133" y="49" rx="10" width="18" height="30" fill="#7cdafa"/><path d="M89 5Q78 22 101 24Q78 37 75 17Q75 6 89 5Z" fill="#fff8aa"/></g>
+<g class="mood night" fill="none" stroke-width="4"><path d="M58 70q9 10 18 0m27 0q9 10 18 0"/></g>
+
+<g class="mood blue"><g transform="translate(-45 0)"><ellipse cx="112" cy="70" rx="9" ry="11" stroke="none" fill="#193f77"/><path d="M112 62Q113 68 119 69Q113 70 112 77Q111 70 105 69Q111 68 112 62" fill="#fff" stroke="none"/></g><ellipse cx="112" cy="70" rx="9" ry="11" stroke="none" fill="#193f77"/><path d="M112 62Q113 68 119 69Q113 70 112 77Q111 70 105 69Q111 68 112 62" fill="#fff" stroke="none"/></g>
+<g class="daybow" transform="translate(123 39) rotate(19) scale(.48) translate(-48 -38)"><use href="#bowtie"/></g>
+</g>
+<ellipse cx="89" cy="116" rx="19" ry="18" fill="#fff" stroke="#f39ab8" stroke-width="2"/>
+<use class="aura" href="#star" x="74" y="101" width="30" height="30" stroke="none"/>
+<path d="M57 108c-8 13 12 24 18 12 4-10-8-12-11-12m57 0c8 13-12 24-18 12-4-10 8-12 11-12"/>
+</g></svg>
+<svg class="garden" viewBox="0 0 80 140" aria-hidden="true"><g class="sprig"><use href="#stem"/></g></svg><svg class="garden left" viewBox="0 0 80 140" aria-hidden="true"><g class="sprig"><use href="#stem"/></g></svg><div><div class=stats><em>5 unlocked</em><i></i>113 locked</div><div class=names></div></div></div></div></div>
+<div id=legend></div><footer><b>@aceop_xyz</b><span>Fan project · December 2026</span><span id=count aria-live=polite></span></footer></main>
+<dialog id=modal><button id=close aria-label=Close>×</button><div id=info></div><button class=pill id=action></button></dialog>
+<script>
+const $=s=>document.querySelector(s),grid=$('#grid'),modal=$('#modal'),search=$('#search'),pick=$('#pick'),hero=$('#hero')
+const rows=['H He','Li Be B C N O F Ne','Na Mg Al Si P S Cl Ar','K Ca Sc Ti V Cr Mn Fe Co Ni Cu Zn Ga Ge As Se Br Kr','Rb Sr Y Zr Nb Mo Tc Ru Rh Pd Ag Cd In Sn Sb Te I Xe','Cs Ba 57-71 Hf Ta W Re Os Ir Pt Au Hg Tl Pb Bi Po At Rn','Fr Ra 89-103 Rf Db Sg Bh Hs Mt Ds Rg Cn Nh Fl Mc Lv Ts Og','La Ce Pr Nd Pm Sm Eu Gd Tb Dy Ho Er Tm Yb Lu','Ac Th Pa U Np Pu Am Cm Bk Cf Es Fm Md No Lr'],models={H:'Hydrogen',He:'Helium',C:'Carbon',Ne:'Neon',Ar:'Argon'}
+const colors='ffcbd7 ffdfbc fff0ac c4efd9 a8eee8 bfe5ff cbd6ff dfccff fbd4f2 ffbddd'.split(' '),families='Alkali metals|Alkaline earth metals|Transition metals|Post-transition metals|Metalloids|Nonmetals|Halogens|Noble gases|Lanthanides|Actinides'.split('|')
+const tiles=[],tabs=[...document.querySelectorAll('.tabs button')]
+let mode=0,category=-1,marked=localStorage.prediction||'',visible=[]
+function add(parent,tag,cls,html){let el=document.createElement(tag);el.className=cls;el.innerHTML=html;parent.append(el);return el}
+function paint(el,f){el.style.setProperty('--c','#'+colors[f]);el.style.setProperty('--edge','color-mix(in srgb,#'+colors[f]+' 79%,#94556e)')}
+rows.forEach((row,i)=>{
+let n=[1,3,11,19,37,55,87,57,89][i],r=i+1+(i>6?1:0)
+if(i>6)add(grid,'div','series',families[i+1]).style.gridArea=r+' / 1 / auto / 4'
+row.split(' ').forEach((s,j)=>{
+let c=j+1+(i>6?3:i===0&&j?16:i>0&&i<3&&j>1?10:0)
+if(s.includes('-')){add(grid,'div','range',s).style.gridArea=r+' / 3';n+=15;return}
+let f=i>6?i+1:c===18?7:c===17?6:[1,6,7,8,15,16,34].includes(n)?5:[5,14,32,33,51,52].includes(n)?4:c<3?c-1:c<=12?2:3
+let name=models[s],el=add(grid,'button','cell'+(name?' open':''),'<small>'+n+'</small>'+(name?'<svg class=gem><use href="#star"/></svg><strong>'+name+'</strong>':'<svg class=lock><use href="#pad"/></svg><b>'+s+'</b>'))
+el.style.gridArea=r+' / '+c;paint(el,f)
+let t={el,s,f,n,name};tiles.push(t);el.title=(name||s)+' · '+n+' · '+families[f]+(name?' · Unlocked':' · Locked');el.setAttribute('aria-label',el.title)
+el.onclick=()=>detail(t)
+if(name)add($('.names'),'button','',name).onclick=el.onclick
+n++
+})})
+let legend=families.map((family,f)=>{let el=add($('#legend'),'button','','<i></i>'+family);paint(el,f);el.onclick=()=>{category=category===f?-1:f;update()};return el})
+function update(){
+let q=search.value.trim().toLowerCase()
+visible=tiles.filter(t=>{
+let yes=(mode===0||!!t.name===(mode===1))&&(category<0||category===t.f)&&(!q||t.s.toLowerCase().startsWith(q)||String(t.n)===q||t.name?.toLowerCase().includes(q))
+t.el.classList.toggle('dim',!yes);t.el.classList.toggle('chosen',t.s===marked);return yes})
+tabs.forEach((b,i)=>b.setAttribute('aria-pressed',i===mode));legend.forEach((b,i)=>b.setAttribute('aria-pressed',i===category))
+$('#count').textContent=visible.length+' of 118 highlighted'
+pick.textContent=marked?'Your pick: '+marked+' →':'Which element is next? →'
+$('#random').disabled=!visible.length
+}
+const library=[["Ar","13 Oct","Visual reasoning","Google combined visual perception with multi-step reasoning. Its teams used repeated visual reviews in Antigravity to refine detailed 3D scenes.","Earlier Gemini models","Argon improved spatial reasoning and visual coding. Give it a design reference and ask it to find layout issues before writing code.","Carbon","Move to Carbon when a visual fix turns into a long debugging task across multiple components.","Layout detective","Review a screenshot against a design reference and prioritize visible fixes.",["Ask for both images and their viewport sizes. Identify the reference and the current result.","Compare hierarchy, alignment, spacing, type and contrast. Separate observed differences from guesses.","Return the three most noticeable fixes with a likely CSS property and a visual check for each. Do not claim a pixel measurement without a scale."]],["C","28 Oct","Long debugging sessions","Google built Carbon on Argon and trained it to avoid shortcuts under pressure. Its engineers tested whether it could keep investigating a problem through repeated dead ends.","Argon","Argon is a good starting point for visual design. Carbon is the better fit for tracing a stubborn regression across files.","Hydrogen","Once the cause is clear, hand the small implementation and test runs to Hydrogen.","Regression tracker","Isolate the cause of a software regression and design a reproducible check.",["Collect expected behavior, observed behavior and the smallest reproducible example.","Trace the data flow and rank two likely causes. For each, propose one check that would rule it out.","Use available local tests to verify the leading explanation. Keep tests intact. Report the smallest proposed patch, supporting evidence and remaining uncertainty."]],["H","12 Nov","Fast implementation","Google designed Hydrogen for rapid execution. Its Antigravity Orchestrator can delegate implementation work to Hydrogen while another model handles planning.","Carbon","Carbon can investigate a difficult bug. Hydrogen is useful for the short edit, test and repeat cycle once the plan is settled.","Helium","For many independent edits, Helium is the efficiency upgrade. Google reports lower latency and cost on its tests.","Patch sprint","Turn one clearly scoped change into a small patch with a focused test.",["Restate the requested behavior and one acceptance criterion. Check the relevant files for existing conventions.","Make only the smallest requested change. Avoid unrelated refactoring and new dependencies.","Run the closest relevant test if available. Report changed files, test results and any manual check still needed."]],["Ne","18 Nov","Complex instructions","Google focused on following multi-step instructions and adapting to mid-task corrections. It evaluated Neon on tasks including dense charts and spreadsheet modeling.","Hydrogen","Use Hydrogen for a clear implementation task. Choose Neon when you need to reconcile several constraints or adjust a plan after feedback.","Helium","Neon can coordinate a plan. Helium can handle the repeated, independent checks within that plan.","Chart fact-checker","Check a written summary against a chart or spreadsheet for unsupported claims.",["Request the chart or table and the draft. Note units, date range, filters and missing labels.","Map each quantitative claim to a visible value or formula. Check denominators, rounding and percentage points.","Return a compact claim, evidence and correction table. Mark unreadable data as unknown. End with a corrected two-sentence summary."]],["He","18 Dec","High-volume work","Google optimized Helium for speed and parallel tasks. At default thinking, Google reports it matched Hydrogen’s best intelligence score with over 40% fewer output tokens.","Hydrogen","Use Helium for many small jobs, such as extracting actions from a batch of notes. Its efficiency matters most when the work repeats.","Neon","Choose Neon when the separate results need a single plan that accounts for changing instructions.","Inbox to actions","Turn a batch of notes or messages into a deduplicated task list.",["Read each provided item separately. Extract explicit actions, owners, due dates and a short source reference.","Merge duplicate actions and flag conflicting dates. Leave missing fields unassigned.","Return a table grouped by owner, followed by open questions. Keep source references and do not send messages or create calendar events."]]]
+const order=library.map(d=>tiles.find(t=>t.s===d[0]))
+const motion=matchMedia('(prefers-reduced-motion: reduce)')
+const pause=$('#pause')
+const art=$('.art')
+art.querySelectorAll(':scope > g:first-of-type > circle').forEach(c=>c.remove())
+art.querySelector('g').setAttribute('stroke-width','2')
+let wantX=0,wantY=0,gazeX=0,gazeY=0,boost=0
+art.setAttribute('role','button')
+art.setAttribute('tabindex','0')
+art.setAttribute('aria-label','Pet the kitten')
+document.addEventListener('pointermove',e=>{
+  if(motion.matches)return
+  const area=(modal.querySelector('.art')||art).getBoundingClientRect()
+  wantX=Math.tanh((e.clientX-area.left-area.width/2)/100)*4
+  wantY=Math.tanh((e.clientY-area.top-area.height*.45)/95)*3.3
+})
+document.addEventListener('keydown',e=>{
+ if(e.target.matches('.art')&&['Enter',' '].includes(e.key)){e.preventDefault();pet(e.target)}
+})
+function pet(svg){
+ const box=svg.getBoundingClientRect()
+ svg.classList.add('happy')
+ clearTimeout(svg.reset)
+ svg.reset=setTimeout(()=>svg.classList.remove('happy'),1050)
+ boost=1.9
+ if(motion.matches)return
+ const x=box.left+box.width/2,y=box.top+box.height*.4
+ for(let j=-5;j<=5;j++){
+ const dx=j*17,dy=-(modal.open?48:84)-Math.random()*32+Math.abs(j)*6
+ const size=j===0?35:j%2?17+Math.random()*9:14
+ fx(x,y,size,j!==0&&j%2===0?'star':'heart',j===0?'#ff6399':j%2?paintFX[current]:'#ffc351',[
+ {opacity:0,transform:'scale(.1)'},{opacity:1,offset:.22,transform:'translate('+dx*.6+'px,'+dy*.46+'px) rotate('+j*6+'deg) scale(1.15)'},
+ {opacity:1,offset:.57,transform:'translate('+dx+'px,'+dy*.81+'px) scale(.95)'},{opacity:0,transform:'translate('+dx*1.13+'px,'+dy+'px) rotate('+j*8+'deg) scale(.5)'}],1150+Math.random()*350,Math.abs(j)*38)
+ }
+}
+document.addEventListener('click',e=>{
+ const svg=e.target.closest('.art')
+ if(svg)pet(svg)
+})
+function planet(color,r,front){
+const dot=document.createElementNS('http://www.w3.org/2000/svg','circle')
+dot.setAttribute('fill',color);dot.setAttribute('stroke','#fff');dot.setAttribute('stroke-width','1.6');dot.setAttribute('r',r)
+if(front)art.append(dot);else art.querySelector('g').after(dot)
+return dot
+}
+;['#ff83b8','#a991ff','#ffbd55','#64c8cc','#87abff'].forEach((col,i)=>{
+for(let side of [false,true])planet(col,[8,7,6,5,6][i],side).setAttribute('class','dot')
+})
+order.forEach((t,i)=>t.el.style.setProperty('--phase',(-i*.92)+'s'))
+let elapsed=0,frame=0,last=0,orbits=[]
+function draw(time){
+const dt=last?Math.min(time-last,50):0;last=time
+elapsed+=dt*(1+boost);boost*=Math.exp(-dt/450)
+gazeX+=(wantX-gazeX)*(1-Math.exp(-dt/110));gazeY+=(wantY-gazeY)*(1-Math.exp(-dt/110))
+if(!motion.matches)(modal.querySelector('.eyes')||art.querySelector('.eyes')).setAttribute('transform','translate('+gazeX+' '+gazeY+')')
+orbits.forEach(dots=>dots.forEach((dot,j)=>{
+const i=j%5,angle=(i<3?1:-1)*.5585
+const a=(i<3?elapsed/1650+i*2*Math.PI/3:elapsed/2150+i*Math.PI+.68)
+const x=Math.cos(a)*78,y=Math.sin(a)*31
+dot.setAttribute('cx',90+x*Math.cos(angle)-y*Math.sin(angle));dot.setAttribute('cy',80+x*Math.sin(angle)+y*Math.cos(angle))
+dot.style.visibility=(j>=5)===(y>=0)?'visible':'hidden'
+}))
+if(!document.body.classList.contains('paused'))frame=requestAnimationFrame(draw)
+}
+function syncMotion(){
+cancelAnimationFrame(frame);last=0
+const stop=motion.matches
+document.body.classList.toggle('paused',stop)
+
+
+orbits=[...document.querySelectorAll('.art')].filter(a=>!modal.open||modal.contains(a)).map(a=>[...a.querySelectorAll('.dot')])
+draw(0)
+}
+
+motion.onchange=syncMotion
+modal.addEventListener('close',()=>{modal.classList.remove('reader');$('#info').innerHTML='';syncMotion()})
+syncMotion()
+function profile(index,view=0){
+const t=order[index], [sym,date,focus,story,prev,diff,next,contrast,skill,desc,steps]=library[index]
+const id=skill.toLowerCase().replaceAll(' ','-')
+const md=['---','name: '+id,'description: '+desc,'---','','# '+skill,'',...steps.map((x,i)=>(i+1)+'. '+x)].join('\n')
+const url='https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-'+(sym==='He'?'':'4-')+t.name.toLowerCase()+'/'
+modal.classList.add('reader');modal.style.setProperty('--tone','#'+colors[t.f])
+$('#info').innerHTML='<div class="cover"><div><small>'+date+' 2026 · '+sym+' · #'+t.n+'</small><h2>Gemini '+(sym==='He'?'':'4 ')+t.name+'</h2><span>'+focus+'</span></div></div><nav></nav><section class="sheet"></section><div class="foot"></div>'
+$('.cover').prepend(art.cloneNode(true))
+;['Story','Compare','Try a skill'].forEach((name,i)=>{const b=add($('.reader nav'),'button','',name);b.setAttribute('aria-pressed',i===view);b.onclick=()=>profile(index,i)})
+const section=$('.sheet')
+if(!view){
+section.innerHTML='<h3>How Google built it</h3><p>'+story+'</p><a target="_blank" rel="noopener" href="'+url+'">Read Google’s announcement ↗</a><div class="tip"><b>'+skill+'</b>'+desc+'<br><button style="margin-top:10px">Try this skill →</button></div>'
+$('.tip button').onclick=()=>profile(index,2)
+}else if(view===1){
+section.innerHTML='<h3>When to choose '+t.name+'</h3><p><b>Compared with '+prev+'</b><br>'+diff+'</p><p><b>When to switch to '+next+'</b><br>'+contrast+'</p><div class="note">Suggested workflows. The arrows below follow launch dates, not performance rankings.</div>'
+}else{
+section.innerHTML='<small>Custom skill · Gemini / Antigravity</small><h3 style="margin-top:6px">'+skill+'</h3><p>'+desc+'</p><ol>'+steps.map(s=>'<li>'+s+'</li>').join('')+'</ol><div class="skillbuttons"></div><p class="note">Paste the prompt into Gemini or save SKILL.md in .agents/skills/'+id+'/ in your Antigravity project. <a target="_blank" rel="noopener" href="https://antigravity.google/docs/skills/">Setup guide ↗</a></p>'
+const copy=add($('.skillbuttons'),'button','pill primary','Copy prompt')
+copy.onclick=async()=>{let s=[desc,...steps].join('\n');try{await navigator.clipboard.writeText(s);copy.textContent='Copied ✓'}catch{let box=add(section,'textarea','','');box.value=s;box.select();copy.textContent='Press Ctrl+C'}}
+add($('.skillbuttons'),'button','pill','Save SKILL.md').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([md],{type:'text/markdown'}));a.download='SKILL.md';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
+}
+let back=add($('.foot'),'button','','← '+(order[index-1]?.name||'First'))
+add($('.foot'),'span','','Release '+(index+1)+' / 5')
+let forward=add($('.foot'),'button','',(order[index+1]?.name||'Latest')+' →')
+back.disabled=!index;forward.disabled=index===4
+back.onclick=()=>profile(index-1,view);forward.onclick=()=>profile(index+1,view)
+if(!modal.open)modal.showModal()
+modal.scrollTop=0;syncMotion()
+}
+
+function detail(t){if(t.name)return profile(order.indexOf(t));
+let title=t.name?'Gemini '+(t.s==='He'?'':'4 ')+t.name:t.s
+$('#info').innerHTML='<div class=big>'+(t.name?'<svg><use href="#star"/></svg>':t.s)+'</div><small>'+t.s+' · Atomic number '+t.n+' · '+families[t.f]+'</small><h2>'+title+'</h2><p>'+(t.name?'Unlocked in this collection. This element inspired a Gemini model name.':'Locked in this collection. Would you choose '+t.s+' for the next Gemini model?')+'</p>'
+paint($('.big'),t.f)
+let a=$('#action')
+a.textContent=t.name?'Explore another model':marked===t.s?'Remove my pick':'Pick '+t.s+' next'
+a.onclick=()=>{if(t.name){let list=tiles.filter(x=>x.name);detail(list[(list.indexOf(t)+1)%5]);return}
+localStorage.prediction=marked=marked===t.s?'':t.s;update();modal.close()}
+if(!modal.open)modal.showModal()
+}
+tabs.forEach((b,i)=>b.onclick=()=>{mode=i;category=-1;search.value='';update()})
+search.placeholder='Search'
+search.oninput=()=>{update();if(visible.length)visible[0].el.scrollIntoView({inline:'center',block:'nearest'})}
+search.onkeydown=e=>{if(e.key==='Enter'&&visible.length)detail(visible.find(t=>t.s.toLowerCase()===search.value.toLowerCase())||visible[0])}
+$('#close').onclick=()=>modal.close()
+modal.onclick=e=>{if(e.target===modal)modal.close()}
+$('#random').onclick=()=>detail(visible[Math.floor(Math.random()*visible.length)])
+pick.onclick=()=>{if(marked)detail(tiles.find(t=>t.s===marked));else{tabs[2].click();pick.textContent='Choose a locked element below';tiles.find(t=>!t.name).el.focus()}}
+const scenes=['day','blue','rose','night'],labels=['Day','Blue Moon','Rose','Night']
+const paintFX=['#ff82b1','#65d8ff','#eb2148','#bd99ff']
+const iconPaths={
+heart:'<path d="M16 29C-12 11 7-3 16 8C25-3 44 11 16 29Z" fill="currentColor" stroke="white" stroke-width="1.8"/><path d="M7 12Q7 8 11 8" fill="none" stroke="white" stroke-width="3" stroke-linecap="round"/>',
+star:'<path d="M16 1Q17 14 31 16Q17 18 16 31Q14 18 1 16Q14 14 16 1" fill="currentColor" stroke="white" stroke-width="1.3"/>',
+rose:'<path d="M4 3Q36 1 26 24Q3 36 4 3" fill="currentColor"/><path d="M5 4Q9 16 24 24Q6 25 5 4" fill="#fff4"/>',
+blue:'<circle cx="16" cy="16" r="13" fill="#80daff44" stroke="#a6edff" stroke-width="2"/><path d="M7 14Q8 7 15 7" fill="none" stroke="white" stroke-width="3" stroke-linecap="round"/>',
+day:'<g fill="currentColor">'+[0,72,144,216,288].map(a=>'<ellipse cx="16" cy="8" rx="6" ry="8" transform="rotate('+a+' 16 16)"/>').join('')+'<circle cx="16" cy="16" r="5" fill="#ffe583"/></g>'}
+iconPaths.night=iconPaths.star
+function fx(x,y,size,kind,color,frames,duration,delay=0){
+ if(motion.matches)return
+ const el=document.createElement('span'),host=modal.open?modal:document.body
+ el.className='fx';el.setAttribute('aria-hidden','true')
+ el.innerHTML='<svg viewBox="0 0 32 32">'+iconPaths[kind]+'</svg>'
+ el.style.cssText='left:'+(x-size/2)+'px;top:'+(y-size/2)+'px;color:'+color+';width:'+size+'px;height:'+size+'px'
+ host.append(el)
+ el.animate(frames,{duration,delay,fill:'both',easing:'ease-out'}).finished.then(()=>el.remove(),()=>el.remove())
+}
+let trailTime=0
+document.addEventListener('pointermove',e=>{
+ if(e.pointerType!=='mouse'||motion.matches||performance.now()-trailTime<65||e.target.closest('input,textarea'))return
+ trailTime=performance.now()
+ fx(e.clientX+5,e.clientY+9,9+Math.random()*7,Math.random()<.33?'heart':'star','#ff91bd',[{opacity:.9,transform:'scale(.6)'},{opacity:1,transform:'translateY(5px)'},{opacity:0,transform:'translateY(21px) rotate(50deg) scale(.2)'}],550)
+})
+
+const switcher=$('#theme')
+let current=Math.max(0,scenes.indexOf(localStorage.kittenTheme||(localStorage.gardenNight==='1'?'night':'day')))
+function look(i){
+ current=i;document.body.dataset.look=scenes[i];document.body.classList.toggle('dark',i===1||i===3)
+ localStorage.kittenTheme=scenes[i];document.body.style.setProperty('--mini',miniPointer(paintFX[i]));document.body.style.setProperty('--miniHover',miniPointer('#fff2bd'))
+ const symbol=i===0?'<circle cx="16" cy="16" r="10" fill="#ffcb57" stroke="#ff9658" stroke-width="2"/>':i===2?'<circle cx="16" cy="16" r="13" fill="#ff4367"/><path d="M4 13Q19 1 22 15Q8 24 12 11Q26 5 28 16Q15 32 4 13" stroke="#9c1035" stroke-width="2" fill="none"/>':'<path d="M20 2A14 14 0 1 0 30 22Q9 25 20 2" fill="'+(i===1?'#6ddcff':'#ffe190')+'"/><path d="M25 3L27 9L32 11L27 12L25 18L23 12L18 11L23 9Z" fill="white"/>'
+ switcher.innerHTML='<svg viewBox="0 0 46 36"><path d="M1 32A22 22 0 0 1 45 32Z" fill="'+['#ffe4c9','#125494','#ffd2d8','#55447e'][i]+'"/><g transform="translate(10 8) scale(.8)">'+symbol+'</g></svg>'+labels[i]
+ switcher.title='Switch to '+labels[(i+1)%4];switcher.setAttribute('aria-label',labels[i]+'. '+switcher.title)
+}
+look(current)
+function blossom(x,y,r,turn){
+ const edge=[]
+ for(let k=0;k<144;k++){
+  const a=k*Math.PI/72
+  const petal=1+.11*Math.cos(7*a+turn)-.02*Math.cos(14*a+2*turn)
+  edge.push((x+Math.cos(a)*r*petal).toFixed(2)+'px '+(y+Math.sin(a)*r*petal).toFixed(2)+'px')
+ }
+ return 'polygon('+edge.join(',')+')'
+}
+function reveal(x,y,radius){
+ const frames=Array.from({length:36},(_,k)=>({clipPath:blossom(x,y,16+(radius-16)*k/35,k*1.7/35)}))
+ document.documentElement.animate(frames,{duration:1050,easing:'cubic-bezier(.42,.03,.2,1)',pseudoElement:'::view-transition-new(root)'})
+}
+function miniPointer(){
+ const base='#ff91bd',edge='#a44270'
+ const svg='<svg xmlns="http://www.w3.org/2000/svg" width="21" height="24" viewBox="52 20 184 216"><defs><linearGradient id="p" x2=".5" y2="1"><stop stop-color="#fff1f7"/><stop offset=".65" stop-color="'+base+'"/><stop offset="1" stop-color="'+base+'"/></linearGradient></defs><path fill="url(#p)" stroke="'+edge+'" stroke-width="11" d="M64 55C63 35 83 25 99 37L216 132C232 145 222 168 204 168L165 167Q150 167 139 180L108 216C95 232 72 222 71 205Z"/><path d="M80 72L83 129" stroke="white" stroke-width="9" stroke-linecap="round" opacity=".85"/></svg>'
+ return 'url("data:image/svg+xml,'+encodeURIComponent(svg)+'") 2 3'
+}
+let shifting=false
+switcher.onclick=async()=>{
+ if(shifting)return
+ const i=(current+1)%4,r=switcher.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2
+ if(motion.matches||!document.startViewTransition){look(i);return}
+ shifting=true
+ const radius=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y))*1.18
+ try{
+  const tr=document.startViewTransition(()=>look(i))
+  await tr.ready
+  reveal(x,y,radius)
+  await tr.finished
+ }catch{if(current!==i)look(i)}
+ finally{shifting=false}
+}
+let mq=matchMedia('(max-width:759px)')
+function resize(){(mq.matches?$('#mobile'):grid).prepend(hero)}
+mq.onchange=resize;resize();update()
+const posts=[["The first time I asked Helium a question In gemini chat it hallucinated on a basic question even after web search.","GeminiAI","https://www.reddit.com/r/GeminiAI/comments/1yp5yrg/helium_is_unbelievably_fast_it_finished_a_task/"],["After lots of testing, Gemini 3 is a mixed bag – but a useful addition.","@hrishioa","https://x.com/hrishioa/status/1991691037035884754"],["I like better how gemini 3 pro talks, but yeah, gemini pro 2.5 kept way better track of the details.","GeminiAI","https://www.reddit.com/r/GeminiAI/comments/1pi1x16/gemini_3_pro_feels_dumber_and_more_annoying_than/"],["And I made more tests and Gemini 3 seems not capable at all to read the audio content and just make everything up.","Bard","https://www.reddit.com/r/Bard/comments/1p1i2vk/is_gemini3_a_let_down_for_noncoders/"],["Things like picking the right skill or MCP tool based on the prompt failed consistently on Hydrogen (on my experience).","GeminiAI","https://www.reddit.com/r/GeminiAI/comments/1yo3286/with_helium_out_what_are_the_use_cases_for/"],["Argon was great, though at some moment I questioned it's decisions and overconfidence.","GeminiAI","https://www.reddit.com/r/GeminiAI/comments/1xcbqfu/1_week_later_thoughts_on_gemini_4_argon/"],["For me carbon was good quality but slow.","GeminiAI","https://www.reddit.com/r/GeminiAI/comments/1ycl0ny/gemini_4_neons_benchmarks_when_i_saw_them_at/"],["Got terrible results for instruction following, reverted to 2.5 for now.","Bard","https://www.reddit.com/r/Bard/comments/1pp7zib/gemini_30_flash_is_fucking_amazing/"],["I feel Gemini is lazy, it tried to answer without using Internet until explicitly asked.","GeminiAI","https://www.reddit.com/r/GeminiAI/comments/1pn5ylb/g3_pro_or_chatgpt_52_which_one_feels_smarter_to/"],["Overall, for quick sites and prototypes, I'm reaching for Helium first now.","GeminiAI","https://www.reddit.com/r/GeminiAI/comments/1ypfsjd/helium_is_scary_good_crazy_fast/"],["I hit the limit in around 4–6 prompts with Argon.","GeminiAI","https://www.reddit.com/r/GeminiAI/comments/1xp4u4z/gemini_4_argon_looks_impressive_on_benchmarks_but/"],["Gemini 3.5 seems worse than the old free tier from a chatbot perspective.","GeminiAI","https://www.reddit.com/r/GeminiAI/comments/1ti22ud/is_35_flash_good_or_bad/"],["Gemini 2.5 Flash Lite seems very dumb right now, can't follow a schema (unless you set a 5k sys prompt).","Bard","https://www.reddit.com/r/Bard/comments/1lebwu8"],["Claude is really good for writing drafts but I still prefer Gemini for research and deep dives","GeminiAI","https://www.reddit.com/r/GeminiAI/comments/1ujj31x/35_flash_is_the_best_fast_model/"],["Sometimes Gemini 3 might be a little too instruction following.","@emollick","https://x.com/emollick/status/1991394644039766069"],["2.5 Pro was genuinely great. 3.0 Pro was very solid for a while. 3.1 Pro is a regression so sharp it's impressive.","GeminiAI","https://www.reddit.com/r/GeminiAI/comments/1swe1gp/genuine_question_to_longtime_gemini_subscribers/"],["What I don’t like that much is that Carbon is much slower than Argon, but uses less tokens generally.","GeminiAI","https://www.reddit.com/r/GeminiAI/comments/1xhu2sn/gemini_4_carbon_annonced/"],["gemini 3.0 has been consistently worse in all of my chats","Bard","https://www.reddit.com/r/Bard/comments/1p4u7lk/about_3_pro/"],["I hit rate limit in 3.1 with one message","Bard","https://www.reddit.com/r/Bard/comments/1rpnbdw/gemini_3_pro_gone_on_ai_studio/"],["Coding for prod stuff with Gemini CLI using 3.1 Pro has been great though!","Bard","https://www.reddit.com/r/Bard/comments/1r93jns/gemini_31_pro_sucks_at_vibecoding/"],["I like Argon's writing style and literate approach to philosophical and social issues.","GoogleGeminiAI","https://www.reddit.com/r/GoogleGeminiAI/comments/1x5nuyn/out_of_gemini_4_argon_usage_after_10_messages/"],["Havent used argon cause it drained my limit quickly.","GeminiAI","https://www.reddit.com/r/GeminiAI/comments/1y05tog/how_does_the_new_neon_model_feel_to_use_in_coding/"],["Gemini 3 Pro is even worse than 2.5 at RP for some reason.","Bard","https://www.reddit.com/r/Bard/comments/1p0y9dx/gemini_3_pro_is_trash_at_rp/"],["I have no issues with creative writing with Gemini pro in that regard.","GeminiAI","https://www.reddit.com/r/GeminiAI/comments/1ryp826/gemini_piss_me_off_creative_writing/"],["I have been using Gemini models since a few months. 3.5 Flash worked pretty good for my properly documented codebase.","GeminiAI","https://www.reddit.com/r/GeminiAI/comments/1v5htdr/gemini_36_flash_has_been_really_good/"],["I never faced these problems with 2.5 pro that model had excellent memory and a strong context window.","GeminiAI","https://www.reddit.com/r/GeminiAI/comments/1s1rwn6/gemini_31_pro_is_sht/"],["Gemini struggles with hallucinations and instruction-following.","GeminiAI","https://www.reddit.com/r/GeminiAI/comments/1oaqy5z"],["Gemini 2.5 Pro used to be a great model, with a huge context window and it never said you were out of credits.","GeminiAI","https://www.reddit.com/r/GeminiAI/comments/1s1rwn6/gemini_31_pro_is_sht/"],["In Antigravity, 3.5 flash is highly poor.","GeminiAI","https://www.reddit.com/r/GeminiAI/comments/1ti22ud/is_35_flash_good_or_bad/"],["Neon just blasted through the same task with no complaints where Astra failed miserably.","GeminiAI","https://www.reddit.com/r/GeminiAI/comments/1yo7xrr/neon_is_impressive_and_i_am_not_easily_impressed/"],["I just tried flash 3.5, and to be fair, I didn’t hit any limits (I’m a free user).","GeminiAI","https://www.reddit.com/r/GeminiAI/comments/1tj1xxn/is_usage_limit_the_only_problem_with_35/"],["I've been using 3.6 flash now for a bit and actually really enjoy the changes over 3.5.","GeminiAI","https://www.reddit.com/r/GeminiAI/comments/1v5ttnb/36_flash_review_after_a_few_days/"],["argon really is that guy. neon has lots of drift and mistakes honestly. i havent bothered w carbon as i only have pro sub","GeminiAI","https://www.reddit.com/r/GeminiAI/comments/1ybf85v/is_gemini_4_that_much_better_or_just_hype/"],["I tried it out in 3D-Modeling in Blender and the speed is insane, way better than Neon AND lower usage.","GeminiAI","https://www.reddit.com/r/GeminiAI/comments/1yo0jov/what_do_yall_think_about_gemini_helium/"],["I got google workplace with the gemini expanded access addon and it has been terrible lately","GeminiAI","https://www.reddit.com/r/GeminiAI/comments/1ubumtf/guys_seriously_what_happened_to_gemini_is_it_the/"],["Argon, is barely useful on Pro plan (my experience).","GeminiAI","https://www.reddit.com/r/GeminiAI/comments/1xp4u4z/gemini_4_argon_looks_impressive_on_benchmarks_but/"],["I'm pretty decided after a couple of weeks of intense experimentation - Gemini 3 is not a good model.","Bard","https://www.reddit.com/r/Bard/comments/1p8zudk/gemini_3_pro_it_just_doesnt_work/"],["One of the most striking thing about gemini-3-pro is how much better it is with several iterations.","@htihle","https://x.com/htihle/status/1991137526480810470"],["In my experience, Gemini 2.5 Flash-Lite is better suited for the tasks it's designed for.","Bard","https://www.reddit.com/r/Bard/comments/1qsw48h/the_gemini_25_flashlight_is_faster_and_more/"],["Gemini is unusable for me until hallucinations are dealt with.","GeminiAI","https://www.reddit.com/r/GeminiAI/comments/1oaqy5z"],["I always thought Gemini 2.5 was the smartest AI around and constantly told people to use it over chatGPT etc.","GeminiAI","https://www.reddit.com/r/GeminiAI/comments/1pi1x16/gemini_3_pro_feels_dumber_and_more_annoying_than/"],["Gemini 3 Pro did surprisingly well, but it did miss a few. 23 out of 33.","GeminiAI","https://www.reddit.com/r/GeminiAI/comments/1pn5ylb/g3_pro_or_chatgpt_52_which_one_feels_smarter_to/"],["I was tired of chat gpt business lack of context/memory and Gemini pro is much better.","GeminiAI","https://www.reddit.com/r/GeminiAI/comments/1nr3vb6/its_gemini_pro_worth_it/"],["But I have noticed that 3.6 flash is a really really good model for code implementations.","GeminiAI","https://www.reddit.com/r/GeminiAI/comments/1v5htdr/gemini_36_flash_has_been_really_good/"],["If there's one weakness that Gemini genuinely has, it is a hallucination issue.","GeminiAI","https://www.reddit.com/r/GeminiAI/comments/1ujj31x/35_flash_is_the_best_fast_model/"],["For creative writing Gemini 2.5 pro has taken a few steps backwards.","Bard","https://www.reddit.com/r/Bard/comments/1kvu4bi/creative_writing_gemini_25_pro_was_perfect_for_my/"],["3.6 has been much better and erased the mistakes of 3.5","GeminiAI","https://www.reddit.com/r/GeminiAI/comments/1v5htdr/gemini_36_flash_has_been_really_good/"],["I think it is quite good at coding, but it is not as good as Claude at UI (neon vs opus).","GeminiAI","https://www.reddit.com/r/GeminiAI/comments/1ypi0u6/whats_your_take_on_gemini_for_coding/"],["I've been using Gemini 3.0 Deep Think for a couple of days now, and it's giving me super accurate results.","Bard","https://www.reddit.com/r/Bard/comments/1p37vxk/gemini_30_deep_think/"],["2.5 pro is better in instruction following and much better creative writting","Bard","https://www.reddit.com/r/Bard/comments/1pod0wu/at_what_is_gemini_25_pro_better_than_30_pro/"],["Argon is a big step up : less sycophantic, which is good cause 3.8 was too much of a yes man.","GeminiAI","https://www.reddit.com/r/GeminiAI/comments/1xcbqfu/1_week_later_thoughts_on_gemini_4_argon/"],["The 2.5 version of the model had such a distinct rhythm that felt a bit more raw in a good way.","GeminiAI","https://www.reddit.com/r/GeminiAI/comments/1ypv4u5/creative_writing/"],["Yes, Argon eats up tokens/credits FAST...","GoogleGeminiAI","https://www.reddit.com/r/GoogleGeminiAI/comments/1x5nuyn/out_of_gemini_4_argon_usage_after_10_messages/"],["Gemini 3 comes out, it's... not great, but, in the end, it's not completely unusable.","Bard","https://www.reddit.com/r/Bard/comments/1qql952/gemini_3_pro_in_app_is_a_catastrophe/"],["I also use Kilocode, but Gemini 2.5 Pro is by far the worst model — it’s even weaker than GPT-5-Nano or Qwen3-Coder-480B.","GeminiAI","https://www.reddit.com/r/GeminiAI/comments/1oaqy5z"],["Writing is Gemini3’s greatest weakness.","Bard","https://www.reddit.com/r/Bard/comments/1p8zudk/gemini_3_pro_it_just_doesnt_work/"],["Over 1000 of my C++ and C# coding threads on Gemini 1.5 Pro just vanished.","GeminiAI","https://www.reddit.com/r/GeminiAI/comments/1sfbumw/is_anyone_elses_gemini_advanced_wiping_out/"],["Helium is pretty good, but the rates seem exceedingly low in AI Studio.","GeminiAI","https://www.reddit.com/r/GeminiAI/comments/1ypv4u5/creative_writing/"],["I replaced them with 3.6 flash in Antigravity and it just implements so fast and runs the proper tests.","GeminiAI","https://www.reddit.com/r/GeminiAI/comments/1v5htdr/gemini_36_flash_has_been_really_good/"],["I still use Gemini 2.5 Pro for my QBASIC 64 Phoenix Edition coding.","Bard","https://www.reddit.com/r/Bard/comments/1pod0wu/at_what_is_gemini_25_pro_better_than_30_pro/"],["So far, I can say that 3.1 is unbelievably dumb, 3.8 is just dumb, but Argon genuinely surprised me.","GeminiAI","https://www.reddit.com/r/GeminiAI/comments/1xcbqfu/1_week_later_thoughts_on_gemini_4_argon/"],["3.0 was able to rewrite locale files on its own without errors","Bard","https://www.reddit.com/r/Bard/comments/1r93jns/gemini_31_pro_sucks_at_vibecoding/"],["Also I prefer to use 2.5 flash over 2.5 pro for translation of long text.","Bard","https://www.reddit.com/r/Bard/comments/1pp177o/gemini_30_flash_is_insane_benchmarks_are_in/"],["Gemini 2.5 was bad and everytime u have to correct it.","GoogleGeminiAI","https://www.reddit.com/r/GoogleGeminiAI/comments/1p0r8wx/how_are_you_all_feeling_about_gemini_3_im/"],["I’ve had really good luck with Neon and like the cadence and output I get from it.","GeminiAI","https://www.reddit.com/r/GeminiAI/comments/1ycl0ny/gemini_4_neons_benchmarks_when_i_saw_them_at/"],["I think 3.1 pro was not made for coding.","Bard","https://www.reddit.com/r/Bard/comments/1raa4uc/31_pro_performance/"],["Today Gemini’s hallucinating very hard at images","GeminiAI","https://www.reddit.com/r/GeminiAI/comments/1pdr66f/what_happen_to_gemini_3_pro/"],["I haven't tried Helium yet, but Hydrogen worked fine for me on coding tasks.","GeminiAI","https://www.reddit.com/r/GeminiAI/comments/1yo3286/with_helium_out_what_are_the_use_cases_for/"],["My experience with Gemini Pro 2.5 has revealed several instances of unreliable behavior.","GeminiAI","https://www.reddit.com/r/GeminiAI/comments/1nr3vb6/its_gemini_pro_worth_it/"],["Writing skills : 3.8 flash was fun, but Argon is downright hilarious.","GeminiAI","https://www.reddit.com/r/GeminiAI/comments/1xcbqfu/1_week_later_thoughts_on_gemini_4_argon/"],["Neon isn't bad at writing though. it's very, very intelligent","GeminiAI","https://www.reddit.com/r/GeminiAI/comments/1ypv4u5/creative_writing/"],["And still unuseable for creative tasks, but that's how Gemini is.","Bard","https://www.reddit.com/r/Bard/comments/1pp7zib/gemini_30_flash_is_fucking_amazing/"],["Chatgpt responses have been nerfed for a long time and it hallucinates way more than Gemini.","GeminiAI","https://www.reddit.com/r/GeminiAI/comments/1ujj31x/35_flash_is_the_best_fast_model/"],["I can tell what ChatGPT-5.1 is doing and what tools it is using, I can’t with Gemini 3.","@emollick","https://x.com/emollick/status/1993022071836717206"],["I think Gemini 2.5 Pro is better at analyzing videos.","Bard","https://www.reddit.com/r/Bard/comments/1qp3k23/gemini_25_pro_vs_3_pro/"],["I find Gemini 3.0 Pro (on AI Studio) the most intelligent AI model when it comes to conversation.","Bard","https://www.reddit.com/r/Bard/comments/1pccgkr/extremely_impressed_by_gemini_30_pro_please_dont/"],["Neon is faster but less creative but can make a game in antigravity quickly and competently.","GeminiAI","https://www.reddit.com/r/GeminiAI/comments/1ybf85v/is_gemini_4_that_much_better_or_just_hype/"],["Personally, I preferred Hydrogen though... hopefully Helium improves over time.","GeminiAI","https://www.reddit.com/r/GeminiAI/comments/1ynxvtt/anyone_else_on_gemini_4_hydrogen_high_noticing/"],["I think argon 4 is the first usable model for the agentic coding task but, the reality is that opus 5.5 is just too good.","GeminiAI","https://www.reddit.com/r/GeminiAI/comments/1xcbqfu/1_week_later_thoughts_on_gemini_4_argon/"],["There's one thing, Argon really impressed me with: Writing poems or song texts in German.","GeminiAI","https://www.reddit.com/r/GeminiAI/comments/1xcbqfu/1_week_later_thoughts_on_gemini_4_argon/"],["Gemini 2.5 flash with thinking off was the best balance speed-cost with one-shot extraction.","Bard","https://www.reddit.com/r/Bard/comments/1lebwu8"],["Agree, Pro 3.1 directly via AI Studio (where it is just the raw API) is still really good.","GeminiAI","https://www.reddit.com/r/GeminiAI/comments/1ueyjss/31_pro_is_really_good/"],["Then Pro 2.5 comes for me, it is again excellent at understanding nuances.","Bard","https://www.reddit.com/r/Bard/comments/1owrfry"],["I have to admit since 3.0 that frontend is where it excels.","Bard","https://www.reddit.com/r/Bard/comments/1raa4uc/31_pro_performance/"],["NO, even on paid tiers this new Gemini Flash model performs extremely bad!","GeminiAI","https://www.reddit.com/r/GeminiAI/comments/1tykr8h/am_i_the_only_one_feeling_that_gemini_is/"],["The new 3.5 flash is great and compensates for all the quota limits we've got.","GeminiAI","https://www.reddit.com/r/GeminiAI/comments/1tiehbf/i_love_35_flash_and_hate_31_flashlite/"],["In my experience, 2.5 could handle up to 250,000 at its upper limits. 3.0 could barely do 210,000.","GeminiAI","https://www.reddit.com/r/GeminiAI/comments/1pi1x16/gemini_3_pro_feels_dumber_and_more_annoying_than/"],["Gemini 3.5 Flash handles more complex and creative stuff a little better than Flash-Lite.","GeminiAI","https://www.reddit.com/r/GeminiAI/comments/1u69ait/does_gemini_feel_more_useful_for_quick_answers/"],["Neon has actually been so good that I haven't even bothered with Carbon yet.","GeminiAI","https://www.reddit.com/r/GeminiAI/comments/1yknccy/gemini_neon_has_been_invaluable_as_a_reviewer_to/"],["I tried Gemini 3 Flash and it was a real pain.","Bard","https://www.reddit.com/r/Bard/comments/1pwlkun/gemini_3_pro_and_flash_are_good_but_still_not_top/"],["Best features for me is the Gemini 2.5 Pro, the NotebookLM Pro and the 2tb Storage that can be shared with family.","GeminiAI","https://www.reddit.com/r/GeminiAI/comments/1nr3vb6/its_gemini_pro_worth_it/"],["It's not, pro 3.1 is a better model at everything, including code","GeminiAI","https://www.reddit.com/r/GeminiAI/comments/1ssonw8/gemini_3_pro_is_broken_for_everydayacademic_use/"],["Did a v1 in argon, and my v2 in Neon, and neon is amazing.","GeminiAI","https://www.reddit.com/r/GeminiAI/comments/1ypi0u6/whats_your_take_on_gemini_for_coding/"],["Not perfect, and this is just a first impression, but the jump from Hydrogen surprised me.","GeminiAI","https://www.reddit.com/r/GeminiAI/comments/1ypfsjd/helium_is_scary_good_crazy_fast/"],["So I switched to Gemini 3.0 Flash since this model worked way better before.","Bard","https://www.reddit.com/r/Bard/comments/1tja9ci/is_gemini_35_flash_better_or_is_gemini_3_flash/"],["Gemini 2.5 Flash lite is so bad, just use Deepseek v3.2 at this point, considering it is better BY A MILE.","SillyTavernAI","https://www.reddit.com/r/SillyTavernAI/comments/1yjo43u/a_question_about_gemini_25/"],["ATM I pref Neon over Opus 5.5 as well in coding.","GeminiAI","https://www.reddit.com/r/GeminiAI/comments/1ybf85v/is_gemini_4_that_much_better_or_just_hype/"],["The quality of pictures and text is crap on Gemini.","Bard","https://www.reddit.com/r/Bard/comments/1pqjtov/what_the_hell_is_happening_with_this_tool/"],["While Gemini is like a very smart but grumpy RP partner.","Bard","https://www.reddit.com/r/Bard/comments/1owrfry"],["Essentially, Hydrogen is much better as just a chatbot rather than for coding.","GeminiAI","https://www.reddit.com/r/GeminiAI/comments/1xwxs1b/hydrogen_review/"],["I think Pro 3.1 and Flash 3.5 are great and they work really well for me.","GeminiAI","https://www.reddit.com/r/GeminiAI/comments/1ueyjss/31_pro_is_really_good/"],["Neon is best but I find hydrogen and older flash is much capable.","GeminiAI","https://www.reddit.com/r/GeminiAI/comments/1ycqz51/i_thought_gemini_4_neon_was_just_propaganda_and/"]]
+const route=$('#route'),reviews=$('#reviews')
+;(()=>{
+const lanes=[],palette=['#ffc4db','#94dafe','#b6efd9','#ffd69d','#cbbdff']
+for(let i=0;i<10;i++){
+ const lane={offset:i*.371,items:[],speed:(19+(i*7)%13)}
+ lanes.push(lane)
+ posts.filter((_,n)=>n%10===i).forEach(([quote,source,url],j)=>{
+  const tweet=source.startsWith('@'),a=add(reviews,'a','arc','<b></b><span></span>')
+  const badge=add(a.firstChild,'img','','')
+  badge.src=tweet?'data:image/svg+xml;base64,PHN2ZyByb2xlPSJpbWciIHZpZXdCb3g9IjAgMCAyNCAyNCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48dGl0bGU+WDwvdGl0bGU+PHBhdGggZmlsbD0iIzAwMCIgZD0iTTE4LjkwMSAxLjE1M2gzLjY4bC04LjA0IDkuMTlMMjQgMjIuODQ2aC03LjQwNmwtNS44LTcuNTg0LTYuNjM4IDcuNTg0SC40NzRsOC42LTkuODNMMCAxLjE1NGg3LjU5NGw1LjI0MyA2LjkzMlpNMTcuNjEgMjAuNjQ0aDIuMDM5TDYuNDg2IDMuMjRINC4yOThaIi8+PC9zdmc+':'data:image/svg+xml;base64,PHN2ZyByb2xlPSJpbWciIHZpZXdCb3g9IjAgMCAyNCAyNCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48dGl0bGU+UmVkZGl0PC90aXRsZT48cGF0aCBmaWxsPSIjZmY0NTAwIiBkPSJNMTIgMEM1LjM3MyAwIDAgNS4zNzMgMCAxMmMwIDMuMzE0IDEuMzQzIDYuMzE0IDMuNTE1IDguNDg1bC0yLjI4NiAyLjI4NkMuNzc1IDIzLjIyNSAxLjA5NyAyNCAxLjczOCAyNEgxMmM2LjYyNyAwIDEyLTUuMzczIDEyLTEyUzE4LjYyNyAwIDEyIDBabTQuMzg4IDMuMTk5YzEuMTA0IDAgMS45OTkuODk1IDEuOTk5IDEuOTk5IDAgMS4xMDUtLjg5NSAyLTEuOTk5IDItLjk0NiAwLTEuNzM5LS42NTctMS45NDctMS41Mzl2LjAwMmMtMS4xNDcuMTYyLTIuMDMyIDEuMTUtMi4wMzIgMi4zNDF2LjAwN2MxLjc3Ni4wNjcgMy40LjU2NyA0LjY4NiAxLjM2My40NzMtLjM2MyAxLjA2NC0uNTggMS43MDctLjU4IDEuNTQ3IDAgMi44MDIgMS4yNTQgMi44MDIgMi44MDIgMCAxLjExNy0uNjU1IDIuMDgxLTEuNjAxIDIuNTMxLS4wODggMy4yNTYtMy42MzcgNS44NzYtNy45OTcgNS44NzYtNC4zNjEgMC03LjkwNS0yLjYxNy03Ljk5OC01Ljg3LS45NTQtLjQ0Ny0xLjYxNC0xLjQxNS0xLjYxNC0yLjUzOCAwLTEuNTQ4IDEuMjU1LTIuODAyIDIuODAzLTIuODAyLjY0NSAwIDEuMjM5LjIxOCAxLjcxMi41ODUgMS4yNzUtLjc5IDIuODgxLTEuMjkxIDQuNjQtMS4zNjV2LS4wMWMwLTEuNjYzIDEuMjYzLTMuMDM0IDIuODgtMy4yMDcuMTg4LS45MTEuOTkzLTEuNTk1IDEuOTU5LTEuNTk1Wm0tOC4wODUgOC4zNzZjLS43ODQgMC0xLjQ1OS43OC0xLjUwNiAxLjc5Ny0uMDQ3IDEuMDE2LjY0IDEuNDI5IDEuNDI2IDEuNDI5Ljc4NiAwIDEuMzcxLS4zNjkgMS40MTgtMS4zODUuMDQ3LTEuMDE3LS41NTMtMS44NDEtMS4zMzgtMS44NDFabTcuNDA2IDBjLS43ODYgMC0xLjM4NS44MjQtMS4zMzggMS44NDEuMDQ3IDEuMDE3LjYzNCAxLjM4NSAxLjQxOCAxLjM4NS43ODUgMCAxLjQ3My0uNDEzIDEuNDI2LTEuNDI5LS4wNDYtMS4wMTctLjcyMS0xLjc5Ny0xLjUwNi0xLjc5N1ptLTMuNzAzIDQuMDEzYy0uOTc0IDAtMS45MDcuMDQ4LTIuNzcuMTM1LS4xNDcuMDE1LS4yNDEuMTY4LS4xODMuMzA1LjQ4MyAxLjE1NCAxLjYyMiAxLjk2NCAyLjk1MyAxLjk2NCAxLjMzIDAgMi40Ny0uODEgMi45NTMtMS45NjQuMDU3LS4xMzctLjAzNy0uMjktLjE4NC0uMzA1LS44NjMtLjA4Ny0xLjc5NS0uMTM1LTIuNzY5LS4xMzVaIi8+PC9zdmc+'
+  badge.alt=tweet?'X':'Reddit'
+  a.lastChild.textContent=quote
+  a.lastChild.dataset.source=tweet?source:'r/'+source
+  a.setAttribute('aria-label',badge.alt+' • '+a.lastChild.dataset.source+' • '+quote)
+  a.href=tweet?url:url+'#:~:text='+encodeURIComponent(quote.slice(0,55))
+  a.target='_blank';a.rel='noopener noreferrer'
+  a.style.setProperty('--tint',palette[(i+j*3)%5])
+  a.onpointerenter=e=>{if(e.pointerType==='mouse')lane.hover=a}
+  a.onpointerleave=()=>lane.hover=null
+  a.onfocus=()=>lane.focus=a
+  a.onblur=()=>lane.focus=null
+  a.onclick=e=>{
+   if(dragged){e.preventDefault();dragged=false;return}
+   if(lastTouch&&!a.classList.contains('chosen')){
+    e.preventDefault();clearChoice();a.classList.add('chosen');lane.chosen=a
+   }
+  }
+  lane.items.push(a)
+ })
+}
+function clearChoice(){for(const lane of lanes){lane.chosen?.classList.remove('chosen');lane.chosen=null}}
+let drag,lastTouch=false,dragged=false
+document.addEventListener('pointerdown',e=>{
+ dragged=false;lastTouch=e.pointerType==='touch'
+ const tile=e.target.closest('.arc')
+ if(!tile?.classList.contains('chosen'))clearChoice()
+ if(tile)drag={x:e.clientX,lane:lanes.find(l=>l.items.includes(tile))}
+})
+document.addEventListener('pointermove',e=>{
+ if(!drag||e.clientX-drag.x<4)return
+ dragged=true;drag.lane.offset+=(e.clientX-drag.x)/step;drag.x=e.clientX;paintRows(0)
+})
+for(const type of ['pointerup','pointercancel'])document.addEventListener(type,()=>drag=null)
+let step,w,h,pitch
+function measure(){
+ w=reviews.clientWidth;h=reviews.clientHeight
+ if(!w)return
+ step=Math.min(400,Math.max(270,w*.245))
+ pitch=h/10
+ reviews.style.setProperty('--width',step-12+'px')
+ reviews.style.setProperty('--height',Math.max(35,pitch-10)+'px')
+ paintRows(0)
+}
+function paintRows(dt){
+ if(!w)return
+ lanes.forEach((lane,i)=>{
+  if(!lane.hover&&!lane.focus&&!lane.chosen&&drag?.lane!==lane)lane.offset+=dt*lane.speed/1000/step
+  const count=lane.items.length
+  lane.items.forEach((a,j)=>{
+   const x=(((j+lane.offset+1)%count+count)%count-1)*step
+   const visible=x<w+5&&x> -step
+   if(a.hidden===visible)a.hidden=!visible
+   if(!visible)return
+   const y=4+i*pitch
+   const open=lane.hover===a||lane.focus===a||lane.chosen===a
+   const left=open?Math.max(0,Math.min(w-step+12,x)):x
+   const top=open?Math.min(y,h-a.offsetHeight-6):y
+   a.style.transform='translate3d('+left+'px,'+top+'px,0)'
+  })
+ })
+}
+new ResizeObserver(measure).observe(reviews)
+let previous=0,frameId
+function roll(time){
+ if(!document.body.classList.contains('reading')||motion.matches)return
+ paintRows(Math.min(48,time-previous))
+ previous=time;frameId=requestAnimationFrame(roll)
+}
+function restart(){cancelAnimationFrame(frameId);measure();frameId=requestAnimationFrame(roll)}
+motion.addEventListener('change',restart)
+const skillLink=$('#skillsNav'),shelf=$('#shelf'),catalog="Gemini\ngoogle-gemini/gemini-skills|Gemini skills|Build Gemini API apps and call models from the command line.\ngoogle-labs-code/stitch-skills|Stitch skills|Turn screen designs into components with Gemini CLI or Antigravity.\ngoogle/skills|Google skills|Browse Google product skills, including Gemini on Vertex AI.\nDesign\nLeonxlnx/taste-skill|Taste Skill|Art direction and visual hierarchy from references.\npbakaus/impeccable|Impeccable|Critique layouts and refine spacing, color and typography.\nnextlevelbuilder/ui-ux-pro-max-skill|UI/UX Pro Max|Explore palettes, type pairings and interface patterns.\nNutlope/hallmark|Hallmark|Choose a visual direction and review the result.\nanthropics/skills/tree/main/skills/frontend-design|Frontend Design|Build expressive, production-ready interfaces.\nVoltAgent/awesome-design-md|Awesome DESIGN.md|Browse design systems for your next project.\nheydamir/unslop|Unslop|Spot generic patterns and rework the design.\nvercel-labs/agent-skills|Web Design Guidelines|Review accessibility and usability.\njakubkrehel/skills|Jakub Krehel|Fine-tune typography, shadows and details.\nMotion\nemilkowalski/skills|Emil Kowalski|Make UI interactions feel responsive.\ngreensock/gsap-skills|GSAP|Choreograph timelines and scrolling scenes.\nnateherkai/scroll-craft|Scrollcraft|Build scroll-driven stories.\nLottieFiles/motion-design-skill|LottieFiles|Plan motion timing and choreography.\nmotiondivision/ai-kit|Motion AI Kit|Animate components and gestures.\nJakubantalik/transitions.dev|Transitions.dev|Explore transition patterns.\nNiazMorshed2007/reanimate|Reanimate|Study motion from an example.\nkylezantos/design-motion-principles|Design Motion Principles|Review animation choices and feedback.\noil-oil/oil-motion|Oil Motion|Connect motion to scrolling, touch and pointer input.\nscrolltide/ai-studio-skill|Scrolltide AI Studio|Plan cinematic web sequences.\nsystoai-design/astra-animation|Astra Animation|Compose cinematic product animation.\npradeepxkapoor/living-atlas|Living Atlas|Create illustrated ink and wash scenes.\n3D\nCloudAI-X/threejs-skills|Three.js|Build and light interactive 3D scenes.\ngokayfem/shader-skills|Shader Skills|Create procedural shader backgrounds.\nMoh4696/open-3d-skills|Open 3D|Design 3D scroll effects and camera rigs.\nEL4CTEO/blender-skills|Blender Skills|Plan camera movement and animation.\nremi-kailli/blender-procedural-animation-skill|Blender Procedural Animation|Script procedural motion in Blender.\nVideo\niart-ai/motion-skills|Motion Skills|Coordinate design, animation and video production.\nremotion-dev/skills|Remotion|Render video with React.\nheygen-com/hyperframes|HyperFrames|Create videos using web layouts and GSAP.\nVincentwei1021/video-shotcraft|Video Shotcraft|Plan product video shots.\nlatent-spaces/brag|Brag|Edit launch videos to a beat.\nalchaincyf/huashu-art-motion|Huashu Art Motion|Choose a motion art style.\nmromidev/claude-animated-shorts|Claude Animated Shorts|Combine illustrated characters with 3D scenes.\nTejashmakwana/motionmaxxing|Motionmaxxing|Polish motion and sound.\nadithya-s-k/manim_skill|Manim|Animate mathematical explanations.\nVector\nnolangz/pixel2motion|Pixel2Motion|Animate logos as SVGs.\nJDhruv14/line-art-animation|Line Art Animation|Animate hand-drawn lines.\nrossark0/rossark-motion-skill|Rossark Motion|Animate SVG artwork.\nrive-app/skills|Rive|Build interactive vector animations."
+const groups={}
+let category,active='All'
+for(const line of catalog.split('\n')){
+ if(!line.includes('|')){category=line;groups[category]=[]}
+ else groups[category].push(line.split('|'))
+}
+const query=$('#skillQuery'),results=$('#repoList')
+const mascot=art.cloneNode(true)
+mascot.querySelectorAll('defs,.dot,:scope>g:first-of-type').forEach(n=>n.remove())
+$('.cuddle').append(mascot)
+const choices={
+ 'Leonxlnx/taste-skill':'design-taste-frontend',
+ 'anthropics/skills':'frontend-design',
+ 'vercel-labs/agent-skills':'web-design-guidelines',
+ 'gokayfem/shader-skills':'shader-art-coding',
+ 'latent-spaces/brag':'brag-slim'
+}
+const copyIcon='<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M15 5a2 2 0 0 0-2-2H6a3 3 0 0 0-3 3v7a2 2 0 0 0 2 2"/></svg>'
+function installButtons(card,repo,title){
+ const bar=add(card,'div','copies','')
+ const source=repo.split('/').slice(0,2).join('/')
+ const reference=source==='VoltAgent/awesome-design-md'
+ const selector=choices[source]?' --skill '+choices[source]:''
+ for(const [agent,label] of reference?[['','Copy clone command']]:[['gemini-cli','Gemini CLI'],['antigravity','Antigravity']]){
+  const cmd=reference?'git clone https://github.com/'+source+'.git':'npx skills add '+source+selector+' --agent '+agent
+  const btn=add(bar,'button','',copyIcon+'<span>'+label+'</span>')
+  btn.title=cmd
+  btn.setAttribute('aria-label',reference?label+' for '+title:'Copy '+label+' install command for '+title)
+  btn.lastChild.setAttribute('aria-live','polite')
+  btn.onclick=async()=>{
+   try{
+    await navigator.clipboard.writeText(cmd)
+    btn.lastChild.textContent='Copied!'
+    btn.classList.add('copied')
+    clearTimeout(btn.reset)
+    btn.reset=setTimeout(()=>{btn.classList.remove('copied');btn.lastChild.textContent=label},1650)
+   }catch{
+    const input=$('#manual textarea')
+    input.value=cmd;$('#manual').showModal();input.select()
+   }
+  }
+ }
+}
+
+const notes={"Gemini skills":["Turns API features into working application code, including structured responses and streaming.","Build a TypeScript Gemini API example that turns a paragraph into three flashcards. Validate the JSON and handle empty responses."],"Stitch skills":["Connects your Stitch project to a component workflow. Connect the Stitch MCP server first.","Read the selected Stitch screen and turn it into reusable React components. Match its spacing and check the layout at 390px."],"Google skills":["Collects product-specific guidance for building with Google services. Choose the Gemini API skill for this example.","Plan a Vertex AI Gemini integration for summarizing support tickets. Show the project configuration and a minimal Python example."],"Taste Skill":["Guides typography, layout and visual hierarchy from a design brief.","Redesign the homepage as a botanical journal. Use editorial type, generous margins and one clear action. Check desktop and phone layouts."],"Impeccable":["Finds weak spots in spacing, readability and interaction states, then guides targeted fixes.","Audit the settings page. Rank the three biggest usability issues and fix the highest-impact one without changing the brand palette."],"UI/UX Pro Max":["Matches interface patterns, type and color to your product category.","Propose two accessible color and type pairings for a cozy reading tracker. Apply the calmer option to the library view."],"Hallmark":["Establishes a visual direction and checks how the finished page looks in a browser.","Give the portfolio a print-studio identity. Build one project teaser and review the result at two screen widths."],"Frontend Design":["Translates a creative brief into a working interface with a distinctive layout.","Build a responsive pottery shop with asymmetric imagery, warm paper tones and keyboard-friendly filters."],"Awesome DESIGN.md":["Collects DESIGN.md files that describe real sites’ visual systems. Choose a reference from the cloned folder.","Read a DESIGN.md from the local awesome-design-md folder. Name the reference, extract its spacing and typography rules, and apply them to a sample profile card."],"Unslop":["Identifies repetitive layout and decoration that make a page feel generic.","Review our landing page for repetitive cards and filler copy. Simplify the hero and feature section while keeping the main action obvious."],"Web Design Guidelines":["Reviews interface code against web accessibility and usability guidelines.","Check the checkout form for missing labels, focus styles and poor error recovery. List file locations and propose specific fixes."],"Jakub Krehel":["Refines interface details such as surface depth, alignment and control sizing.","Polish the account dropdown. Align icons and labels, soften the shadow and make focus and hover states consistent."],"Emil Kowalski":["Helps tune the timing and feel of small interface interactions.","Make the save button respond immediately, transition to a checkmark and reset quietly. Respect reduced motion."],"GSAP":["Coordinates animation sequences with GSAP timelines and scroll triggers.","Create a GSAP timeline that reveals the title, photo and caption in order. Clean it up on unmount and include a reduced-motion fallback."],"Scrollcraft":["Maps a story onto scroll progress with staged reveals and transitions.","Plan a three-scene scroll story about a seed growing into a flower. Implement the first scene with a static mobile fallback."],"LottieFiles":["Plans the timing, anticipation and follow-through of animated graphics.","Design a 1.2-second envelope opening animation. Give keyframes and easing for the flap, letter and final settle."],"Motion AI Kit":["Guides component animation with Motion, including layout transitions and gestures.","Build a Motion accordion that smoothly opens to its measured height. Keep keyboard navigation and reduced motion working."],"Transitions.dev":["Helps choose and implement transitions between interface states.","Animate the transition from a photo thumbnail to a gallery view. Make the reverse path feel continuous when the gallery closes."],"Reanimate":["Breaks down a motion reference into timing, transforms and reusable code. Supply your own recording.","Analyze my attached UI recording. Describe the easing and rebuild the drawer transition in CSS using the existing markup."],"Design Motion Principles":["Evaluates choreography and how clearly movement communicates a change.","Review the cart animation. Explain which movements help shoppers follow an item and remove any distracting delay."],"Oil Motion":["Connects pointer, touch and scrolling input to visual motion.","Add subtle tilt to the album cover based on pointer position. Ease back to center on exit and disable tilt on touchscreens."],"Scrolltide AI Studio":["Structures cinematic scroll sequences and checks them at different progress points.","Create a layered coastal landscape that moves with scroll. Verify the composition at the start, midpoint and end on mobile."],"Astra Animation":["Plans camera moves, lighting and timing for cinematic product shots.","Storyboard an eight-second reveal for a matte lavender camera. Include a lens close-up and a slow pullback to the full product."],"Living Atlas":["Builds illustrated scenes using ink, watercolor textures and map-like motion.","Create an ink-and-wash map of an imaginary island. Draw the coastline first, then reveal three landmarks along a winding trail."],"Three.js":["Helps set up a Three.js scene, choose lighting and keep rendering efficient.","Build a rotating ceramic vase with soft studio lights in Three.js. Resize with its container and dispose of resources on teardown."],"Shader Skills":["Guides procedural visuals in GLSL, including color, noise and time-based effects.","Write a lightweight fragment shader for drifting pastel clouds. Expose speed and color controls and include a still fallback."],"Open 3D":["Coordinates interactive 3D objects, camera rigs and scroll-linked scenes.","Design an exploded view of a mechanical keyboard. Separate the keycaps and switches on scroll and add a reset action."],"Blender Skills":["Plans modeling, lighting and camera workflows in Blender. Rendering requires Blender.","Give me a Blender scene for a tiny cafe, with a warm window light and a six-second camera orbit. Include preview render settings."],"Blender Procedural Animation":["Uses Blender scripts to generate repeatable movement and loops.","Write a Blender Python script to animate 12 paper petals in a seamless five-second loop. Keep the scene editable."],"Motion Skills":["Combines visual planning, motion and editing into a production sequence.","Plan a ten-second vertical launch clip for a music app. Specify the shot order, text timing and sound cues."],"Remotion":["Creates frame-based video compositions from React components.","Build a 30 fps Remotion composition for a five-second track announcement. Make the artist name and cover art configurable."],"HyperFrames":["Turns web layouts and timed animations into video scenes.","Create a 1080 by 1920 HyperFrames composition with three timed product captions and a clean final frame."],"Video Shotcraft":["Plans product video shots with camera moves and time budgets.","Write a six-shot plan for a 15-second running shoe spot. Give each shot a duration, lens choice and motion cue."],"Brag":["Helps edit short launch videos around a strong opening and a clear beat.","Draft a 12-second app launch sequence at 120 BPM. Start with the finished feature and time the cuts to the beat."],"Huashu Art Motion":["Translates an art direction into consistent visual and motion choices.","Plan a paper-cut animation about a rainy commute. Define the palette, layer order and movement for three shots."],"Claude Animated Shorts":["Plans short narrative scenes with illustrated characters and 3D staging.","Storyboard a 20-second short about a shy fox delivering a letter. Specify the camera, poses and transitions for each scene."],"Motionmaxxing":["Refines motion pacing, visual accents and sound synchronization.","Review my attached demo clip. Suggest three precise edits to improve pacing and mark the frames for subtle sound effects."],"Manim":["Uses Manim to illustrate mathematical ideas with animated objects.","Write a Manim scene that rearranges four triangles to explain the Pythagorean theorem. Label each side and pause on the final identity."],"Pixel2Motion":["Turns a supplied logo into vector shapes with a timed reveal.","Trace my attached flower logo into an SVG and animate the petals opening over 900ms. Keep the final silhouette faithful."],"Line Art Animation":["Creates drawn-line effects with carefully ordered stroke timing.","Draw a teacup in SVG using a continuous stroke. Animate the outline first, then loop two gentle steam lines."],"Rossark Motion":["Choreographs SVG paths and transforms for smooth vector motion.","Animate my SVG windmill so the blades turn around their hub and the grass sways. Preserve the viewBox and make the loop seamless."],"Rive":["Plans interactive vector graphics using Rive states, inputs and transitions.","Design a Rive state machine for a tiny bird with idle, hover and tap states. List the inputs and show how to connect them to a web button."]}
+const guide=add(document.body,'dialog','booklet','<button class="dismiss" aria-label="Close guide">×</button><svg class="knot" viewBox="0 0 96 76"><use href="#bowtie"/></svg><h2 id="skillName"></h2><p class="summary"></p><div class="platform"><button>Gemini CLI</button><button>Antigravity</button></div><div class="directions"></div><section class="sample"><strong>Example prompt</strong><p></p><button class="copyPrompt"></button></section><a class="source" target="_blank" rel="noopener noreferrer">View on GitHub ↗</a>')
+guide.setAttribute('aria-labelledby','skillName')
+const get=s=>guide.querySelector(s)
+get('.dismiss').onclick=()=>guide.close()
+guide.addEventListener('click',e=>{if(e.target===guide){
+ const r=guide.getBoundingClientRect()
+ if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)guide.close()
+}})
+let tool=0
+function openGuide(card,repo,title){
+ const [description,example]=notes[title],reference=title==='Awesome DESIGN.md'
+ get('#skillName').textContent=title
+ get('.summary').textContent=description
+ get('.source').href='https://github.com/'+repo
+ const skill=title==='Gemini skills'?'gemini-api-dev':choices[repo.split('/').slice(0,2).join('/')]||title
+ const prompt=reference?example:'Use '+skill+' for this task. '+example
+ get('.sample p').textContent=prompt
+ copyAction(get('.copyPrompt'),prompt,'Copy example prompt')
+ const tabs=[...guide.querySelectorAll('.platform button')]
+ function select(index){
+  tool=index
+  tabs.forEach((b,i)=>b.setAttribute('aria-pressed',index===i))
+  const cmd=card.querySelectorAll('.copies button')[reference?0:index].title
+  const panel=get('.directions')
+  panel.replaceChildren()
+  const first=reference?'Clone the references in your project folder.':'Run this in your project terminal. Choose the relevant skill if prompted.'
+  add(panel,'p','',first)
+  const line=add(panel,'div','cmd','<code></code><button></button>')
+  line.firstChild.textContent=cmd
+  copyAction(line.lastChild,cmd,'Copy')
+  const next=reference?(index?'Open the project in Antigravity and point the agent to the cloned folder.':'Start <code>gemini</code> in the same folder and mention the reference file in your request.'):(index?'Open this folder in Antigravity. Start a new agent chat and paste the prompt below. If needed, point the agent to the skill in <code>.agents/skills</code>.':'Start <code>gemini</code> here. Run <code>/skills reload</code>, check <code>/skills list</code>, then paste the prompt below.')
+  add(panel,'p','',next)
+ }
+ tabs.forEach((b,i)=>b.onclick=()=>select(i))
+ select(tool);guide.showModal();guide.scrollTop=0
+}
+function copyAction(button,value,label){
+ clearTimeout(button.reset)
+ button.innerHTML=copyIcon+'<span></span>'
+ const message=button.lastChild
+ message.setAttribute('aria-live','polite');message.textContent=label
+ button.onclick=async()=>{
+  try{
+   await navigator.clipboard.writeText(value)
+   message.textContent='Copied!'
+   clearTimeout(button.reset);button.reset=setTimeout(()=>message.textContent=label,1550)
+  }catch{
+   const input=$('#manual textarea')
+   input.value=value;$('#manual label').firstChild.textContent='Copy this text'
+   $('#manual').showModal();input.select()
+  }
+ }
+}
+
+function showRepos(){
+ results.replaceChildren()
+ for(const [name,entries] of Object.entries(groups)){
+  if(active!=='All'&&name!==active)continue
+  const matches=entries.filter(r=>(name+' '+r.join(' ')).toLowerCase().includes(query.value.trim().toLowerCase()))
+  if(!matches.length)continue
+  add(results,'h3','',name)
+  const list=add(results,'div','repos','')
+  for(const [repo,title,detail] of matches){
+   const card=add(list,'article','patch','')
+   card.style.setProperty('--ribbon',['#ff9ebc','#bdabff','#86dacc','#f8bd82','#96cbff'][(list.children.length-1+Object.keys(groups).indexOf(name))%5])
+   const link=add(card,'button','learn','<small></small><strong></strong><span></span>')
+   link.setAttribute('aria-haspopup','dialog');card.onclick=e=>{if(!e.target.closest('.copies'))openGuide(card,repo,title)}
+   link.firstChild.textContent=repo.split('/').slice(0,2).join('/')+' · Guide →'
+   link.children[1].textContent=title;link.lastChild.textContent=detail
+   installButtons(card,repo,title)
+  }
+ }
+ if(!results.childElementCount)results.textContent='No matches. Try another keyword or category.'
+}
+for(const name of ['All',...Object.keys(groups)]){
+ const btn=add($('#filters'),'button','',name)
+ btn.setAttribute('aria-pressed',name===active)
+ btn.onclick=()=>{
+  active=name
+  for(const b of $('#filters').children)b.setAttribute('aria-pressed',b===btn)
+  showRepos()
+ }
+}
+query.oninput=showRepos;showRepos()
+function changePage(){
+ if(guide.open)guide.close()
+ const on=location.hash==='#reviews',skills=location.hash==='#skills'
+ document.body.classList.toggle('reading',on)
+ document.body.classList.toggle('catalogue',skills)
+ route.href=on?'#table':'#reviews';route.textContent=on?'← Table':'Reviews'
+ skillLink.href=skills?'#table':'#skills';skillLink.textContent=skills?'← Table':'Skills'
+ document.title=(on?'Reviews · ':skills?'Skills · ':'')+'Gemini periodic table'
+ window.scrollTo(0,0);restart()
+}
+addEventListener('hashchange',changePage);changePage()
+
+
+})()
+
+</script></html>
+
+
+
+
+
+
+
+
+
+
+
