@@ -2,11 +2,19 @@
 
 Explore Gemini models through the periodic table. Pick an element to compare models, try a task-specific prompt, or download a reusable `SKILL.md` file.
 
-[Quick start](#quick-start) · [Model workflows](#model-workflows) · [Community reviews](#community-reviews) · [Skills directory](#skills-directory) · [Contributing](CONTRIBUTING.md)
+[Live website](https://gemini-periodic-table.vercel.app/) · [Screenshots](#screenshots) · [Quick start](#quick-start) · [Model workflows](#model-workflows) · [Community reviews](#community-reviews) · [Skills directory](#skills-directory) · [Legal & credits](https://gemini-periodic-table.vercel.app/#legal)
 
 [![Gemini Periodic Table in the Day theme, showing five unlocked elements and the color-coded element families](assets/Gemini-Day-4K.png)](assets/Gemini-Day-4K.png)
 
 [Download the full-resolution preview (3840 × 2160)](https://raw.githubusercontent.com/Aceop-001/gemini-periodic-table/main/assets/Gemini-Day-4K.png)
+
+## Screenshots
+
+| Rose | Blue Moon |
+| --- | --- |
+| [![Rose table with red blossoms and the calico kitten](assets/rose.jpg)](assets/rose.jpg) | [![Blue Moon table with a headphone-wearing kitten](assets/blue-moon.jpg)](assets/blue-moon.jpg) |
+| **Skills directory** | **Community reviews** |
+| [![Day theme showing Gemini and design resources](assets/skills.jpg)](assets/skills.jpg) | [![Night theme showing the review wall](assets/reviews.jpg)](assets/reviews.jpg) |
 
 ## Quick start
 
@@ -21,6 +29,8 @@ node server.cjs
 ```
 
 Open [the table](http://127.0.0.1:4182/#table), [reviews](http://127.0.0.1:4182/#reviews), or [skills](http://127.0.0.1:4182/#skills). On Windows, `start.cmd` launches the same server and opens the table.
+
+The pink record pauses or resumes the two-track playlist. The button beside it skips to the next song. If your browser blocks autoplay, click the record or interact with the page to start playback.
 
 ## Model workflows
 
@@ -51,7 +61,7 @@ The directory links to external repositories. Check each project's prerequisites
 ## How it works
 
 - [`index.html`](index.html) contains the interface, CSS, JavaScript, SVG artwork, model data, reviews, and skill guides. The app uses hash routes, so each view can be bookmarked.
-- [`server.cjs`](server.cjs) uses the Node.js standard library to serve the app on the loopback interface. It binds to port `4182`.
+- [`server.cjs`](server.cjs) serves the app locally on port `4182`. Vercel runs [`build.cjs`](build.cjs) to copy the page and audio into `dist/`.
 - The app stores your theme and prediction in browser local storage. Day, Blue Moon, Rose, and Night are available offline. External links and third-party downloads require a connection.
 - The interface respects the system's reduced-motion preference.
 
@@ -61,4 +71,4 @@ The directory links to external repositories. Check each project's prerequisites
 
 ---
 
-An independent project by [Aceop-001](https://github.com/Aceop-001), unaffiliated with Google. Reddit and X icons are from [Simple Icons](https://simpleicons.org/). Third-party brands and quoted material belong to their respective owners.
+An independent, non-commercial project by [Aceop-001](https://github.com/Aceop-001), unaffiliated with Google. Reddit and X icons are from [Simple Icons](https://simpleicons.org/). Third-party brands, music and quoted material belong to their respective owners. See [Legal & credits](https://gemini-periodic-table.vercel.app/#legal) for music credits and removal requests.

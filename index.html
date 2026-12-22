@@ -310,7 +310,22 @@ footer,.credits{flex-wrap:wrap}
 .credits{display:flex;align-items:center;gap:4px 16px}
 .credits a{display:inline-flex;gap:6px;align-items:center;color:var(--pink);font-weight:650;text-decoration:none;min-height:36px}
 .credits a:hover{text-decoration:underline;text-underline-offset:4px}
-.credits svg{width:16px;height:16px;fill:currentColor}
+.credits svg{width:19px;height:19px;fill:currentColor}
+.credits{gap:8px}
+.credits a[target]{justify-content:center;width:36px;background:var(--paper);border:1px solid var(--line);border-radius:50%}
+.credits a[target]:hover{box-shadow:0 2px var(--line);transform:translateY(-1px)}
+.credits a[href="#legal"]{padding:0 6px}
+#legal,.legal main>:not(header,#legal),.legal .find,.legal #random{display:none}
+.legal #legal{display:block;max-width:720px;margin:32px auto;background:var(--paper);border:1px solid var(--line);border-radius:26px;padding:clamp(20px,4vw,48px);line-height:1.6;box-shadow:0 5px var(--line)}
+#legal h2{font:normal 36px Georgia;margin:16px 0}
+#legal h3{margin:24px 0 4px;color:var(--pink)}
+#legal p{margin:4px 0}
+#legal a{color:var(--pink);text-underline-offset:3px}
+#nextSong{width:36px;height:36px;padding:0;justify-content:center;color:#a62a60;background:#fff0f6;border-color:#efb4cc;flex:none}
+#nextSong svg{width:19px;height:19px;fill:currentColor}
+#nextSong:active{transform:scale(.94)}
+@media(max-width:1230px){header{flex-wrap:wrap;justify-content:center}.tools{flex-wrap:wrap;justify-content:center}}
+@media(max-width:410px){header .tools{gap:4px}#theme{font-size:0;gap:0;padding:0 5px}#skillsNav,#route{padding:0 6px}}
 #music{position:relative;flex:none;width:42px;padding:0;justify-content:center;color:#a62a60;background:#fff0f6;border-color:#efb4cc}
 #music .disc{width:32px;height:32px;animation:turnRecord 5s linear infinite paused}
 #music.playing .disc{animation-play-state:running}
@@ -334,6 +349,9 @@ footer,.credits{flex-wrap:wrap}
     <path fill="#cf356f" d="M18 24C16 22 10 18 13 15Q15 12 18 15Q21 12 23 15C26 18 20 22 18 24Z"/>
   </svg>
   <svg class="transport" viewBox="0 0 16 16" aria-hidden="true"><path class="play" d="M5 3L13 8L5 13Z"/><path class="pause" d="M4 3h3v10H4zm5 0h3v10H9z"/></svg>
+</button>
+<button class="pill" id="nextSong" type="button" aria-label="Next song">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.6Q4 4 6.3 5.4L15 10.7Q17 12 15 13.3L6.3 18.6Q4 20 4 17.4Z"/><rect x="17" y="5" width="3.6" height="14" rx="1.8"/></svg>
 </button></div></header><section id=shelf><div class=top><div class="cuddle"></div><div class="heading"><h2>Skills <svg viewBox="0 0 96 76"><use href="#bowtie"/></svg></h2><p>Copy a command, then run it in your project folder.</p></div><input type=search class=pill id=skillQuery aria-label="Search skills" placeholder="Search GitHub skills"></div><div id=filters></div><div id=repoList></div><dialog id=manual><form method="dialog"><button aria-label="Close">×</button></form><label>Copy this command<textarea readonly></textarea></label></dialog></section><section id=reviews aria-label="Gemini reviews from X and Reddit"></section>
 <div id=mobile></div><div class=bar><div class=tabs><button>All <span>118</span></button><button>Unlocked <span>5</span></button><button>Locked <span>113</span></button></div><button id=pick>Which element is next? →</button></div>
 <div class=scroll><div id=grid><div id=hero>
@@ -372,22 +390,38 @@ footer,.credits{flex-wrap:wrap}
 <div id=legend></div>
 <footer>
   <div class="credits">
-    <a href="https://x.com/aceop_xyz" target="_blank" rel="noopener noreferrer" aria-label="@aceop_xyz on X">
+    <a href="https://x.com/aceop_xyz" target="_blank" rel="noopener noreferrer" aria-label="@aceop_xyz on X" title="@aceop_xyz on X">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 2H22l-7.2 8.25L23.3 22h-6.65l-5.22-6.82L5.46 22H2.3l7.66-8.76L1.8 2h6.82l4.72 6.24ZM17.56 20h1.85L7.61 3.9H5.63Z"/></svg>
-      @aceop_xyz
     </a>
-    <a href="https://github.com/Aceop-001/gemini-periodic-table" target="_blank" rel="noopener noreferrer" aria-label="Gemini periodic table repository on GitHub">
+    <a href="https://github.com/Aceop-001/gemini-periodic-table" target="_blank" rel="noopener noreferrer" aria-label="Gemini periodic table repository on GitHub" title="View on GitHub">
       <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.39v-1.49c-2.23.48-2.7-.95-2.7-.95-.36-.92-.89-1.17-.89-1.17-.73-.49.05-.48.05-.48.8.05 1.23.82 1.23.82.72 1.23 1.88.88 2.34.67.07-.52.28-.88.51-1.08-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.35-1.02.08-2.12 0 0 .67-.22 2.2.82a7.66 7.66 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.43 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.74.54 1.49v2.19c0 .22.15.46.55.38A8 8 0 0 0 8 0Z"/></svg>
-      GitHub
     </a>
+    <a href="#legal">Legal &amp; credits</a>
   </div>
   <span>Fan project · December 2026</span><span id=count aria-live=polite></span>
-</footer></main>
-<audio id="playlist" preload="none" src="assets/cupid.mp3"></audio>
+</footer>
+<section id="legal" aria-labelledby="legalTitle">
+  <a href="#table">← Back to the table</a>
+  <h2 id="legalTitle">Legal &amp; credits</h2>
+  <p>Gemini Periodic Table is an independent, non-commercial fan project by <a href="https://x.com/aceop_xyz">@aceop_xyz</a>. It explores model names through chemistry and illustration. It has no paid placements or sponsored recommendations.</p>
+  <h3>Independence</h3>
+  <p>Google and the other brands shown here have no affiliation with this project and do not endorse it. The table is a fan interpretation. Locked elements and visitor predictions do not indicate planned releases.</p>
+  <h3>Music &amp; artwork</h3>
+  <p>The playlist features edits of “Cupid” by FIFTY FIFTY and “NOT CUTE ANYMORE” by ILLIT. Rights to the compositions, recordings, and edits remain with their respective owners. This project grants no license to reuse them.</p>
+  <p>Brand names and logos belong to their respective owners. The review icons come from <a href="https://simpleicons.org/">Simple Icons</a>.</p>
+  <h3>Community posts &amp; external links</h3>
+  <p>Review excerpts reflect the views of their authors. Follow each tile to the original post for context. External repositories have their own licenses and terms.</p>
+  <h3>Privacy</h3>
+  <p>Your theme and element prediction are stored in this browser. Clear site data to remove them. Vercel hosts the site and may process request data under its <a href="https://vercel.com/legal/privacy-policy">privacy policy</a>.</p>
+  <h3>Corrections &amp; removal requests</h3>
+  <p>Contact <a href="https://x.com/aceop_xyz">@aceop_xyz on X</a> or <a href="https://github.com/Aceop-001/gemini-periodic-table/issues/new">open a GitHub issue</a> with the page link and the material in question. GitHub issues are public. Keep personal details private.</p>
+</section></main>
+<audio id="playlist" preload="auto" src="assets/cupid.mp3"></audio>
 <script>
 (()=>{
   const button=document.getElementById('music')
   const audio=document.getElementById('playlist')
+  const next=document.getElementById('nextSong')
   const tracks=[
     ['assets/cupid.mp3','Cupid — FIFTY FIFTY'],
     ['assets/not-cute-anymore.mp3','Not Cute Anymore — ILLIT']
@@ -400,18 +434,33 @@ footer,.credits{flex-wrap:wrap}
     const action=failed?'Playback failed. Retry':playing?'Pause music':'Play music'
     button.title=action+' · '+tracks[index][1]
     button.setAttribute('aria-label',button.title)
+    next.title='Next song · '+tracks[(index+1)%tracks.length][1]
+    next.setAttribute('aria-label',next.title)
   }
-  function play(){
-    audio.play().catch(error=>{if(error.name!=='AbortError')render(true)})
+  const fallback=new AbortController()
+  function play(auto=false){
+    if(!auto)fallback.abort()
+    audio.play().catch(error=>{
+      if(auto && error.name==='NotAllowedError'){
+        render()
+        for(const type of ['click','keydown']){
+          document.addEventListener(type,event=>{
+            if(event.target.closest('#music,#nextSong') || (type==='keydown' && !['Enter',' '].includes(event.key)))return
+            play()
+          },{signal:fallback.signal})
+        }
+      }else if(error.name!=='AbortError')render(true)
+    })
   }
   button.onclick=()=>audio.paused?play():audio.pause()
   audio.onplay=audio.onpause=()=>render()
-  audio.onended=()=>{
+  next.onclick=audio.onended=()=>{
     index=(index+1)%tracks.length
     audio.src=tracks[index][0]
     play()
   }
   render()
+  play(true)
 })()
 </script>
 <dialog id=modal><button id=close aria-label=Close>×</button><div id=info></div><button class=pill id=action></button></dialog>
@@ -861,9 +910,11 @@ function changePage(){
  const on=location.hash==='#reviews',skills=location.hash==='#skills'
  document.body.classList.toggle('reading',on)
  document.body.classList.toggle('catalogue',skills)
+ const legal=location.hash==='#legal'
+ document.body.classList.toggle('legal',legal)
  route.href=on?'#table':'#reviews';route.textContent=on?'← Table':'Reviews'
  skillLink.href=skills?'#table':'#skills';skillLink.textContent=skills?'← Table':'Skills'
- document.title=(on?'Reviews · ':skills?'Skills · ':'')+'Gemini periodic table'
+ document.title=(on?'Reviews · ':skills?'Skills · ':legal?'Legal & credits · ':'')+'Gemini periodic table'
  window.scrollTo(0,0);restart()
 }
 addEventListener('hashchange',changePage);changePage()
