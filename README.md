@@ -26,6 +26,10 @@ Pick any locked element to save your guess for the next model. The prediction st
 
 <p align="center"><a href="https://raw.githubusercontent.com/Aceop-001/gemini-periodic-table/main/assets/Gemini-Day-4K.png">Download the Day artwork in 4K</a> &nbsp; · &nbsp; 3840 × 2160</p>
 
+### Inside the tiles
+
+Look for the battery above Li, the magnet above Fe and the ringed planet above Np. Each locked tile pairs its symbol with a small illustration. Open one to see the artwork up close and save a prediction. The five unlocked models keep their Gemini sparkles and names.
+
 ### On your phone
 
 | Element grid | Skills | Reviews |

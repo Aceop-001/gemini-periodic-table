@@ -358,6 +358,18 @@ footer,.credits{flex-wrap:wrap}
   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.6Q4 4 6.3 5.4L15 10.7Q17 12 15 13.3L6.3 18.6Q4 20 4 17.4Z"/><rect x="17" y="5" width="3.6" height="14" rx="1.8"/></svg>
 </button></div></header><section id=shelf><div class=top><div class="cuddle"></div><div class="heading"><h2>Skills <svg viewBox="0 0 96 76"><use href="#bowtie"/></svg></h2><p>Copy a command, then run it in your project folder.</p></div><input type=search class=pill id=skillQuery aria-label="Search skills" placeholder="Search GitHub skills"></div><div id=filters></div><div id=repoList></div><dialog id=manual><form method="dialog"><button aria-label="Close">×</button></form><label>Copy this command<textarea readonly></textarea></label></dialog></section><section id=reviews aria-label="Gemini reviews from X and Reddit"></section>
 <style>
+/* Miniatures for locked tiles only */
+#grid .cell:not(.open) b{position:absolute;bottom:3%;margin:0;font-size:clamp(15px,1.32cqw,21px);line-height:1.05;letter-spacing:-.025em}
+.cell .mineral{position:absolute;top:19%;height:47%;width:62%;overflow:visible;pointer-events:none}
+#grid .cell:not(.open) small{top:3%;left:6%;z-index:1}
+.cell .mineral,.big .mineral{transform-origin:50% 80%;transition:transform .25s ease}
+.cell.inView:not(.dim) .mineral,.big .mineral{animation:driftMini 6s ease-in-out var(--drift,0s) infinite}
+@keyframes driftMini{0%,52%,100%{translate:0;rotate:0deg}66%{translate:0 -5%;rotate:-5deg}79%{translate:0 -2%;rotate:4deg}}
+.cell:is(:hover,:focus-visible,:active) .mineral{transform:translateY(-2%) scale(1.13)}
+body.dark .mineral{filter:drop-shadow(0 0 1px #fffb)}
+@media(max-width:960px){#grid.compact .cell:not(.open) b{margin:0;font-size:clamp(14px,3.8vw,18px)}}
+@media(min-width:961px) and (max-width:1060px){#grid .cell:not(.open) b{font-size:13px}}
+@media(prefers-reduced-motion:reduce){.mineral{animation:none!important;transition:none!important}}
 .phoneViews{display:none}
 @media(pointer:coarse){
  button,a,.art{touch-action:manipulation}
@@ -558,7 +570,228 @@ footer,.credits{flex-wrap:wrap}
 const $=s=>document.querySelector(s),grid=$('#grid'),modal=$('#modal'),search=$('#search'),pick=$('#pick'),hero=$('#hero')
 const rows=['H He','Li Be B C N O F Ne','Na Mg Al Si P S Cl Ar','K Ca Sc Ti V Cr Mn Fe Co Ni Cu Zn Ga Ge As Se Br Kr','Rb Sr Y Zr Nb Mo Tc Ru Rh Pd Ag Cd In Sn Sb Te I Xe','Cs Ba 57-71 Hf Ta W Re Os Ir Pt Au Hg Tl Pb Bi Po At Rn','Fr Ra 89-103 Rf Db Sg Bh Hs Mt Ds Rg Cn Nh Fl Mc Lv Ts Og','La Ce Pr Nd Pm Sm Eu Gd Tb Dy Ho Er Tm Yb Lu','Ac Th Pa U Np Pu Am Cm Bk Cf Es Fm Md No Lr'],models={H:'Hydrogen',He:'Helium',C:'Carbon',Ne:'Neon',Ar:'Argon'}
 const colors='ffcbd7 ffdfbc fff0ac c4efd9 a8eee8 bfe5ff cbd6ff dfccff fbd4f2 ffbddd'.split(' '),families='Alkali metals|Alkaline earth metals|Transition metals|Post-transition metals|Metalloids|Nonmetals|Halogens|Noble gases|Lanthanides|Actinides'.split('|')
-const elementNames={"H":"Hydrogen","He":"Helium","Li":"Lithium","Be":"Beryllium","B":"Boron","C":"Carbon","N":"Nitrogen","O":"Oxygen","F":"Fluorine","Ne":"Neon","Na":"Sodium","Mg":"Magnesium","Al":"Aluminium","Si":"Silicon","P":"Phosphorus","S":"Sulfur","Cl":"Chlorine","Ar":"Argon","K":"Potassium","Ca":"Calcium","Sc":"Scandium","Ti":"Titanium","V":"Vanadium","Cr":"Chromium","Mn":"Manganese","Fe":"Iron","Co":"Cobalt","Ni":"Nickel","Cu":"Copper","Zn":"Zinc","Ga":"Gallium","Ge":"Germanium","As":"Arsenic","Se":"Selenium","Br":"Bromine","Kr":"Krypton","Rb":"Rubidium","Sr":"Strontium","Y":"Yttrium","Zr":"Zirconium","Nb":"Niobium","Mo":"Molybdenum","Tc":"Technetium","Ru":"Ruthenium","Rh":"Rhodium","Pd":"Palladium","Ag":"Silver","Cd":"Cadmium","In":"Indium","Sn":"Tin","Sb":"Antimony","Te":"Tellurium","I":"Iodine","Xe":"Xenon","Cs":"Caesium","Ba":"Barium","La":"Lanthanum","Ce":"Cerium","Pr":"Praseodymium","Nd":"Neodymium","Pm":"Promethium","Sm":"Samarium","Eu":"Europium","Gd":"Gadolinium","Tb":"Terbium","Dy":"Dysprosium","Ho":"Holmium","Er":"Erbium","Tm":"Thulium","Yb":"Ytterbium","Lu":"Lutetium","Hf":"Hafnium","Ta":"Tantalum","W":"Tungsten","Re":"Rhenium","Os":"Osmium","Ir":"Iridium","Pt":"Platinum","Au":"Gold","Hg":"Mercury","Tl":"Thallium","Pb":"Lead","Bi":"Bismuth","Po":"Polonium","At":"Astatine","Rn":"Radon","Fr":"Francium","Ra":"Radium","Ac":"Actinium","Th":"Thorium","Pa":"Protactinium","U":"Uranium","Np":"Neptunium","Pu":"Plutonium","Am":"Americium","Cm":"Curium","Bk":"Berkelium","Cf":"Californium","Es":"Einsteinium","Fm":"Fermium","Md":"Mendelevium","No":"Nobelium","Lr":"Lawrencium","Rf":"Rutherfordium","Db":"Dubnium","Sg":"Seaborgium","Bh":"Bohrium","Hs":"Hassium","Mt":"Meitnerium","Ds":"Darmstadtium","Rg":"Roentgenium","Cn":"Copernicium","Nh":"Nihonium","Fl":"Flerovium","Mc":"Moscovium","Lv":"Livermorium","Ts":"Tennessine","Og":"Oganesson"}
+const portraits = {}
+for (const entry of `
+H Hydrogen spark 0
+He Helium spark 1
+Li Lithium battery 3
+Be Beryllium gem 3
+B Boron crystal 5
+C Carbon spark 2
+N Nitrogen cloud 4
+O Oxygen bubble 4
+F Fluorine tooth 8
+Ne Neon spark 3
+Na Sodium salt 8
+Mg Magnesium flame 8
+Al Aluminium can 7
+Si Silicon chip 4
+P Phosphorus flame 1
+S Sulfur crystal 2
+Cl Chlorine drop 3
+Ar Argon spark 4
+K Potassium banana 2
+Ca Calcium milk 8
+Sc Scandium star 4
+Ti Titanium shield 7
+V Vanadium shield 5
+Cr Chromium gem 7
+Mn Manganese battery 5
+Fe Iron magnet 0
+Co Cobalt flask 6
+Ni Nickel coin 7
+Cu Copper coil 1
+Zn Zinc battery 4
+Ga Gallium drop 7
+Ge Germanium chip 5
+As Arsenic mushroom 5
+Se Selenium sun 1
+Br Bromine flask 9
+Kr Krypton bulb 4
+Rb Rubidium flame 0
+Sr Strontium star 0
+Y Yttrium bulb 0
+Zr Zirconium gem 8
+Nb Niobium shield 4
+Mo Molybdenum cog 7
+Tc Technetium atom 3
+Ru Ruthenium cog 6
+Rh Rhodium ring 0
+Pd Palladium ring 7
+Ag Silver moon 7
+Cd Cadmium battery 2
+In Indium crystal 6
+Sn Tin can 8
+Sb Antimony crystal 7
+Te Tellurium planet 3
+I Iodine flask 5
+Xe Xenon bulb 5
+Cs Caesium clock 4
+Ba Barium star 3
+La Lanthanum lens 4
+Ce Cerium flame 2
+Pr Praseodymium gem 10
+Nd Neodymium magnet 5
+Pm Promethium atom 0
+Sm Samarium magnet 4
+Eu Europium flower 0
+Gd Gadolinium magnet 3
+Tb Terbium bulb 3
+Dy Dysprosium magnet 1
+Ho Holmium flower 2
+Er Erbium gem 0
+Tm Thulium crystal 3
+Yb Ytterbium lens 5
+Lu Lutetium star 5
+Hf Hafnium chip 7
+Ta Tantalum shield 6
+W Tungsten bulb 2
+Re Rhenium cog 9
+Os Osmium crystal 4
+Ir Iridium ring 5
+Pt Platinum ring 8
+Au Gold coin 2
+Hg Mercury drop 4
+Tl Thallium leaf 3
+Pb Lead shield 9
+Bi Bismuth crystal 0
+Po Polonium atom 1
+At Astatine moon 5
+Rn Radon bubble 5
+Fr Francium flame 5
+Ra Radium clock 3
+Ac Actinium atom 4
+Th Thorium hammer 7
+Pa Protactinium atom 5
+U Uranium atom 10
+Np Neptunium planet 6
+Pu Plutonium planet 9
+Am Americium star 6
+Cm Curium flask 3
+Bk Berkelium book 4
+Cf Californium sun 2
+Es Einsteinium light 2
+Fm Fermium book 5
+Md Mendelevium book 0
+No Nobelium medal 2
+Lr Lawrencium cog 4
+Rf Rutherfordium atom 7
+Db Dubnium flask 4
+Sg Seaborgium wave 4
+Bh Bohrium atom 6
+Hs Hassium shield 3
+Mt Meitnerium light 0
+Ds Darmstadtium cog 5
+Rg Roentgenium lens 3
+Cn Copernicium planet 4
+Nh Nihonium sun 0
+Fl Flerovium flower 5
+Mc Moscovium castle 0
+Lv Livermorium book 3
+Ts Tennessine star 1
+Og Oganesson bubble 0
+`.trim().split('\n')){
+ const [symbol,label,shape,swatch]=entry.split(' ')
+ portraits[symbol]={label,shape,swatch}
+}
+const shapes={
+ battery:'M16 8V4H24V8H28Q31 8 31 12V32Q31 36 27 36H13Q9 36 9 32V12Q9 8 13 8ZM10 14H30',
+ gem:'M3 15L11 6H29L37 15L20 36ZM3 15H37M12 15L17 6M28 15L23 6',
+ crystal:'M11 34L4 16L10 10L15 15L20 3L27 14L33 9L37 20L29 34ZM15 15L14 19M27 14L28 19',
+ cloud:'M10 33C-1 33 0 18 7 17C5 5 23 3 26 13C36 9 38 22 35 22C41 26 36 34 29 33Z',
+ bubble:'M33 22A14 14 0 1 1 5 22A14 14 0 1 1 33 22M37 7A4 4 0 1 1 29 7A4 4 0 1 1 37 7',
+ tooth:'M20 9C7 1 1 13 7 24L11 35Q15 39 17 31Q20 25 23 31Q25 39 29 35L33 24C39 13 33 1 20 9Z',
+ salt:'M11 12V7Q20 2 29 7V12L34 31Q34 36 29 36H11Q6 36 6 31ZM11 12H29M16 8H17M23 8H24',
+ flame:'M20 36Q1 34 7 14L11 18Q19 10 16 3Q26 6 28 16L32 11Q42 33 20 36Z',
+ can:'M8 9Q20 2 32 9V32Q20 39 8 32ZM8 9Q20 15 32 9M8 30Q20 36 32 30',
+ chip:'M7 7H33V33H7ZM13 3V7M20 3V7M27 3V7M13 33V37M20 33V37M27 33V37M3 13H7M3 20H7M3 27H7M33 13H37M33 20H37M33 27H37',
+ drop:'M20 3C16 11 6 17 6 24A14 13 0 0 0 34 24C34 17 24 11 20 3Z',
+ banana:'M26 4L32 6L31 11Q42 36 8 36L3 30Q28 27 26 4Z',
+ milk:'M8 14L14 6H26L32 14V35H8ZM8 14H32M14 6V3H26V6',
+ star:'M20 2L26 13L38 15L29 24L31 36L20 31L9 36L11 24L2 15L14 13Z',
+ shield:'M20 4Q28 9 34 8Q37 28 20 37Q3 28 6 8Q12 9 20 4Z',
+ magnet:'M5 6H15V18Q15 26 20 26Q25 26 25 18V6H35V20A15 15 0 0 1 5 20ZM5 13H15M25 13H35',
+ flask:'M14 4H26V8H24V14L35 30Q37 36 31 36H9Q3 36 5 30L16 14V8H14ZM16 8H24M13 19H27',
+ coin:'M36 20A16 16 0 1 1 4 20A16 16 0 1 1 36 20M32 20A12 12 0 1 1 8 20A12 12 0 1 1 32 20',
+ coil:'M8 12C-1 4 38 3 32 12C42 18 32 20 32 20Q41 25 32 29Q32 37 9 33L4 37L3 32L8 29Q0 25 8 20Q0 16 8 12ZM8 12H32M8 29H32',
+ mushroom:'M12 18H28L30 32Q20 39 10 32ZM4 19Q5 5 20 5Q35 5 36 19Z',
+ sun:'M20 2L24 8L32 6L32 14L38 19L32 24L32 33L24 31L20 38L15 31L7 33L8 25L2 20L8 14L7 6L16 8Z',
+ bulb:'M15 31C15 27 6 25 6 16A14 13 0 0 1 34 16C34 25 25 27 25 31ZM15 31H25V35H15Z',
+ ring:'M32 24A12 12 0 1 1 8 24A12 12 0 1 1 32 24M20 15L11 8L15 3H25L29 8Z',
+ moon:'M28 4A17 17 0 1 0 36 30Q17 29 28 4Z',
+ clock:'M34 22A14 14 0 1 1 6 22A14 14 0 1 1 34 22M5 14Q1 4 13 4L15 7ZM35 14Q39 4 27 4L25 7ZM20 12V17L24 15',
+ atom:'M30 20A10 10 0 1 1 10 20A10 10 0 1 1 30 20',
+ planet:'M34 20A14 14 0 1 1 6 20A14 14 0 1 1 34 20M7 19C-15 41 55 22 33 12',
+ flower:'M13 11C10 0 30 0 27 11C40 5 42 24 32 23C40 36 22 41 20 31C18 41 0 36 8 23C-2 24 0 5 13 11Z',
+ lens:'M7 31L12 27L17 31L10 38L4 35ZM35 18A14 14 0 1 1 7 18A14 14 0 1 1 35 18',
+ leaf:'M6 32Q-1 7 34 4Q38 40 6 32L3 37ZM6 32L12 28',
+ hammer:'M16 21H24V37H16ZM5 5H35V23H5ZM10 5V23M30 5V23',
+ book:'M5 9Q5 4 10 4H33V35H9Q5 35 5 30ZM6 31Q6 28 11 28H33M10 5V28',
+ light:'M22 2L5 24H16L14 38L35 15H23Z',
+ medal:'M7 3H16L22 13L14 17ZM33 3H24L18 13L26 17ZM33 24A13 13 0 1 1 7 24A13 13 0 1 1 33 24',
+ wave:'M3 32Q7 4 25 6Q35 6 37 17Q26 10 29 21Q30 29 37 31Q27 37 20 32Q12 37 3 32Z',
+ castle:'M5 35V9H11V14H15V5H25V14H29V9H35V35Z',
+ cog:'M15 4H25L26 9L31 7L36 15L32 20L36 25L31 33L26 31L25 36H15L14 31L9 33L4 25L8 20L4 15L9 7L14 9Z'
+}
+const engraving={
+ battery:'M21 16L15 24H20L19 30L25 21H20Z',
+ gem:'M12 15L20 35L28 15M4 15H36',
+ crystal:'M15 15L17 34M26 14L24 34M20 5V26',
+ cloud:'M9 22Q9 19 13 19Q13 13 18 13',
+ bubble:'M11 20Q12 15 17 14',
+ tooth:'M11 17Q10 11 16 12',
+ salt:'M15 22H16M23 25H24M19 30H20',
+ flame:'M20 35Q12 31 20 20Q29 31 20 35',
+ can:'M10 18H30M10 26H30',
+ chip:'M13 13H27V27H13ZM17 17H23V23H17Z',
+ drop:'M12 25Q12 21 16 17',
+ banana:'M15 32Q30 29 30 17',
+ milk:'M14 25L20 19L26 25L20 31Z',
+ star:'M20 10L22 18L29 20L22 22L20 29L18 22L11 20L18 18Z',
+ shield:'M20 10V31M11 14L20 19L29 14',
+ magnet:'M8 10H12M28 10H32',
+ flask:'M10 25Q15 20 20 24T30 25M14 30H15M22 28H23',
+ coin:'M20 12V28M24 16Q16 13 16 18Q16 20 20 20T24 23Q24 27 16 24',
+ coil:'M7 18H32M7 24H32',
+ mushroom:'M13 14L14 13M22 10H23M28 15H29M17 23V29',
+ sun:'M13 20A7 7 0 1 0 27 20A7 7 0 1 0 13 20',
+ bulb:'M18 30L15 17L20 21L25 17L22 30',
+ ring:'M14 8H26M18 6L20 12L22 6',
+ moon:'M10 20Q10 14 16 11',
+ clock:'M10 22H12M28 22H30M20 30V32',
+ atom:'M17 18L20 16',
+ planet:'M13 13Q19 9 25 13M16 29H24',
+ flower:'M14 20A6 6 0 1 0 26 20A6 6 0 1 0 14 20',
+ lens:'M13 18Q14 11 21 10',
+ leaf:'M12 27L28 11M18 21V14M18 21H26',
+ hammer:'M15 10L18 18L22 10L25 18',
+ book:'M15 11H28M15 16H25M15 21H22',
+ medal:'M20 16L23 22L29 23L24 27L25 32L20 29L15 32L16 27L11 23L17 22Z',
+ wave:'M11 28Q14 18 20 17Q18 24 24 28',
+ castle:'M16 34V28A4 4 0 0 1 24 28V34M11 20V22M29 20V22',
+ cog:'M13 20A7 7 0 1 0 27 20A7 7 0 1 0 13 20'
+}
+function elementArt(symbol,n){
+ const {shape,swatch}=portraits[symbol]
+ const [light,deep]=[
+  ['#ffd5dd','#ed6589'],['#ffe3b0','#ef8245'],['#fff7c7','#efae24'],
+  ['#c5fff4','#37b99d'],['#d7f9ff','#58acdf'],['#f4dcff','#ad84ef'],
+  ['#dce6ff','#6587df'],['#edf6ff','#899eb6'],['#ffffff','#bfcfe4'],
+  ['#ffe0bd','#b9785b'],['#f4ffbd','#8ac748']
+ ][swatch]
+ const ink='#574561'
+ const orbit=shape==='atom'?'<g fill="none" stroke-width="1.7"><ellipse cx="20" cy="20" rx="19" ry="7" transform="rotate(45 20 20)"/><ellipse cx="20" cy="20" rx="19" ry="7" transform="rotate(-45 20 20)"/></g>':''
+ return `<svg class="mineral" aria-hidden="true" viewBox="0 0 40 40" stroke="${ink}" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+ <defs><linearGradient id="tone${n}" x2="32%" y2="100%"><stop stop-color="${light}"/><stop offset="1" stop-color="${deep}"/></linearGradient></defs>
+ ${orbit}<path d="${shapes[shape]}" fill="url(#tone${n})"/>
+ <path d="${engraving[shape]||''}" fill="none" stroke="${ink}" opacity=".68" stroke-width="1.55"/>
+ <path d="M6 1Q7 6 11 7Q7 8 6 13Q5 8 1 7Q5 6 6 1" fill="white" stroke="none"/></svg>`
+}
+
+const artVisibilityObserver=new IntersectionObserver(entries=>{
+ for(const e of entries)e.target.classList.toggle('inView',e.isIntersecting)
+})
+
 const tiles=[],tabs=[...document.querySelectorAll('.tabs button')]
 let mode=0,category=-1,marked=localStorage.prediction||'',visible=[]
 function add(parent,tag,cls,html){let el=document.createElement(tag);el.className=cls;el.innerHTML=html;parent.append(el);return el}
@@ -570,7 +803,8 @@ row.split(' ').forEach((s,j)=>{
 let c=j+1+(i>6?3:i===0&&j?16:i>0&&i<3&&j>1?10:0)
 if(s.includes('-')){add(grid,'div','range',s).style.gridArea=r+' / 3';n+=15;return}
 let f=i>6?i+1:c===18?7:c===17?6:[1,6,7,8,15,16,34].includes(n)?5:[5,14,32,33,51,52].includes(n)?4:c<3?c-1:c<=12?2:3
-let name=models[s],el=add(grid,'button','cell'+(name?' open':''),'<small>'+n+'</small>'+(name?'<svg class=gem><use href="#star"/></svg><strong>'+name+'</strong>':'<svg class=lock><use href="#pad"/></svg><b>'+s+'</b>'))
+let name=models[s],el=add(grid,'button','cell'+(name?' open':''),'<small>'+n+'</small>'+(name?'<svg class=gem><use href="#star"/></svg><strong>'+name+'</strong>':'<svg class=lock><use href="#pad"/></svg>'+elementArt(s,n)+'<b>'+s+'</b>'))
+if(!name){el.style.setProperty('--drift',-(n*1.37%6)+'s');artVisibilityObserver.observe(el)}
 el.style.gridArea=r+' / '+c;el.style.setProperty('--number',n);paint(el,f)
 let t={el,s,f,n,name};tiles.push(t);el.title=(name||s)+' · '+n+' · '+families[f]+(name?' · Unlocked':' · Locked');el.setAttribute('aria-label',el.title)
 el.onclick=()=>detail(t)
@@ -581,7 +815,7 @@ let legend=families.map((family,f)=>{let el=add($('#legend'),'button','','<i></i
 function update(){
 let q=search.value.trim().toLowerCase()
 visible=tiles.filter(t=>{
-let yes=(mode===0||!!t.name===(mode===1))&&(category<0||category===t.f)&&(!q||t.s.toLowerCase().startsWith(q)||String(t.n)===q||elementNames[t.s].toLowerCase().includes(q))
+let yes=(mode===0||!!t.name===(mode===1))&&(category<0||category===t.f)&&(!q||t.s.toLowerCase().startsWith(q)||String(t.n)===q||portraits[t.s].label.toLowerCase().includes(q))
 t.el.classList.toggle('dim',!yes);t.el.classList.toggle('chosen',t.s===marked);return yes})
 tabs.forEach((b,i)=>b.setAttribute('aria-pressed',i===mode));legend.forEach((b,i)=>b.setAttribute('aria-pressed',i===category))
 $('#count').textContent=visible.length+' of 118 highlighted'
@@ -708,7 +942,7 @@ modal.scrollTop=0;syncMotion()
 
 function detail(t){if(t.name)return profile(order.indexOf(t));
 let title=t.name?'Gemini '+(t.s==='He'?'':'4 ')+t.name:t.s
-$('#info').innerHTML='<div class=big>'+(t.name?'<svg><use href="#star"/></svg>':t.s)+'</div><small>'+t.s+' · Atomic number '+t.n+' · '+families[t.f]+'</small><h2>'+title+'</h2><p>'+(t.name?'Unlocked in this collection. This element inspired a Gemini model name.':'Locked in this collection. Would you choose '+t.s+' for the next Gemini model?')+'</p>'
+$('#info').innerHTML='<div class=big>'+elementArt(t.s,'detail'+t.n)+'</div><small>'+t.s+' · Atomic number '+t.n+' · '+families[t.f]+'</small><h2>'+title+'</h2><p>'+(t.name?'Unlocked in this collection. This element inspired a Gemini model name.':'Locked in this collection. Would you choose '+t.s+' for the next Gemini model?')+'</p>'
 paint($('.big'),t.f)
 let a=$('#action')
 a.textContent=t.name?'Explore another model':marked===t.s?'Remove my pick':'Pick '+t.s+' next'
