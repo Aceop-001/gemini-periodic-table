@@ -26,13 +26,17 @@ Pick any locked element to save your guess for the next model. The prediction st
 
 <p align="center"><a href="https://raw.githubusercontent.com/Aceop-001/gemini-periodic-table/main/assets/Gemini-Day-4K.png">Download the Day artwork in 4K</a> &nbsp; · &nbsp; 3840 × 2160</p>
 
+### The illustrated elements
+
+Each of the 118 tiles pairs a chemical symbol and full name with a small character. Look for the lithium battery, the iron magnet and the gold coin. Hover or use keyboard focus to see a wink. Open a locked tile to see its portrait and save your prediction. The five Gemini sparkles open model profiles.
+
 ### On your phone
 
 | Element grid | Skills | Reviews |
 | :---: | :---: | :---: |
 | [![Phone grid showing all five unlocked elements](assets/mobile-table.jpg)](assets/mobile-table.jpg) | [![Search and install controls on a phone](assets/mobile-skills.jpg)](assets/mobile-skills.jpg) | [![Scrolling review tiles on a phone](assets/mobile-reviews.jpg)](assets/mobile-reviews.jpg) |
 
-**Grid** arranges elements by atomic number. Tap **Unlocked** to see just the five models, or search by symbol or number. Switch to **Table** and swipe sideways to see the traditional groups and periods.
+**Grid** arranges elements by atomic number. Tap **Unlocked** to see just the five models, or search by name, symbol or number. Switch to **Table** and swipe sideways to see the traditional groups and periods.
 
 Tap a moving review once to expand it and again to open the source. With reduced motion enabled, the reviews appear in a scrollable list with direct links.
 

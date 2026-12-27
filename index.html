@@ -114,7 +114,7 @@ footer{border-top:2px dashed var(--line)}
 <g id="bowtie" stroke="#b9587c" stroke-width="2.8" stroke-linejoin="round"><path fill="#ffa1bf" d="M48 35Q16 2 8 21Q-3 61 22 54L48 42Q96 74 89 27Q85 3 48 35Z"/><path fill="#ec739d" d="M43 36Q17 24 22 38Q23 46 43 39M52 36Q79 24 74 38Q73 46 52 39"/><rect x="37" y="28" width="22" height="19" rx="9" fill="#ffb1c9"/><path d="M13 29Q14 15 28 23M65 25Q80 15 82 29M43 34L48 33" fill="none" stroke="white" stroke-linecap="round" stroke-width="4"/></g>
 <g id="bloom"><path transform="rotate(0)" d="M0 1C-23-15-9-30 0-22C9-30 23-15 0 1" fill="currentColor"/><path transform="rotate(72)" d="M0 1C-23-15-9-30 0-22C9-30 23-15 0 1" fill="currentColor"/><path transform="rotate(144)" d="M0 1C-23-15-9-30 0-22C9-30 23-15 0 1" fill="currentColor"/><path transform="rotate(216)" d="M0 1C-23-15-9-30 0-22C9-30 23-15 0 1" fill="currentColor"/><path transform="rotate(288)" d="M0 1C-23-15-9-30 0-22C9-30 23-15 0 1" fill="currentColor"/><circle r="6" fill="#ffdc75"/><circle r="2" cy="-2" cx="-2" fill="#fff6db"/></g>
 <g id="stem"><path d="M68 124Q25 113 17 53M59 119Q43 82 60 38M45 107Q29 90 9 93" fill="none" stroke="var(--leaf)" stroke-width="2.8"/><path fill="var(--leaf)" d="M52 98Q36 90 39 72Q55 79 52 98M54 82Q55 63 73 61Q70 80 54 82M29 87Q8 84 4 69Q25 68 29 87M36 103Q15 99 15 112Q28 117 36 103"/><use href="#bloom" transform="translate(58 38) rotate(20) scale(.84)" color="var(--rose)"/><use href="#bloom" transform="translate(16 56) scale(.57)" color="#ffc0d3"/><use href="#bloom" transform="translate(11 95) scale(.4)" color="#d3a3e9"/><use href="#bloom" transform="translate(50 110) scale(.62)" color="#f482a5"/></g>
-</defs></svg><style>@media(min-width:760px) and (max-width:1060px){
+</defs></svg><style>@media(min-width:961px) and (max-width:1060px){
 main{padding:0 2vw}
 header{padding:14px 0;flex-wrap:nowrap;justify-content:space-between}
 h1{font-size:3.2vw;gap:6px}
@@ -128,7 +128,7 @@ h1{font-size:3.2vw;gap:6px}
 .cell{border-radius:1cqw}.cell.open{border-width:1px}
 .bar{justify-content:space-between;margin:9px 0}
 }
-@media(max-width:759px){#grid:before{content:'';grid-area:1/3/4/13;background:radial-gradient(ellipse,#ffc5dd55,transparent 68%)}}</style><style>
+@media(max-width:960px){#grid:before{content:'';grid-area:1/3/4/13;background:radial-gradient(ellipse,#ffc5dd55,transparent 68%)}}</style><style>
 .art{cursor:pointer;touch-action:manipulation;outline-offset:2px}
 .art,#hero{-webkit-user-select:none;user-select:none}
 .art{-webkit-tap-highlight-color:transparent}
@@ -357,6 +357,35 @@ footer,.credits{flex-wrap:wrap}
   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.6Q4 4 6.3 5.4L15 10.7Q17 12 15 13.3L6.3 18.6Q4 20 4 17.4Z"/><rect x="17" y="5" width="3.6" height="14" rx="1.8"/></svg>
 </button></div></header><section id=shelf><div class=top><div class="cuddle"></div><div class="heading"><h2>Skills <svg viewBox="0 0 96 76"><use href="#bowtie"/></svg></h2><p>Copy a command, then run it in your project folder.</p></div><input type=search class=pill id=skillQuery aria-label="Search skills" placeholder="Search GitHub skills"></div><div id=filters></div><div id=repoList></div><dialog id=manual><form method="dialog"><button aria-label="Close">×</button></form><label>Copy this command<textarea readonly></textarea></label></dialog></section><section id=reviews aria-label="Gemini reviews from X and Reddit"></section>
 <style>
+/* Illustrated elements */
+#grid{grid-template-rows:repeat(7,clamp(69px,5.9vw,92px)) 5px repeat(2,clamp(69px,5.9vw,92px))}
+#grid .cell{min-width:0;container-type:inline-size}
+#grid .cell small{display:flex;align-items:baseline;gap:3px;top:1px;left:6%;font-size:clamp(9px,15cqi,12px);opacity:1;line-height:1.12}
+#grid .cell small span{font-weight:750;font-size:1.17em}
+#grid .cell .lock{top:5%;width:10px;height:10px}
+#grid .cell strong{position:absolute;bottom:4%;font-weight:650;white-space:nowrap;letter-spacing:-.035em;font-size:clamp(9px,17cqi,13px);line-height:1.05}
+#grid .cell .buddy{width:75%;height:52%;position:absolute;top:23%;overflow:visible;pointer-events:none}
+#grid .cell.inView:not(.dim) .buddy,.big .buddy{animation:buddyFloat 5.6s ease-in-out var(--beat,0s) infinite;transform-origin:50% 80%}
+@keyframes buddyFloat{0%,36%,62%,100%{transform:none}44%{transform:translateY(-6%) rotate(-6deg)}51%{transform:translateY(-2%) rotate(5deg)}56%{transform:scale(1.05,.94)}}
+#grid .cell.inView:where(:nth-child(3n)):not(.dim) .buddy{animation-name:buddySway}
+@keyframes buddySway{0%,56%,100%{transform:none}68%{transform:rotate(8deg)}83%{transform:rotate(-6deg) translateY(-5%)}}
+.buddy .wink{display:none}
+.big .buddy .wink,.cell:is(:hover,:focus-visible,:active) .wink{display:block}
+.big .buddy .look,.cell:is(:hover,:focus-visible,:active) .look{display:none}
+#grid .cell.inView:is(:focus-visible,:active) .buddy,.big .buddy:hover{animation:buddyHop .65s ease-in-out infinite}
+@media(hover:hover){#grid .cell.inView:hover .buddy{animation:buddyHop .68s ease-in-out infinite}}
+@keyframes buddyHop{0%,100%{transform:scale(1.05,.96)}45%{transform:translateY(-10%) scale(1.16) rotate(-9deg)}75%{transform:rotate(6deg)}}
+@media(max-width:960px){
+
+ #grid.compact .cell strong{font-size:clamp(9px,17cqi,13px)}
+}
+@media(min-width:961px) and (max-width:1060px){
+ #grid{grid-template-rows:repeat(7,64px) 4px repeat(2,64px)}
+ #grid .cell small{font-size:8px;gap:1px}
+ #grid .cell .lock{width:8px;height:8px}
+}
+@media(prefers-reduced-motion:reduce){.buddy{animation:none!important}}
+
 .phoneViews{display:none}
 @media(pointer:coarse){
  button,a,.art{touch-action:manipulation}
@@ -365,7 +394,7 @@ footer,.credits{flex-wrap:wrap}
  dialog{overscroll-behavior:contain;overflow-wrap:anywhere}
  body:has(dialog[open]){overflow:hidden}
 }
-@media(max-width:759px){
+@media(max-width:960px){
  main{padding-inline:3vw}
  header{padding:12px 0;gap:10px}
  header .tools,.reading header .tools,.catalogue header .tools{gap:9px 6px;width:100%}
@@ -392,13 +421,13 @@ footer,.credits{flex-wrap:wrap}
  .phoneViews [aria-pressed=true]{background:var(--paper);box-shadow:0 2px var(--line);color:var(--pink)}
  #layoutHint{font-size:12px;margin-left:auto;padding-right:4px}
  .scroll{overscroll-behavior-x:contain;padding:8px}
- #grid.compact{min-width:0;grid-template-columns:repeat(6,minmax(0,1fr));grid-template-rows:none;grid-auto-rows:clamp(55px,15vw,76px);gap:7px 5px;padding:3px 1px 5px}
+ #grid.compact{min-width:0;grid-template-columns:repeat(6,minmax(0,1fr));grid-template-rows:none;grid-auto-rows:clamp(70px,18vw,90px);gap:7px 5px;padding:3px 1px 5px}
  #grid.compact:before,#grid.compact :is(.range,.series,.dim){display:none}
  #grid.compact .cell{grid-area:auto!important;order:var(--number);min-width:0}
- #grid.compact .cell b{margin-top:19%}
+
  #grid.compact.noMatches:after{content:"No matches. Try another symbol or filter.";grid-column:1/-1;text-align:center;align-self:center;font-size:14px;color:var(--muted)}
- #grid.compact .open strong{font-size:clamp(9px,2.4vw,12px)}
- #grid.compact .open .gem{height:49%;top:20%}
+
+
  #legend{gap:2px;margin:14px 0}
  footer{justify-content:center;gap:6px 12px;text-align:center;padding-bottom:calc(18px + env(safe-area-inset-bottom))}
  .credits{width:100%;justify-content:center}
@@ -417,7 +446,7 @@ footer,.credits{flex-wrap:wrap}
  #reviews .arc{position:relative;transform:none!important;width:min(100%,650px);height:auto;margin:0 auto 10px;padding:12px;will-change:auto}
  #reviews .arc span{display:block}
 }
-@media(min-width:530px) and (max-width:759px){#grid.compact{grid-template-columns:repeat(8,minmax(0,1fr))}}
+@media(min-width:530px) and (max-width:960px){#grid.compact{grid-template-columns:repeat(8,minmax(0,1fr))}}
 @media(max-width:365px){
  #grid.compact{grid-template-columns:repeat(5,minmax(0,1fr))}
  #skillsNav,#route{padding-inline:5px}
@@ -557,6 +586,192 @@ footer,.credits{flex-wrap:wrap}
 const $=s=>document.querySelector(s),grid=$('#grid'),modal=$('#modal'),search=$('#search'),pick=$('#pick'),hero=$('#hero')
 const rows=['H He','Li Be B C N O F Ne','Na Mg Al Si P S Cl Ar','K Ca Sc Ti V Cr Mn Fe Co Ni Cu Zn Ga Ge As Se Br Kr','Rb Sr Y Zr Nb Mo Tc Ru Rh Pd Ag Cd In Sn Sb Te I Xe','Cs Ba 57-71 Hf Ta W Re Os Ir Pt Au Hg Tl Pb Bi Po At Rn','Fr Ra 89-103 Rf Db Sg Bh Hs Mt Ds Rg Cn Nh Fl Mc Lv Ts Og','La Ce Pr Nd Pm Sm Eu Gd Tb Dy Ho Er Tm Yb Lu','Ac Th Pa U Np Pu Am Cm Bk Cf Es Fm Md No Lr'],models={H:'Hydrogen',He:'Helium',C:'Carbon',Ne:'Neon',Ar:'Argon'}
 const colors='ffcbd7 ffdfbc fff0ac c4efd9 a8eee8 bfe5ff cbd6ff dfccff fbd4f2 ffbddd'.split(' '),families='Alkali metals|Alkaline earth metals|Transition metals|Post-transition metals|Metalloids|Nonmetals|Halogens|Noble gases|Lanthanides|Actinides'.split('|')
+// Each entry pairs an element with an illustrated motif and a pastel swatch.
+const portraits = {}
+for (const entry of `
+H Hydrogen spark 0
+He Helium spark 1
+Li Lithium battery 3
+Be Beryllium gem 3
+B Boron crystal 5
+C Carbon spark 2
+N Nitrogen cloud 4
+O Oxygen bubble 4
+F Fluorine tooth 8
+Ne Neon spark 3
+Na Sodium salt 8
+Mg Magnesium flame 8
+Al Aluminium can 7
+Si Silicon chip 4
+P Phosphorus flame 1
+S Sulfur crystal 2
+Cl Chlorine drop 3
+Ar Argon spark 4
+K Potassium banana 2
+Ca Calcium milk 8
+Sc Scandium star 4
+Ti Titanium shield 7
+V Vanadium shield 5
+Cr Chromium gem 7
+Mn Manganese battery 5
+Fe Iron magnet 0
+Co Cobalt flask 6
+Ni Nickel coin 7
+Cu Copper coil 1
+Zn Zinc battery 4
+Ga Gallium drop 7
+Ge Germanium chip 5
+As Arsenic mushroom 5
+Se Selenium sun 1
+Br Bromine flask 9
+Kr Krypton bulb 4
+Rb Rubidium flame 0
+Sr Strontium star 0
+Y Yttrium bulb 0
+Zr Zirconium gem 8
+Nb Niobium shield 4
+Mo Molybdenum cog 7
+Tc Technetium atom 3
+Ru Ruthenium cog 6
+Rh Rhodium ring 0
+Pd Palladium ring 7
+Ag Silver moon 7
+Cd Cadmium battery 2
+In Indium crystal 6
+Sn Tin can 8
+Sb Antimony crystal 7
+Te Tellurium planet 3
+I Iodine flask 5
+Xe Xenon bulb 5
+Cs Caesium clock 4
+Ba Barium star 3
+La Lanthanum lens 4
+Ce Cerium flame 2
+Pr Praseodymium gem 10
+Nd Neodymium magnet 5
+Pm Promethium atom 0
+Sm Samarium magnet 4
+Eu Europium flower 0
+Gd Gadolinium magnet 3
+Tb Terbium bulb 3
+Dy Dysprosium magnet 1
+Ho Holmium flower 2
+Er Erbium gem 0
+Tm Thulium crystal 3
+Yb Ytterbium lens 5
+Lu Lutetium star 5
+Hf Hafnium chip 7
+Ta Tantalum shield 6
+W Tungsten bulb 2
+Re Rhenium cog 9
+Os Osmium crystal 4
+Ir Iridium ring 5
+Pt Platinum ring 8
+Au Gold coin 2
+Hg Mercury drop 4
+Tl Thallium leaf 3
+Pb Lead shield 9
+Bi Bismuth crystal 0
+Po Polonium atom 1
+At Astatine moon 5
+Rn Radon bubble 5
+Fr Francium flame 5
+Ra Radium clock 3
+Ac Actinium atom 4
+Th Thorium hammer 7
+Pa Protactinium atom 5
+U Uranium atom 10
+Np Neptunium planet 6
+Pu Plutonium planet 9
+Am Americium star 6
+Cm Curium flask 3
+Bk Berkelium book 4
+Cf Californium sun 2
+Es Einsteinium light 2
+Fm Fermium book 5
+Md Mendelevium book 0
+No Nobelium medal 2
+Lr Lawrencium cog 4
+Rf Rutherfordium atom 7
+Db Dubnium flask 4
+Sg Seaborgium wave 4
+Bh Bohrium atom 6
+Hs Hassium shield 3
+Mt Meitnerium light 0
+Ds Darmstadtium cog 5
+Rg Roentgenium lens 3
+Cn Copernicium planet 4
+Nh Nihonium sun 0
+Fl Flerovium flower 5
+Mc Moscovium castle 0
+Lv Livermorium book 3
+Ts Tennessine star 1
+Og Oganesson bubble 0
+`.trim().split('\n')){
+ const [symbol,label,shape,swatch]=entry.split(' ')
+ portraits[symbol]={label,shape,swatch}
+}
+const shapes={
+ battery:'M16 8V4H24V8H28Q31 8 31 12V32Q31 36 27 36H13Q9 36 9 32V12Q9 8 13 8ZM10 14H30',
+ gem:'M3 15L11 6H29L37 15L20 36ZM3 15H37M12 15L17 6M28 15L23 6',
+ crystal:'M11 34L4 16L10 10L15 15L20 3L27 14L33 9L37 20L29 34ZM15 15L14 19M27 14L28 19',
+ cloud:'M10 33C-1 33 0 18 7 17C5 5 23 3 26 13C36 9 38 22 35 22C41 26 36 34 29 33Z',
+ bubble:'M33 22A14 14 0 1 1 5 22A14 14 0 1 1 33 22M37 7A4 4 0 1 1 29 7A4 4 0 1 1 37 7',
+ tooth:'M20 9C7 1 1 13 7 24L11 35Q15 39 17 31Q20 25 23 31Q25 39 29 35L33 24C39 13 33 1 20 9Z',
+ salt:'M11 12V7Q20 2 29 7V12L34 31Q34 36 29 36H11Q6 36 6 31ZM11 12H29M16 8H17M23 8H24',
+ flame:'M20 36Q1 34 7 14L11 18Q19 10 16 3Q26 6 28 16L32 11Q42 33 20 36Z',
+ can:'M8 9Q20 2 32 9V32Q20 39 8 32ZM8 9Q20 15 32 9M8 30Q20 36 32 30',
+ chip:'M7 7H33V33H7ZM13 3V7M20 3V7M27 3V7M13 33V37M20 33V37M27 33V37M3 13H7M3 20H7M3 27H7M33 13H37M33 20H37M33 27H37',
+ drop:'M20 3C16 11 6 17 6 24A14 13 0 0 0 34 24C34 17 24 11 20 3Z',
+ banana:'M26 4L32 6L31 11Q42 36 8 36L3 30Q28 27 26 4Z',
+ milk:'M8 14L14 6H26L32 14V35H8ZM8 14H32M14 6V3H26V6',
+ star:'M20 2L26 13L38 15L29 24L31 36L20 31L9 36L11 24L2 15L14 13Z',
+ shield:'M20 4Q28 9 34 8Q37 28 20 37Q3 28 6 8Q12 9 20 4Z',
+ magnet:'M5 6H15V18Q15 26 20 26Q25 26 25 18V6H35V20A15 15 0 0 1 5 20ZM5 13H15M25 13H35',
+ flask:'M14 4H26V8H24V14L35 30Q37 36 31 36H9Q3 36 5 30L16 14V8H14ZM16 8H24M13 19H27',
+ coin:'M36 20A16 16 0 1 1 4 20A16 16 0 1 1 36 20M32 20A12 12 0 1 1 8 20A12 12 0 1 1 32 20',
+ coil:'M8 12C-1 4 38 3 32 12C42 18 32 20 32 20Q41 25 32 29Q32 37 9 33L4 37L3 32L8 29Q0 25 8 20Q0 16 8 12ZM8 12H32M8 29H32',
+ mushroom:'M12 18H28L30 32Q20 39 10 32ZM4 19Q5 5 20 5Q35 5 36 19Z',
+ sun:'M20 2L24 8L32 6L32 14L38 19L32 24L32 33L24 31L20 38L15 31L7 33L8 25L2 20L8 14L7 6L16 8Z',
+ bulb:'M15 31C15 27 6 25 6 16A14 13 0 0 1 34 16C34 25 25 27 25 31ZM15 31H25V35H15Z',
+ ring:'M32 24A12 12 0 1 1 8 24A12 12 0 1 1 32 24M20 15L11 8L15 3H25L29 8Z',
+ moon:'M28 4A17 17 0 1 0 36 30Q17 29 28 4Z',
+ clock:'M34 22A14 14 0 1 1 6 22A14 14 0 1 1 34 22M5 14Q1 4 13 4L15 7ZM35 14Q39 4 27 4L25 7ZM20 12V17L24 15',
+ atom:'M30 20A10 10 0 1 1 10 20A10 10 0 1 1 30 20',
+ planet:'M34 20A14 14 0 1 1 6 20A14 14 0 1 1 34 20M7 19C-15 41 55 22 33 12',
+ flower:'M13 11C10 0 30 0 27 11C40 5 42 24 32 23C40 36 22 41 20 31C18 41 0 36 8 23C-2 24 0 5 13 11Z',
+ lens:'M7 31L12 27L17 31L10 38L4 35ZM35 18A14 14 0 1 1 7 18A14 14 0 1 1 35 18',
+ leaf:'M6 32Q-1 7 34 4Q38 40 6 32L3 37ZM6 32L12 28',
+ hammer:'M16 21H24V37H16ZM5 5H35V23H5ZM10 5V23M30 5V23',
+ book:'M5 9Q5 4 10 4H33V35H9Q5 35 5 30ZM6 31Q6 28 11 28H33M10 5V28',
+ light:'M22 2L5 24H16L14 38L35 15H23Z',
+ medal:'M7 3H16L22 13L14 17ZM33 3H24L18 13L26 17ZM33 24A13 13 0 1 1 7 24A13 13 0 1 1 33 24',
+ wave:'M3 32Q7 4 25 6Q35 6 37 17Q26 10 29 21Q30 29 37 31Q27 37 20 32Q12 37 3 32Z',
+ castle:'M5 35V9H11V14H15V5H25V14H29V9H35V35Z',
+ cog:'M15 4H25L26 9L31 7L36 15L32 20L36 25L31 33L26 31L25 36H15L14 31L9 33L4 25L8 20L4 15L9 7L14 9Z'
+}
+function portrait(s,n){
+ const {shape,swatch}=portraits[s]
+ const color=['#ff99b1','#ffb076','#ffe078','#86e3c2','#91d9ff','#ccb1ff','#95afff','#c2cce0','#fffaf2','#dfab97','#cbec80'][swatch]
+ const [x,y,size=1]=({banana:[25,24,.8],moon:[15,23,.8],hammer:[20,15],magnet:[20,30,.65],book:[21,19],flask:[20,26,.84],mushroom:[20,26,.8],atom:[20,21,.82],drop:[20,25],light:[20,20,.7],bulb:[20,19],planet:[20,17,.8],wave:[18,25],medal:[20,25],bubble:[19,23],ring:[20,25],lens:[21,19],clock:[20,23],crystal:[21,25],milk:[20,24],salt:[20,24],flame:[20,25],battery:[20,23,.85]})[shape]||[20,21]
+ const orbit=shape==='atom'?'<g fill="none" stroke-width="1.6"><ellipse cx="20" cy="20" rx="19" ry="7" transform="rotate(45 20 20)"/><ellipse cx="20" cy="20" rx="19" ry="7" transform="rotate(-45 20 20)"/></g>':''
+ const svg=shape==='spark'?'<use href="#star" width="40" height="40" stroke="none"/>':orbit+'<path fill="'+color+'" d="'+shapes[shape]+'"/>'
+ const smile=n%3===0?'M-2 1Q-1 4 0 2Q1 4 2 1':'M-2 1Q0 4 2 1'
+ const eyes=n%4===0?'<path d="M-7 0Q-5 -4 -3 0M3 0Q5 -4 7 0" fill="none"/>':'<path d="M-5 -2V0M5 -2V0" stroke-width="3"/>'
+ const expression='<g class="look">'+eyes+'</g><path class="wink" d="M-7 0Q-5 -5 -3 0M5 -2V0" fill="none"/>'
+ return '<svg class="buddy" aria-hidden="true" viewBox="0 0 40 40" stroke="#55334a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">'+svg+'<g transform="translate('+x+' '+y+') scale('+size+')" '+(shape==='spark'?'stroke="white"':'')+'><path d="M-8 2h2M6 2h2" stroke="#ff7896" stroke-width="2.5"/>'+expression+'<path d="'+smile+'" fill="none" stroke-width="1.6"/></g></svg>'
+}
+const labelSizer=new ResizeObserver(entries=>{
+ const sizes=entries.filter(e=>e.contentRect.width).map(e=>{
+  const label=e.target.querySelector('strong')
+  return [label,Math.min(1,(e.contentRect.width-3)/label.offsetWidth)]
+ })
+ for(const [label,ratio] of sizes)label.style.transform='scaleX('+ratio+')'
+})
+const portraitObserver=new IntersectionObserver(entries=>{
+ for(const entry of entries)entry.target.classList.toggle('inView',entry.isIntersecting)
+})
+
 const tiles=[],tabs=[...document.querySelectorAll('.tabs button')]
 let mode=0,category=-1,marked=localStorage.prediction||'',visible=[]
 function add(parent,tag,cls,html){let el=document.createElement(tag);el.className=cls;el.innerHTML=html;parent.append(el);return el}
@@ -568,9 +783,13 @@ row.split(' ').forEach((s,j)=>{
 let c=j+1+(i>6?3:i===0&&j?16:i>0&&i<3&&j>1?10:0)
 if(s.includes('-')){add(grid,'div','range',s).style.gridArea=r+' / 3';n+=15;return}
 let f=i>6?i+1:c===18?7:c===17?6:[1,6,7,8,15,16,34].includes(n)?5:[5,14,32,33,51,52].includes(n)?4:c<3?c-1:c<=12?2:3
-let name=models[s],el=add(grid,'button','cell'+(name?' open':''),'<small>'+n+'</small>'+(name?'<svg class=gem><use href="#star"/></svg><strong>'+name+'</strong>':'<svg class=lock><use href="#pad"/></svg><b>'+s+'</b>'))
+const name=models[s],label=portraits[s].label
+const el=add(grid,'button','cell'+(name?' open':''),'<small>'+n+'<span>'+s+'</span></small>'+(name?'':'<svg class=lock><use href="#pad"/></svg>')+portrait(s,n)+'<strong>'+label+'</strong>')
+el.style.setProperty('--beat',-(n*1.37%5.6)+'s')
+portraitObserver.observe(el)
+labelSizer.observe(el)
 el.style.gridArea=r+' / '+c;el.style.setProperty('--number',n);paint(el,f)
-let t={el,s,f,n,name};tiles.push(t);el.title=(name||s)+' · '+n+' · '+families[f]+(name?' · Unlocked':' · Locked');el.setAttribute('aria-label',el.title)
+let t={el,s,f,n,name,label};tiles.push(t);el.title=label+' · '+s+' · '+n+' · '+families[f]+(name?' · Unlocked':' · Locked');el.setAttribute('aria-label',el.title)
 el.onclick=()=>detail(t)
 if(name)add($('.names'),'button','',name).onclick=el.onclick
 n++
@@ -579,7 +798,7 @@ let legend=families.map((family,f)=>{let el=add($('#legend'),'button','','<i></i
 function update(){
 let q=search.value.trim().toLowerCase()
 visible=tiles.filter(t=>{
-let yes=(mode===0||!!t.name===(mode===1))&&(category<0||category===t.f)&&(!q||t.s.toLowerCase().startsWith(q)||String(t.n)===q||t.name?.toLowerCase().includes(q))
+let yes=(mode===0||!!t.name===(mode===1))&&(category<0||category===t.f)&&(!q||t.s.toLowerCase().startsWith(q)||String(t.n)===q||t.label.toLowerCase().includes(q))
 t.el.classList.toggle('dim',!yes);t.el.classList.toggle('chosen',t.s===marked);return yes})
 tabs.forEach((b,i)=>b.setAttribute('aria-pressed',i===mode));legend.forEach((b,i)=>b.setAttribute('aria-pressed',i===category))
 $('#count').textContent=visible.length+' of 118 highlighted'
@@ -705,8 +924,7 @@ modal.scrollTop=0;syncMotion()
 }
 
 function detail(t){if(t.name)return profile(order.indexOf(t));
-let title=t.name?'Gemini '+(t.s==='He'?'':'4 ')+t.name:t.s
-$('#info').innerHTML='<div class=big>'+(t.name?'<svg><use href="#star"/></svg>':t.s)+'</div><small>'+t.s+' · Atomic number '+t.n+' · '+families[t.f]+'</small><h2>'+title+'</h2><p>'+(t.name?'Unlocked in this collection. This element inspired a Gemini model name.':'Locked in this collection. Would you choose '+t.s+' for the next Gemini model?')+'</p>'
+$('#info').innerHTML='<div class=big>'+portrait(t.s,t.n)+'</div><small>'+t.s+' · Atomic number '+t.n+' · '+families[t.f]+'</small><h2>'+t.label+'</h2><p>Would you choose '+t.label+' for the next Gemini model?</p>'
 paint($('.big'),t.f)
 let a=$('#action')
 a.textContent=t.name?'Explore another model':marked===t.s?'Remove my pick':'Pick '+t.s+' next'
@@ -790,7 +1008,7 @@ switcher.onclick=async()=>{
  }catch{if(current!==i)look(i)}
  finally{shifting=false}
 }
-let mq=matchMedia('(max-width:759px)')
+let mq=matchMedia('(max-width:960px)')
 function setLayout(compact){
  grid.classList.toggle('compact',compact)
  $('#compactView').setAttribute('aria-pressed',compact)
