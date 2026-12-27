@@ -29,9 +29,13 @@ Pick any locked element to save your guess for the next model. The prediction st
 
 ### Gemini Solar System
 
-[![Five model planets orbit the calico kitten in a star-filled sky](assets/solar.jpg)](https://gemini-periodic-table.vercel.app/#solar)
+[![Illustrated elements and five model badges orbit the Gemini sparkle](assets/solar.jpg)](https://gemini-periodic-table.vercel.app/#solar)
 
-Drag the sky to spin the five orbits. Tap a planet to open its model profile, or tap empty sky to send a shooting star across it. Choose **Slow**, **Normal** or **Fast** to change the pace. With reduced motion enabled, **Back** and **Forward** move the planets one step at a time.
+All 118 elements travel around the Gemini sparkle on seven orbits. The five unlocked models wear Gemini badges. The other elements appear as illustrated charms. Their orbits are decorative and do not represent atomic structure.
+
+Drag sideways to rotate the system or vertically to change the viewing angle. Pinch or scroll to zoom. Select a charm or search by name, symbol or atomic number, then choose **Explore** to open its profile. Tap empty sky for a shooting star.
+
+Use the arrow keys with the sky focused to step through elements in atomic number order. Press **Enter** to open an element and **Escape** to return. With reduced motion enabled, **Back** and **Forward** turn the orbits one step at a time.
 
 ### On your phone
 
