@@ -193,11 +193,11 @@ body[data-look=blue] .tail{animation-duration:1.9s}
 .arc{position:absolute;left:0;top:0;width:var(--width);height:var(--height);display:flex;align-items:center;gap:9px;padding:0 12px;border-radius:13px;border:1px solid color-mix(in srgb,var(--tint) 48%,transparent);background:linear-gradient(112deg,color-mix(in srgb,var(--tint) 17%,#122344),#152341e8);text-decoration:none;color:#fff9f2;box-shadow:0 2px 5px #06143838;will-change:transform}
 .arc b{flex:none;background:var(--tint);color:#181f38;font:700 12px/22px 'Segoe UI',sans-serif;text-align:center;border-radius:50%;width:22px}
 .arc span{font:clamp(12px,1vw,16px)/1.2 'Segoe UI',sans-serif;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.arc:is(:hover,:focus-visible,.chosen){z-index:5;background:#fff9fe;color:#312343;height:auto;min-height:var(--height);padding-block:10px;box-shadow:0 6px 24px #0006;border:2px solid var(--tint)}
-.arc:is(:hover,:focus-visible,.chosen) span{display:block;font-size:15px}
-.reading #reviews:has(.arc:is(:hover,:focus-visible,.chosen)){mask-image:none}
-.arc:is(:hover,:focus-visible,.chosen):after{content:"";position:absolute;inset:-8px 0}
-.arc:is(:hover,:focus-visible,.chosen) span:before{content:attr(data-source) " ↗";display:block;color:#954565;font:bold 12px/1.7 'Segoe UI'}
+.arc:is(.hovering,:focus-visible,.chosen){z-index:5;background:#fff9fe;color:#312343;height:auto;min-height:var(--height);padding-block:10px;box-shadow:0 6px 24px #0006;border:2px solid var(--tint)}
+.arc:is(.hovering,:focus-visible,.chosen) span{display:block;font-size:15px}
+.reading #reviews:has(.arc:is(.hovering,:focus-visible,.chosen)){mask-image:none}
+.arc:is(.hovering,:focus-visible,.chosen):after{content:"";position:absolute;inset:-8px 0}
+.arc:is(.hovering,:focus-visible,.chosen) span:before{content:attr(data-source) " ↗";display:block;color:#954565;font:bold 12px/1.7 'Segoe UI'}
 #shelf,.catalogue main>:not(header,#shelf),.catalogue .find,.catalogue #random{display:none}
 .catalogue #shelf{display:block;margin:24px auto 64px;max-width:1180px}
 #skillsNav{color:var(--pink);text-decoration:none;padding:0 12px}
@@ -294,14 +294,19 @@ body.reading{background-color:var(--bg)}
 .reading main{background:transparent;min-height:0;height:max(100dvh,630px);padding:0;max-width:none;display:flex;flex-direction:column;overflow:hidden}
 .reading header{padding:10px 2vw;border:none}
 .reading h1{color:var(--fg);text-shadow:none}
-.reading #reviews{position:relative;flex:1;padding:0;touch-action:pan-y;mask:none}
+.reading #reviews{position:relative;flex:1;padding:0;touch-action:pan-y pinch-zoom;mask:none}
+@media(prefers-reduced-motion:no-preference){
+ #reviews .arc{user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+ #reviews .arc img{pointer-events:none}
+ #reviews.dragging,#reviews.dragging .arc{cursor:grabbing}
+}
 .arc{color:var(--fg);background:linear-gradient(120deg,color-mix(in srgb,var(--tint) 28%,var(--paper)),var(--paper));border:1px solid color-mix(in srgb,var(--tint) 65%,var(--line));box-shadow:0 3px 0 color-mix(in srgb,var(--tint) 52%,var(--line));border-radius:17px}
 .arc b{display:grid;place-items:center;width:29px;height:29px;background:white;box-shadow:0 0 0 1px var(--tint)}
 .arc b img{display:block;width:22px;height:22px}
 .arc b img[alt="X"]{width:17px;height:17px}
 .arc span{font:clamp(13px,1vw,17px)/1.28 'Segoe UI',sans-serif}
-.arc:is(:hover,:focus-visible,.chosen){background:var(--paper);color:var(--fg);box-shadow:0 5px 18px #512f4e36}
-.arc:is(:hover,:focus-visible,.chosen) span:before{color:var(--pink)}
+.arc:is(.hovering,:focus-visible,.chosen){background:var(--paper);color:var(--fg);box-shadow:0 5px 18px #512f4e36}
+.arc:is(.hovering,:focus-visible,.chosen) span:before{color:var(--pink)}
 @media(max-width:680px){.reading header{justify-content:center;padding:8px}.reading .tools{width:auto}.reading main{height:max(100dvh,690px)}.booklet{padding:17px}.booklet h2{font-size:25px}}
 
 
@@ -813,7 +818,7 @@ const route=$('#route'),reviews=$('#reviews')
 ;(()=>{
 const lanes=[],palette=['#ffc4db','#94dafe','#b6efd9','#ffd69d','#cbbdff']
 for(let i=0;i<10;i++){
- const lane={offset:i*.371,items:[],speed:(19+(i*7)%13)}
+ const lane={offset:i*.371,items:[],speed:(19+(i*7)%13),velocity:0}
  lanes.push(lane)
  posts.filter((_,n)=>n%10===i).forEach(([quote,source,url],j)=>{
   const tweet=source.startsWith('@'),a=add(reviews,'a','arc','<b></b><span></span>')
@@ -826,13 +831,19 @@ for(let i=0;i<10;i++){
   a.href=tweet?url:url+'#:~:text='+encodeURIComponent(quote.slice(0,55))
   a.target='_blank';a.rel='noopener noreferrer'
   a.style.setProperty('--tint',palette[(i+j*3)%5])
-  a.onpointerenter=e=>{if(e.pointerType==='mouse')lane.hover=a}
-  a.onpointerleave=()=>lane.hover=null
-  a.onfocus=()=>lane.focus=a
+  a.draggable=false
+  a.onpointermove=e=>{
+   if(drag||motion.matches||e.pointerType!=='mouse'||lane.hover===a||(!e.movementX&&!e.movementY))return
+   lane.hover=a
+   lane.velocity=0
+   a.classList.add('hovering')
+  }
+  a.onpointerleave=()=>{a.classList.remove('hovering');if(lane.hover===a)lane.hover=null}
+  a.onfocus=()=>{if(a.matches(':focus-visible')){lane.focus=a;lane.velocity=0}}
   a.onblur=()=>lane.focus=null
   a.onclick=e=>{
-   if(dragged){e.preventDefault();dragged=false;return}
-   if(lastTouch&&!motion.matches&&!a.classList.contains('chosen')){
+   if(e.detail&&dragged){e.preventDefault();dragged=false;return}
+   if(e.detail&&lastTouch&&!motion.matches&&!a.classList.contains('chosen')){
     e.preventDefault();clearChoice();a.classList.add('chosen');lane.chosen=a
    }
   }
@@ -841,17 +852,65 @@ for(let i=0;i<10;i++){
 }
 function clearChoice(){for(const lane of lanes){lane.chosen?.classList.remove('chosen');lane.chosen=null}}
 let drag,lastTouch=false,dragged=false
+function finishDrag(e){
+ if(!drag||e&&drag.id!==e.pointerId)return
+ const {lane,last,velocity}=drag
+ lane.velocity=dragged&&e?.type==='pointerup'&&e.timeStamp-last<90?velocity:0
+ drag=null
+ reviews.classList.remove('dragging')
+}
+function laneAt(e){
+ const tile=e.target.closest('.arc')
+ if(tile)return lanes.find(l=>l.items.includes(tile))
+ return lanes[Math.floor((e.clientY-reviews.getBoundingClientRect().top)/pitch)]
+}
 document.addEventListener('pointerdown',e=>{
- dragged=false;lastTouch=e.pointerType==='touch'
+ if(!e.isPrimary||e.button!==0)return
+ dragged=false;lastTouch=e.pointerType!=='mouse'
  const tile=e.target.closest('.arc')
  if(!tile?.classList.contains('chosen'))clearChoice()
- if(tile&&!motion.matches)drag={x:e.clientX,lane:lanes.find(l=>l.items.includes(tile))}
+ if(motion.matches||!reviews.contains(e.target))return
+ const lane=laneAt(e)
+ if(!lane)return
+ lane.velocity=0
+ drag={id:e.pointerId,x:e.clientX,y:e.clientY,last:e.timeStamp,velocity:0,lane}
 })
 document.addEventListener('pointermove',e=>{
- if(!drag||e.clientX-drag.x<4)return
- dragged=true;drag.lane.offset+=(e.clientX-drag.x)/step;drag.x=e.clientX;paintRows(0)
+ if(!drag||drag.id!==e.pointerId)return
+ const dx=e.clientX-drag.x,dy=e.clientY-drag.y
+ if(!dragged){
+  if(Math.max(Math.abs(dx),Math.abs(dy))<7)return
+  if(Math.abs(dy)>Math.abs(dx)){finishDrag();dragged=true;return}
+  dragged=true
+  clearChoice()
+  const lane=drag.lane
+  lane.hover?.classList.remove('hovering')
+  lane.hover=null
+  lane.focus?.blur()
+  reviews.setPointerCapture(e.pointerId)
+  reviews.classList.add('dragging')
+ }
+ const ms=Math.max(1,e.timeStamp-drag.last)
+ const speed=Math.max(-2100,Math.min(2100,dx*1000/ms))
+ drag.velocity+=(speed-drag.velocity)*(1-Math.exp(-ms/40))
+ drag.lane.offset+=dx/step
+ drag.x=e.clientX
+ drag.last=e.timeStamp
 })
-for(const type of ['pointerup','pointercancel'])document.addEventListener(type,()=>drag=null)
+for(const type of ['pointerup','pointercancel'])document.addEventListener(type,finishDrag)
+reviews.addEventListener('lostpointercapture',e=>{if(e.target===reviews)finishDrag(e)})
+window.addEventListener('blur',()=>finishDrag())
+reviews.addEventListener('wheel',e=>{
+ if(motion.matches||drag||e.ctrlKey||Math.abs(e.deltaX)<=Math.abs(e.deltaY))return
+ const lane=laneAt(e)
+ if(!lane)return
+ e.preventDefault()
+ clearChoice()
+ lane.hover?.classList.remove('hovering')
+ lane.hover=null
+ lane.velocity=0
+ lane.offset-=e.deltaX*(e.deltaMode===1?16:e.deltaMode===2?w:1)/step
+},{passive:false})
 let step,w,h,pitch
 function measure(){
  w=reviews.clientWidth;h=reviews.clientHeight
@@ -868,10 +927,18 @@ function measure(){
 }
 function paintRows(dt){
  if(!w)return
+ for(const lane of lanes){
+  const active=lane.chosen||lane.focus||lane.hover
+  lane.activeHeight=active?.offsetHeight||0
+ }
  lanes.forEach((lane,i)=>{
   const active=lane.chosen||lane.focus||lane.hover
-  const activeHeight=active?.offsetHeight||0
-  if(!lane.hover&&!lane.focus&&!lane.chosen&&drag?.lane!==lane)lane.offset+=dt*lane.speed/1000/step
+  if(!active&&drag?.lane!==lane){
+   // Exponential decay keeps the glide consistent across screen refresh rates.
+   const decay=Math.exp(-dt/215)
+   lane.offset+=(lane.speed*dt/1000+(lane.velocity-lane.speed)*.215*(1-decay))/step
+   lane.velocity=lane.speed+(lane.velocity-lane.speed)*decay
+  }
   const count=lane.items.length
   lane.items.forEach((a,j)=>{
    const x=(((j+lane.offset+1)%count+count)%count-1)*step
@@ -881,7 +948,7 @@ function paintRows(dt){
    const y=4+i*pitch
    const open=lane.hover===a||lane.focus===a||lane.chosen===a
    const left=open?Math.max(0,Math.min(w-step+12,x)):x
-   const top=open?Math.max(0,Math.min(y,h-activeHeight-6)):y
+   const top=open?Math.max(0,Math.min(y,h-lane.activeHeight-6)):y
    a.style.transform='translate3d('+left+'px,'+top+'px,0)'
   })
  })
@@ -893,7 +960,15 @@ function roll(time){
  paintRows(Math.min(48,time-previous))
  previous=time;frameId=requestAnimationFrame(roll)
 }
-function restart(){cancelAnimationFrame(frameId);measure();frameId=requestAnimationFrame(roll)}
+function restart(){
+ cancelAnimationFrame(frameId)
+ finishDrag();clearChoice()
+ for(const lane of lanes){
+  lane.hover?.classList.remove('hovering')
+  lane.hover=null;lane.velocity=0
+ }
+ measure();frameId=requestAnimationFrame(roll)
+}
 motion.addEventListener('change',restart)
 const skillLink=$('#skillsNav'),shelf=$('#shelf'),catalog="Gemini\ngoogle-gemini/gemini-skills|Gemini skills|Build Gemini API apps and call models from the command line.\ngoogle-labs-code/stitch-skills|Stitch skills|Turn screen designs into components with Gemini CLI or Antigravity.\ngoogle/skills|Google skills|Browse Google product skills, including Gemini on Vertex AI.\nDesign\nLeonxlnx/taste-skill|Taste Skill|Art direction and visual hierarchy from references.\npbakaus/impeccable|Impeccable|Critique layouts and refine spacing, color and typography.\nnextlevelbuilder/ui-ux-pro-max-skill|UI/UX Pro Max|Explore palettes, type pairings and interface patterns.\nNutlope/hallmark|Hallmark|Choose a visual direction and review the result.\nanthropics/skills/tree/main/skills/frontend-design|Frontend Design|Build expressive, production-ready interfaces.\nVoltAgent/awesome-design-md|Awesome DESIGN.md|Browse design systems for your next project.\nheydamir/unslop|Unslop|Spot generic patterns and rework the design.\nvercel-labs/agent-skills|Web Design Guidelines|Review accessibility and usability.\njakubkrehel/skills|Jakub Krehel|Fine-tune typography, shadows and details.\nMotion\nemilkowalski/skills|Emil Kowalski|Make UI interactions feel responsive.\ngreensock/gsap-skills|GSAP|Choreograph timelines and scrolling scenes.\nnateherkai/scroll-craft|Scrollcraft|Build scroll-driven stories.\nLottieFiles/motion-design-skill|LottieFiles|Plan motion timing and choreography.\nmotiondivision/ai-kit|Motion AI Kit|Animate components and gestures.\nJakubantalik/transitions.dev|Transitions.dev|Explore transition patterns.\nNiazMorshed2007/reanimate|Reanimate|Study motion from an example.\nkylezantos/design-motion-principles|Design Motion Principles|Review animation choices and feedback.\noil-oil/oil-motion|Oil Motion|Connect motion to scrolling, touch and pointer input.\nscrolltide/ai-studio-skill|Scrolltide AI Studio|Plan cinematic web sequences.\nsystoai-design/astra-animation|Astra Animation|Compose cinematic product animation.\npradeepxkapoor/living-atlas|Living Atlas|Create illustrated ink and wash scenes.\n3D\nCloudAI-X/threejs-skills|Three.js|Build and light interactive 3D scenes.\ngokayfem/shader-skills|Shader Skills|Create procedural shader backgrounds.\nMoh4696/open-3d-skills|Open 3D|Design 3D scroll effects and camera rigs.\nEL4CTEO/blender-skills|Blender Skills|Plan camera movement and animation.\nremi-kailli/blender-procedural-animation-skill|Blender Procedural Animation|Script procedural motion in Blender.\nVideo\niart-ai/motion-skills|Motion Skills|Coordinate design, animation and video production.\nremotion-dev/skills|Remotion|Render video with React.\nheygen-com/hyperframes|HyperFrames|Create videos using web layouts and GSAP.\nVincentwei1021/video-shotcraft|Video Shotcraft|Plan product video shots.\nlatent-spaces/brag|Brag|Edit launch videos to a beat.\nalchaincyf/huashu-art-motion|Huashu Art Motion|Choose a motion art style.\nmromidev/claude-animated-shorts|Claude Animated Shorts|Combine illustrated characters with 3D scenes.\nTejashmakwana/motionmaxxing|Motionmaxxing|Polish motion and sound.\nadithya-s-k/manim_skill|Manim|Animate mathematical explanations.\nVector\nnolangz/pixel2motion|Pixel2Motion|Animate logos as SVGs.\nJDhruv14/line-art-animation|Line Art Animation|Animate hand-drawn lines.\nrossark0/rossark-motion-skill|Rossark Motion|Animate SVG artwork.\nrive-app/skills|Rive|Build interactive vector animations."
 const groups={}

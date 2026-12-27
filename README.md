@@ -34,7 +34,7 @@ Pick any locked element to save your guess for the next model. The prediction st
 
 **Grid** arranges elements by atomic number. Tap **Unlocked** to see just the five models, or search by name, symbol or number. Switch to **Table** and swipe sideways to see the traditional groups and periods.
 
-Tap a moving review once to expand it and again to open the source. With reduced motion enabled, the reviews appear in a scrollable list with direct links.
+Swipe a review row in either direction. It glides when you lift your finger, then eases back into the rightward loop. Tap a review once to expand it and again to open the source. With reduced motion enabled, the reviews appear in a scrollable list with direct links.
 
 ## Meet the calico
 
@@ -72,7 +72,7 @@ The model profiles link to Google announcements. The workflow pairings are sugge
 
 ## Community reviews
 
-The review wall cycles through 102 curated excerpts from Reddit and X. Hover over a tile or focus it with the keyboard to pause its row and read the excerpt. Follow the link for the original discussion.
+The review wall cycles through 102 curated excerpts from Reddit and X. Drag a row with the mouse or scroll horizontally on a trackpad. Hover over a tile or focus it with the keyboard to pause its row and read the excerpt. Follow the link for the original discussion.
 
 The collection includes praise, criticism, and mixed experiences. It is a manually selected snapshot, so it cannot establish overall user sentiment or model performance.
 
