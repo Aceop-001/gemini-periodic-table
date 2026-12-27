@@ -28,7 +28,9 @@ Pick any locked element to save your guess for the next model. The prediction st
 
 ### Inside the tiles
 
-Look for the battery above Li, the magnet above Fe and the ringed planet above Np. Each locked tile pairs its symbol with a small illustration. Open one to see the artwork up close and save a prediction. The five unlocked models keep their Gemini sparkles and names.
+Open a locked tile to inspect its photograph and save a prediction. The collection includes 88 photographs of specimens, sealed samples and gas discharges. The other 25 locked elements use symbols alone. The five unlocked models keep their Gemini sparkles and names.
+
+See [photo credits](SPECIMENS.md) for individual sources, authors and licenses. The photographs are stored locally for offline use.
 
 ### On your phone
 
