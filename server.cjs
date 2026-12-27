@@ -3,11 +3,9 @@ const tracks=new Set(['/assets/cupid.mp3','/assets/not-cute-anymore.mp3','/asset
 http.createServer((req,res)=>{
   const path=req.url.split('?')[0]
   const music=tracks.has(path)
-  const photo=/^\/assets\/specimens\/[A-Z][a-z]?\.webp$/.test(path)
-  const file=__dirname+(music||photo?path:'/index.html')
-  if(photo&&!fs.existsSync(file)){res.writeHead(404);res.end();return}
+  const file=__dirname+(music?path:'/index.html')
   res.writeHead(200,{
-    'Content-Type':music?'audio/mpeg':photo?'image/webp':'text/html; charset=utf-8',
+    'Content-Type':music?'audio/mpeg':'text/html; charset=utf-8',
     'Content-Length':fs.statSync(file).size,
     'Cache-Control':'no-store'
   })

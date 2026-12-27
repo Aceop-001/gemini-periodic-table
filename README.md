@@ -26,12 +26,6 @@ Pick any locked element to save your guess for the next model. The prediction st
 
 <p align="center"><a href="https://raw.githubusercontent.com/Aceop-001/gemini-periodic-table/main/assets/Gemini-Day-4K.png">Download the Day artwork in 4K</a> &nbsp; · &nbsp; 3840 × 2160</p>
 
-### Inside the tiles
-
-Open a locked tile to inspect its photograph and save a prediction. The collection includes 88 photographs of specimens, sealed samples and gas discharges. The other 25 locked elements use symbols alone. The five unlocked models keep their Gemini sparkles and names.
-
-See [photo credits](SPECIMENS.md) for individual sources, authors and licenses. The photographs are stored locally for offline use.
-
 ### On your phone
 
 | Element grid | Skills | Reviews |

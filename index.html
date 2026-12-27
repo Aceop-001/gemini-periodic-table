@@ -358,21 +358,6 @@ footer,.credits{flex-wrap:wrap}
   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.6Q4 4 6.3 5.4L15 10.7Q17 12 15 13.3L6.3 18.6Q4 20 4 17.4Z"/><rect x="17" y="5" width="3.6" height="14" rx="1.8"/></svg>
 </button></div></header><section id=shelf><div class=top><div class="cuddle"></div><div class="heading"><h2>Skills <svg viewBox="0 0 96 76"><use href="#bowtie"/></svg></h2><p>Copy a command, then run it in your project folder.</p></div><input type=search class=pill id=skillQuery aria-label="Search skills" placeholder="Search GitHub skills"></div><div id=filters></div><div id=repoList></div><dialog id=manual><form method="dialog"><button aria-label="Close">×</button></form><label>Copy this command<textarea readonly></textarea></label></dialog></section><section id=reviews aria-label="Gemini reviews from X and Reddit"></section>
 <style>
-/* Photographic specimen windows */
-#grid .cell:has(.mineral) b{position:absolute;bottom:2%;margin:0;font-size:clamp(14px,1.18cqw,19px);line-height:1.1}
-.cell .mineral{position:absolute;top:9%;height:60%;aspect-ratio:1;border-radius:50%;object-fit:cover;box-shadow:0 1px 3px #402b4838,0 0 0 1.5px #fff9;pointer-events:none;transition:transform .25s}
-#grid .cell:has(.mineral) :is(small,.lock){z-index:1;opacity:1;top:3%;background:var(--c);color:#523f50;border-radius:5px;padding:1px}
-#grid .cell:has(.mineral) small{left:3%}
-#grid .cell:has(.mineral) .lock{right:3%;box-sizing:content-box}
-.cell.inView:not(.dim) .mineral{animation:driftMini 7s ease-in-out var(--drift,0s) infinite}
-@keyframes driftMini{0%,50%,100%{translate:0}75%{translate:0 -4%}}
-.cell:is(:hover,:focus-visible,:active) .mineral{transform:scale(1.11)}
-#info .big:has(img){width:100%;height:auto;background:none;margin:14px auto}
-.big img{display:block;max-width:100%;max-height:36dvh;border-radius:16px}
-#info .credit{display:block;margin:8px auto;font-size:12px;color:var(--pink)}
-#specimenCredits{overflow-wrap:anywhere;font-size:14px}
-#specimenCredits li{margin-block:12px}
-@media(prefers-reduced-motion:reduce){.mineral{animation:none!important;transition:none!important}}
 .phoneViews{display:none}
 @media(pointer:coarse){
  button,a,.art{touch-action:manipulation}
@@ -510,97 +495,6 @@ footer,.credits{flex-wrap:wrap}
   </ul>
   <p>Rights to the music, recordings, and edits remain with their respective owners. This project grants no license to reuse the audio. Do not copy, redistribute, remix, or use these files commercially unless you have permission or applicable law allows it.</p>
   <p>For a missing credit or a removal request, <a href="#rightsContact" onclick="event.preventDefault();document.getElementById('rightsContact').focus()">contact the project creator</a>.</p>
-  <h3>Specimen photographs</h3>
-  <p>Photos from <a href="https://images-of-elements.com/">Chemical Elements — A Virtual Museum</a> and Wikimedia Commons via <a href="https://github.com/Bowserinator/Periodic-Table-JSON">Periodic Table JSON</a>. Images were resized and converted to WebP. Open a tile to see the full frame.</p>
-  <details id="specimenCredits"><summary>Photo credits and licenses (88)</summary><ul><li id="sample-Li"><a href="https://upload.wikimedia.org/wikipedia/commons/e/e2/0.5_grams_lithium_under_argon.jpg">Lithium (Li)</a> — Hi-Res Images of Chemical Elements, CC BY 3.0 <a href="https://creativecommons.org/licenses/by/3.0">License</a>, via Wikimedia Commons, <a href="https://images-of-elements.com/lithium.php">Original source</a></li>
-<li id="sample-Be"><a href="https://upload.wikimedia.org/wikipedia/commons/e/e2/Beryllium_%28Be%29.jpg">Beryllium (Be)</a> — Hi-Res Images of Chemical Elements, CC BY 3.0 <a href="https://creativecommons.org/licenses/by/3.0">License</a>, via Wikimedia Commons, <a href="https://images-of-elements.com/beryllium.php">Original source</a></li>
-<li id="sample-B"><a href="https://upload.wikimedia.org/wikipedia/commons/a/a2/Boron.jpg">Boron (B)</a> — Jurii, CC BY 3.0 <a href="https://creativecommons.org/licenses/by/3.0">License</a>, via Wikimedia Commons, <a href="https://images-of-elements.com/boron.php">Original source</a></li>
-<li id="sample-N"><a href="https://upload.wikimedia.org/wikipedia/commons/2/2d/Nitrogen-glow.jpg">Nitrogen (N)</a> — Jurii, CC BY 3.0 <a href="https://creativecommons.org/licenses/by/3.0">License</a>, via Wikimedia Commons, <a href="https://images-of-elements.com/nitrogen.php">Original source</a></li>
-<li id="sample-O"><a href="https://upload.wikimedia.org/wikipedia/commons/a/a0/Liquid_oxygen_in_a_beaker_%28cropped_and_retouched%29.jpg">Oxygen (O)</a> — Staff Sgt. Nika Glover, U.S. Air Force, Public domain, via Wikimedia Commons</li>
-<li id="sample-F"><a href="https://upload.wikimedia.org/wikipedia/commons/2/2c/Fluoro_liquido_a_-196%C2%B0C_1.jpg">Fluorine (F)</a> — Fulvio314, CC BY-SA 3.0 <a href="https://creativecommons.org/licenses/by-sa/3.0">License</a>, via Wikimedia Commons</li>
-<li id="sample-Na"><a href="https://upload.wikimedia.org/wikipedia/commons/2/27/Na_%28Sodium%29.jpg">Sodium (Na)</a> — The original uploader was Dnn87 at English Wikipedia., CC BY-SA 3.0 <a href="https://creativecommons.org/licenses/by-sa/3.0">License</a>, via Wikimedia Commons</li>
-<li id="sample-Mg"><a href="https://upload.wikimedia.org/wikipedia/commons/3/3f/Magnesium_crystals.jpg">Magnesium (Mg)</a> — Warut Roonguthai, CC BY-SA 3.0 <a href="https://creativecommons.org/licenses/by-sa/3.0">License</a>, via Wikimedia Commons</li>
-<li id="sample-Al"><a href="https://upload.wikimedia.org/wikipedia/commons/3/3e/Aluminium.jpg">Aluminium (Al)</a> — Jurii, CC BY 3.0 <a href="https://creativecommons.org/licenses/by/3.0">License</a>, via Wikimedia Commons, <a href="https://images-of-elements.com/aluminium.php">Original source</a> </li>
-<li id="sample-Si"><a href="https://upload.wikimedia.org/wikipedia/commons/2/2c/Silicon.jpg">Silicon (Si)</a> — Jurii, CC BY 3.0 <a href="https://creativecommons.org/licenses/by/3.0">License</a>, via Wikimedia Commons, <a href="https://images-of-elements.com/silicon.php">Original source</a></li>
-<li id="sample-P"><a href="https://upload.wikimedia.org/wikipedia/commons/6/6d/Phosphorus-purple.jpg">Phosphorus (P)</a> — Jurii, CC BY 3.0 <a href="https://creativecommons.org/licenses/by/3.0">License</a>, via Wikimedia Commons, <a href="https://images-of-elements.com/phosphorus.php">Original source</a></li>
-<li id="sample-S"><a href="https://upload.wikimedia.org/wikipedia/commons/2/23/Native_sulfur_%28Vodinskoe_Deposit%3B_quarry_near_Samara%2C_Russia%29_9.jpg">Sulfur (S)</a> — James St. John, CC BY 2.0 <a href="https://creativecommons.org/licenses/by/2.0">License</a>, via Wikimedia Commons</li>
-<li id="sample-Cl"><a href="https://upload.wikimedia.org/wikipedia/commons/9/9a/Chlorine-sample-flip.jpg">Chlorine (Cl)</a> — Benjah-bmm27, Public domain, via Wikimedia Commons</li>
-<li id="sample-K"><a href="https://upload.wikimedia.org/wikipedia/commons/b/b3/Potassium.JPG">Potassium (K)</a> — Dnn87, CC BY 3.0 <a href="https://creativecommons.org/licenses/by/3.0">License</a>, via Wikimedia Commons</li>
-<li id="sample-Ca"><a href="https://upload.wikimedia.org/wikipedia/commons/7/72/Calcium.jpg">Calcium (Ca)</a> — Jurii, CC BY 3.0 <a href="https://creativecommons.org/licenses/by/3.0">License</a>, via Wikimedia Commons, <a href="https://images-of-elements.com/calcium.php">Original source</a></li>
-<li id="sample-Sc"><a href="https://upload.wikimedia.org/wikipedia/commons/f/f5/Scandium%2C_Sc.jpg">Scandium (Sc)</a> — JanDerChemiker, CC BY-SA 3.0 <a href="https://creativecommons.org/licenses/by-sa/3.0">License</a>, via Wikimedia Commons</li>
-<li id="sample-Ti"><a href="https://upload.wikimedia.org/wikipedia/commons/e/ec/Titanium.jpg">Titanium (Ti)</a> — Hi-Res Images of Chemical Elements, CC BY 3.0 <a href="https://creativecommons.org/licenses/by/3.0">License</a>, via Wikimedia Commons, <a href="https://images-of-elements.com/titanium.php">Original source</a></li>
-<li id="sample-V"><a href="https://upload.wikimedia.org/wikipedia/commons/0/0a/Vanadium-pieces.jpg">Vanadium (V)</a> — Jurii, CC BY 3.0 <a href="https://creativecommons.org/licenses/by/3.0">License</a>, via Wikimedia Commons, <a href="https://images-of-elements.com/vanadium.php">Original source</a></li>
-<li id="sample-Cr"><a href="https://upload.wikimedia.org/wikipedia/commons/a/a1/Chromium.jpg">Chromium (Cr)</a> — Jurii, CC BY 3.0 <a href="https://creativecommons.org/licenses/by/3.0">License</a>, via Wikimedia Commons, <a href="https://images-of-elements.com/chromium.php">Original source</a></li>
-<li id="sample-Mn"><a href="https://upload.wikimedia.org/wikipedia/commons/6/64/Manganese_element.jpg">Manganese (Mn)</a> — W. Oelen, CC BY-SA 3.0 <a href="https://creativecommons.org/licenses/by-sa/3.0">License</a>, via Wikimedia Commons</li>
-<li id="sample-Fe"><a href="https://images-of-elements.com/iron-2.jpg">Iron (Fe)</a> — Chemical ELements A Virtual Museum, CC BY 3.0 <a href="https://creativecommons.org/licenses/by/3.0">License</a> <a href="https://images-of-elements.com/iron.php">Original source</a></li>
-<li id="sample-Co"><a href="https://upload.wikimedia.org/wikipedia/commons/6/62/Cobalt_ore_2.jpg">Cobalt (Co)</a> — Hi-Res Images of Chemical Elements, CC BY 3.0 <a href="https://creativecommons.org/licenses/by/3.0">License</a>, via Wikimedia Commons, <a href="https://images-of-elements.com/cobalt.php">Original source</a></li>
-<li id="sample-Ni"><a href="https://upload.wikimedia.org/wikipedia/commons/5/57/Nickel_chunk.jpg">Nickel (Ni)</a> — Materialscientist at English Wikipedia, CC BY-SA 3.0 <a href="https://creativecommons.org/licenses/by-sa/3.0">License</a>, via Wikimedia Commons</li>
-<li id="sample-Cu"><a href="https://upload.wikimedia.org/wikipedia/commons/f/f0/NatCopper.jpg">Copper (Cu)</a> — Native_Copper_Macro_Digon3.jpg: 'Jonathan Zander (Digon3)' derivative work: Materialscientist, CC BY-SA 2.5 <a href="https://creativecommons.org/licenses/by-sa/2.5">License</a>, via Wikimedia Commons</li>
-<li id="sample-Zn"><a href="https://upload.wikimedia.org/wikipedia/commons/b/ba/Zinc_%2830_Zn%29.jpg">Zinc (Zn)</a> — Hi-Res Images of Chemical Elements, CC BY 3.0 <a href="https://creativecommons.org/licenses/by/3.0">License</a>, via Wikimedia Commons, <a href="https://images-of-elements.com/zinc.php">Original source</a></li>
-<li id="sample-Ga"><a href="https://upload.wikimedia.org/wikipedia/commons/b/b1/Solid_gallium_%28Ga%29.jpg">Gallium (Ga)</a> — Hi-Res Images of Chemical Elements, CC BY 3.0 <a href="https://creativecommons.org/licenses/by/3.0">License</a>, via Wikimedia Commons, <a href="https://images-of-elements.com/gallium.php">Original source</a></li>
-<li id="sample-Ge"><a href="https://upload.wikimedia.org/wikipedia/commons/0/08/Polycrystalline-germanium.jpg">Germanium (Ge)</a> — Jurii, CC BY 3.0 <a href="https://creativecommons.org/licenses/by/3.0">License</a>, via Wikimedia Commons, <a href="https://images-of-elements.com/germanium.php">Original source</a></li>
-<li id="sample-As"><a href="https://upload.wikimedia.org/wikipedia/commons/3/3b/Arsenic_%2833_As%29.jpg">Arsenic (As)</a> — Hi-Res Images of Chemical Elements, CC BY 3.0 <a href="https://creativecommons.org/licenses/by/3.0">License</a>, via Wikimedia Commons, <a href="https://images-of-elements.com/arsenic.php">Original source</a></li>
-<li id="sample-Se"><a href="https://images-of-elements.com/selenium.php">Selenium (Se)</a> — Chemical Elements — A Virtual Museum, CC BY 3.0 <a href="https://creativecommons.org/licenses/by/3.0/">License</a></li>
-<li id="sample-Br"><a href="https://images-of-elements.com/bromine.php">Bromine (Br)</a> — Chemical Elements — A Virtual Museum, CC BY 3.0 <a href="https://creativecommons.org/licenses/by/3.0/">License</a></li>
-<li id="sample-Kr"><a href="https://images-of-elements.com/krypton.php">Krypton (Kr)</a> — Chemical Elements — A Virtual Museum, CC BY 3.0 <a href="https://creativecommons.org/licenses/by/3.0/">License</a></li>
-<li id="sample-Rb"><a href="https://images-of-elements.com/rubidium.php">Rubidium (Rb)</a> — Chemical Elements — A Virtual Museum, CC BY 3.0 <a href="https://creativecommons.org/licenses/by/3.0/">License</a></li>
-<li id="sample-Sr"><a href="https://images-of-elements.com/strontium.php">Strontium (Sr)</a> — Chemical Elements — A Virtual Museum, CC BY 3.0 <a href="https://creativecommons.org/licenses/by/3.0/">License</a></li>
-<li id="sample-Y"><a href="https://images-of-elements.com/yttrium.php">Yttrium (Y)</a> — Chemical Elements — A Virtual Museum, CC BY 3.0 <a href="https://creativecommons.org/licenses/by/3.0/">License</a></li>
-<li id="sample-Zr"><a href="https://images-of-elements.com/zirconium.php">Zirconium (Zr)</a> — Chemical Elements — A Virtual Museum, CC BY 3.0 <a href="https://creativecommons.org/licenses/by/3.0/">License</a></li>
-<li id="sample-Nb"><a href="https://images-of-elements.com/niobium.php">Niobium (Nb)</a> — Chemical Elements — A Virtual Museum, CC BY 3.0 <a href="https://creativecommons.org/licenses/by/3.0/">License</a></li>
-<li id="sample-Mo"><a href="https://images-of-elements.com/molybdenum.php">Molybdenum (Mo)</a> — Chemical Elements — A Virtual Museum, CC BY 3.0 <a href="https://creativecommons.org/licenses/by/3.0/">License</a></li>
-<li id="sample-Tc"><a href="https://images-of-elements.com/technetium.php">Technetium (Tc)</a> — Chemical Elements — A Virtual Museum, public domain</li>
-<li id="sample-Ru"><a href="https://upload.wikimedia.org/wikipedia/commons/a/a8/Ruthenium_crystal.jpg">Ruthenium (Ru)</a> — Hi-Res Images of Chemical Elements, CC BY 3.0 <a href="https://creativecommons.org/licenses/by/3.0">License</a>, via Wikimedia Commons, <a href="https://images-of-elements.com/ruthenium.php">Original source</a></li>
-<li id="sample-Rh"><a href="https://upload.wikimedia.org/wikipedia/commons/5/54/Rhodium_%28Rh%29.jpg">Rhodium (Rh)</a> — Hi-Res Images of Chemical Elements, CC BY 3.0 <a href="https://creativecommons.org/licenses/by/3.0">License</a>, via Wikimedia Commons, <a href="https://images-of-elements.com/rhodium.php">Original source</a></li>
-<li id="sample-Pd"><a href="https://upload.wikimedia.org/wikipedia/commons/d/d7/Palladium_%2846_Pd%29.jpg">Palladium (Pd)</a> — Hi-Res Images of Chemical Elements, CC BY 3.0 <a href="https://creativecommons.org/licenses/by/3.0">License</a>, via Wikimedia Commons, <a href="https://images-of-elements.com/palladium.php">Original source</a></li>
-<li id="sample-Ag"><a href="https://images-of-elements.com/silver.php">Silver (Ag)</a> — Chemical Elements — A Virtual Museum, CC BY 3.0 <a href="https://creativecommons.org/licenses/by/3.0/">License</a></li>
-<li id="sample-Cd"><a href="https://images-of-elements.com/cadmium-4.jpg">Cadmium (Cd)</a> — Chemical Elements A Virtual Museum under a CC BY 3.0 <a href="https://creativecommons.org/licenses/by/3.0/">License</a>, <a href="https://images-of-elements.com/cadmium.php">Original source</a></li>
-<li id="sample-In"><a href="https://images-of-elements.com/indium-2.jpg">Indium (In)</a> — Jurii, CC BY 3.0 <a href="https://creativecommons.org/licenses/by/3.0">License</a>, via Wikimedia Commons, <a href="http://images-of-elements.com/indium.php">Original source</a></li>
-<li id="sample-Sn"><a href="https://images-of-elements.com/tin.php">Tin (Sn)</a> — Chemical Elements — A Virtual Museum, CC BY 3.0 <a href="https://creativecommons.org/licenses/by/3.0/">License</a></li>
-<li id="sample-Sb"><a href="https://upload.wikimedia.org/wikipedia/commons/5/5c/Antimony-4.jpg">Antimony (Sb)</a> — Unknown author, CC BY 3.0 <a href="https://creativecommons.org/licenses/by/3.0">License</a>, via Wikimedia Commons, <a href="https://images-of-elements.com/antimony.php">Original source</a></li>
-<li id="sample-Te"><a href="https://images-of-elements.com/tellurium.php">Tellurium (Te)</a> — Chemical Elements — A Virtual Museum, CC BY 3.0 <a href="https://creativecommons.org/licenses/by/3.0/">License</a></li>
-<li id="sample-I"><a href="https://images-of-elements.com/iodine.php">Iodine (I)</a> — Chemical Elements — A Virtual Museum, CC BY 3.0 <a href="https://creativecommons.org/licenses/by/3.0/">License</a></li>
-<li id="sample-Xe"><a href="https://upload.wikimedia.org/wikipedia/commons/5/5d/Xenon-glow.jpg">Xenon (Xe)</a> — Jurii, CC BY 3.0 <a href="https://creativecommons.org/licenses/by/3.0">License</a>, via Wikimedia Commons, <a href="https://images-of-elements.com/xenon.php">Original source</a></li>
-<li id="sample-Cs"><a href="https://images-of-elements.com/caesium.php">Cesium (Cs)</a> — Chemical Elements — A Virtual Museum, CC BY 3.0 <a href="https://creativecommons.org/licenses/by/3.0/">License</a></li>
-<li id="sample-Ba"><a href="https://images-of-elements.com/barium.php">Barium (Ba)</a> — Chemical Elements — A Virtual Museum, CC BY 3.0 <a href="https://creativecommons.org/licenses/by/3.0/">License</a></li>
-<li id="sample-La"><a href="https://images-of-elements.com/lanthanum.php">Lanthanum (La)</a> — Chemical Elements — A Virtual Museum, CC BY 3.0 <a href="https://creativecommons.org/licenses/by/3.0/">License</a></li>
-<li id="sample-Ce"><a href="https://images-of-elements.com/cerium.php">Cerium (Ce)</a> — Chemical Elements — A Virtual Museum, CC BY 3.0 <a href="https://creativecommons.org/licenses/by/3.0/">License</a></li>
-<li id="sample-Pr"><a href="https://images-of-elements.com/praseodymium.php">Praseodymium (Pr)</a> — Chemical Elements — A Virtual Museum, CC BY 3.0 <a href="https://creativecommons.org/licenses/by/3.0/">License</a></li>
-<li id="sample-Nd"><a href="https://upload.wikimedia.org/wikipedia/commons/c/c9/Neodymium_%2860_Nd%29.jpg">Neodymium (Nd)</a> — Hi-Res Images of Chemical Elements, CC BY 3.0 <a href="https://creativecommons.org/licenses/by/3.0">License</a>, via Wikimedia Commons, <a href="https://images-of-elements.com/neodymium.php">Original source</a></li>
-<li id="sample-Sm"><a href="https://upload.wikimedia.org/wikipedia/commons/8/88/Samarium-2.jpg">Samarium (Sm)</a> — Unknown author, CC BY 1.0 <a href="https://creativecommons.org/licenses/by/1.0">License</a>, via Wikimedia Commons, <a href="https://images-of-elements.com/samarium.php">Original source</a></li>
-<li id="sample-Eu"><a href="https://upload.wikimedia.org/wikipedia/commons/6/6a/Europium.jpg">Europium (Eu)</a> — Jurii, CC BY 3.0 <a href="https://creativecommons.org/licenses/by/3.0">License</a>, via Wikimedia Commons, <a href="https://images-of-elements.com/europium.php">Original source</a></li>
-<li id="sample-Gd"><a href="https://images-of-elements.com/gadolinium.php">Gadolinium (Gd)</a> — Chemical Elements — A Virtual Museum, CC BY 3.0 <a href="https://creativecommons.org/licenses/by/3.0/">License</a></li>
-<li id="sample-Tb"><a href="https://upload.wikimedia.org/wikipedia/commons/9/9a/Terbium-2.jpg">Terbium (Tb)</a> — Unknown author, CC BY 1.0 <a href="https://creativecommons.org/licenses/by/1.0">License</a>, via Wikimedia Commons, <a href="https://images-of-elements.com/terbium.php">Original source</a></li>
-<li id="sample-Dy"><a href="https://images-of-elements.com/dysprosium.php">Dysprosium (Dy)</a> — Chemical Elements — A Virtual Museum, CC BY 3.0 <a href="https://creativecommons.org/licenses/by/3.0/">License</a></li>
-<li id="sample-Ho"><a href="https://upload.wikimedia.org/wikipedia/commons/0/0a/Holmium2.jpg">Holmium (Ho)</a> — Unknown author, CC BY 1.0 <a href="https://creativecommons.org/licenses/by/1.0">License</a>, via Wikimedia Commons, <a href="https://images-of-elements.com/holmium.php">Original source</a></li>
-<li id="sample-Er"><a href="https://images-of-elements.com/erbium.php">Erbium (Er)</a> — Chemical Elements — A Virtual Museum, CC BY 3.0 <a href="https://creativecommons.org/licenses/by/3.0/">License</a></li>
-<li id="sample-Tm"><a href="https://images-of-elements.com/thulium.php">Thulium (Tm)</a> — Chemical Elements — A Virtual Museum, CC BY 3.0 <a href="https://creativecommons.org/licenses/by/3.0/">License</a></li>
-<li id="sample-Yb"><a href="https://upload.wikimedia.org/wikipedia/commons/c/ce/Ytterbium-3.jpg">Ytterbium (Yb)</a> — Jurii, CC BY 1.0 <a href="https://creativecommons.org/licenses/by/1.0">License</a>, via Wikimedia Commons, <a href="https://images-of-elements.com/ytterbium.php">Original source</a></li>
-<li id="sample-Lu"><a href="https://images-of-elements.com/lutetium.php">Lutetium (Lu)</a> — Chemical Elements — A Virtual Museum, CC BY 3.0 <a href="https://creativecommons.org/licenses/by/3.0/">License</a></li>
-<li id="sample-Hf"><a href="https://images-of-elements.com/hafnium.php">Hafnium (Hf)</a> — Chemical Elements — A Virtual Museum, CC BY 3.0 <a href="https://creativecommons.org/licenses/by/3.0/">License</a></li>
-<li id="sample-Ta"><a href="https://images-of-elements.com/tantalum.php">Tantalum (Ta)</a> — Chemical Elements — A Virtual Museum, CC BY 3.0 <a href="https://creativecommons.org/licenses/by/3.0/">License</a></li>
-<li id="sample-W"><a href="https://upload.wikimedia.org/wikipedia/commons/c/c8/Tungsten_rod_with_oxidised_surface.jpg">Tungsten (W)</a> — Jurii, CC BY 1.0 <a href="https://creativecommons.org/licenses/by/1.0">License</a>, via Wikimedia Commons, <a href="https://images-of-elements.com/tungsten.php">Original source</a></li>
-<li id="sample-Re"><a href="https://images-of-elements.com/rhenium.php">Rhenium (Re)</a> — Chemical Elements — A Virtual Museum, CC BY 3.0 <a href="https://creativecommons.org/licenses/by/3.0/">License</a></li>
-<li id="sample-Os"><a href="https://images-of-elements.com/osmium.php">Osmium (Os)</a> — Chemical Elements — A Virtual Museum, CC BY 3.0 <a href="https://creativecommons.org/licenses/by/3.0/">License</a></li>
-<li id="sample-Ir"><a href="https://upload.wikimedia.org/wikipedia/commons/a/a8/Iridium-2.jpg">Iridium (Ir)</a> — Unknown author, CC BY 1.0 <a href="https://creativecommons.org/licenses/by/1.0">License</a>, via Wikimedia Commons, <a href="https://images-of-elements.com/iridium.php">Original source</a></li>
-<li id="sample-Pt"><a href="https://upload.wikimedia.org/wikipedia/commons/6/68/Platinum_crystals.jpg">Platinum (Pt)</a> — Periodictableru, CC BY 3.0 <a href="https://creativecommons.org/licenses/by/3.0">License</a>, via Wikimedia Commons</li>
-<li id="sample-Au"><a href="https://upload.wikimedia.org/wikipedia/commons/8/8a/Gold_%2879_Au%29.jpg">Gold (Au)</a> — Hi-Res Images of Chemical Elements, CC BY 3.0 <a href="https://creativecommons.org/licenses/by/3.0">License</a>, via Wikimedia Commons, <a href="https://images-of-elements.com/gold.php">Original source</a></li>
-<li id="sample-Hg"><a href="https://upload.wikimedia.org/wikipedia/commons/b/be/Hydrargyrum_%2880_Hg%29.jpg">Mercury (Hg)</a> — Hi-Res Images of Chemical Elements, CC BY 3.0 <a href="https://creativecommons.org/licenses/by/3.0">License</a>, via Wikimedia Commons, <a href="https://images-of-elements.com/mercury.php">Original source</a></li>
-<li id="sample-Tl"><a href="https://images-of-elements.com/thallium.php">Thallium (Tl)</a> — Chemical Elements — A Virtual Museum, CC BY 3.0 <a href="https://creativecommons.org/licenses/by/3.0/">License</a></li>
-<li id="sample-Pb"><a href="https://upload.wikimedia.org/wikipedia/commons/6/63/Lead-2.jpg">Lead (Pb)</a> — Chemical Elements, CC BY 3.0 <a href="https://creativecommons.org/licenses/by/3.0">License</a>, via Wikimedia Commons, <a href="https://images-of-elements.com/lead.php">Original source</a></li>
-<li id="sample-Bi"><a href="https://images-of-elements.com/bismuth.php">Bismuth (Bi)</a> — Chemical Elements — A Virtual Museum, CC BY 3.0 <a href="https://creativecommons.org/licenses/by/3.0/">License</a></li>
-<li id="sample-Ra"><a href="https://upload.wikimedia.org/wikipedia/commons/b/bb/Radium226.jpg">Radium (Ra)</a> — grenadier, CC BY 3.0 <a href="https://creativecommons.org/licenses/by/3.0">License</a>, via Wikimedia Commons</li>
-<li id="sample-Ac"><a href="https://upload.wikimedia.org/wikipedia/commons/2/27/Actinium_sample_%2831481701837%29.png">Actinium (Ac)</a> — Oak Ridge National Laboratory, CC BY 2.0 <a href="https://creativecommons.org/licenses/by/2.0">License</a>, via Wikimedia Commons, <a href="https://www.flickr.com/photos/oakridgelab/31481701837/">Original source</a></li>
-<li id="sample-Th"><a href="https://images-of-elements.com/thorium.php">Thorium (Th)</a> — Chemical Elements — A Virtual Museum, CC BY 3.0 <a href="https://creativecommons.org/licenses/by/3.0/">License</a></li>
-<li id="sample-Pa"><a href="https://upload.wikimedia.org/wikipedia/commons/a/af/Protactinium-233.jpg">Protactinium (Pa)</a> — ENERGY.GOV, Public domain, via Wikimedia Commons</li>
-<li id="sample-U"><a href="https://images-of-elements.com/uranium.php">Uranium (U)</a> — Chemical Elements — A Virtual Museum, CC BY 3.0 <a href="https://creativecommons.org/licenses/by/3.0/">License</a></li>
-<li id="sample-Np"><a href="https://upload.wikimedia.org/wikipedia/commons/e/e5/Neptunium2.jpg">Neptunium (Np)</a> — Los Alamos National Laboratory,, Public domain, via Wikimedia Commons</li>
-<li id="sample-Pu"><a href="https://upload.wikimedia.org/wikipedia/commons/0/0f/Plutonium_ring.jpg">Plutonium (Pu)</a> — Los Alamos National Laboratory, Attribution, via Wikimedia Commons</li>
-<li id="sample-Am"><a href="https://upload.wikimedia.org/wikipedia/commons/e/ee/Americium_microscope.jpg">Americium (Am)</a> — Bionerd, CC BY 3.0 <a href="https://creativecommons.org/licenses/by/3.0">License</a>, via Wikimedia Commons</li>
-<li id="sample-Bk"><a href="https://upload.wikimedia.org/wikipedia/commons/f/fc/Berkelium.jpg">Berkelium (Bk)</a> — ORNL, Department of Energy, Public domain, via Wikimedia Commons</li>
-<li id="sample-Cf"><a href="https://upload.wikimedia.org/wikipedia/commons/9/93/Californium.jpg">Californium (Cf)</a> — United States Department of Energy (see File:Einsteinium.jpg), Public domain, via Wikimedia Commons</li>
-<li id="sample-Es"><a href="https://upload.wikimedia.org/wikipedia/commons/5/55/Einsteinium.jpg">Einsteinium (Es)</a> — Haire, R. G., US Department of Energy.Touched up by Materialscientist at en.wikipedia., Public domain, via Wikimedia Commons</li>
-</ul></details>
   <h3>Artwork &amp; brands</h3>
   <p>Brand names and logos belong to their respective owners. The review icons come from <a href="https://simpleicons.org/">Simple Icons</a>.</p>
   <h3>Community posts &amp; external links</h3>
@@ -665,15 +559,6 @@ const $=s=>document.querySelector(s),grid=$('#grid'),modal=$('#modal'),search=$(
 const rows=['H He','Li Be B C N O F Ne','Na Mg Al Si P S Cl Ar','K Ca Sc Ti V Cr Mn Fe Co Ni Cu Zn Ga Ge As Se Br Kr','Rb Sr Y Zr Nb Mo Tc Ru Rh Pd Ag Cd In Sn Sb Te I Xe','Cs Ba 57-71 Hf Ta W Re Os Ir Pt Au Hg Tl Pb Bi Po At Rn','Fr Ra 89-103 Rf Db Sg Bh Hs Mt Ds Rg Cn Nh Fl Mc Lv Ts Og','La Ce Pr Nd Pm Sm Eu Gd Tb Dy Ho Er Tm Yb Lu','Ac Th Pa U Np Pu Am Cm Bk Cf Es Fm Md No Lr'],models={H:'Hydrogen',He:'Helium',C:'Carbon',Ne:'Neon',Ar:'Argon'}
 const colors='ffcbd7 ffdfbc fff0ac c4efd9 a8eee8 bfe5ff cbd6ff dfccff fbd4f2 ffbddd'.split(' '),families='Alkali metals|Alkaline earth metals|Transition metals|Post-transition metals|Metalloids|Nonmetals|Halogens|Noble gases|Lanthanides|Actinides'.split('|')
 const elementNames={"H":"Hydrogen","He":"Helium","Li":"Lithium","Be":"Beryllium","B":"Boron","C":"Carbon","N":"Nitrogen","O":"Oxygen","F":"Fluorine","Ne":"Neon","Na":"Sodium","Mg":"Magnesium","Al":"Aluminium","Si":"Silicon","P":"Phosphorus","S":"Sulfur","Cl":"Chlorine","Ar":"Argon","K":"Potassium","Ca":"Calcium","Sc":"Scandium","Ti":"Titanium","V":"Vanadium","Cr":"Chromium","Mn":"Manganese","Fe":"Iron","Co":"Cobalt","Ni":"Nickel","Cu":"Copper","Zn":"Zinc","Ga":"Gallium","Ge":"Germanium","As":"Arsenic","Se":"Selenium","Br":"Bromine","Kr":"Krypton","Rb":"Rubidium","Sr":"Strontium","Y":"Yttrium","Zr":"Zirconium","Nb":"Niobium","Mo":"Molybdenum","Tc":"Technetium","Ru":"Ruthenium","Rh":"Rhodium","Pd":"Palladium","Ag":"Silver","Cd":"Cadmium","In":"Indium","Sn":"Tin","Sb":"Antimony","Te":"Tellurium","I":"Iodine","Xe":"Xenon","Cs":"Caesium","Ba":"Barium","La":"Lanthanum","Ce":"Cerium","Pr":"Praseodymium","Nd":"Neodymium","Pm":"Promethium","Sm":"Samarium","Eu":"Europium","Gd":"Gadolinium","Tb":"Terbium","Dy":"Dysprosium","Ho":"Holmium","Er":"Erbium","Tm":"Thulium","Yb":"Ytterbium","Lu":"Lutetium","Hf":"Hafnium","Ta":"Tantalum","W":"Tungsten","Re":"Rhenium","Os":"Osmium","Ir":"Iridium","Pt":"Platinum","Au":"Gold","Hg":"Mercury","Tl":"Thallium","Pb":"Lead","Bi":"Bismuth","Po":"Polonium","At":"Astatine","Rn":"Radon","Fr":"Francium","Ra":"Radium","Ac":"Actinium","Th":"Thorium","Pa":"Protactinium","U":"Uranium","Np":"Neptunium","Pu":"Plutonium","Am":"Americium","Cm":"Curium","Bk":"Berkelium","Cf":"Californium","Es":"Einsteinium","Fm":"Fermium","Md":"Mendelevium","No":"Nobelium","Lr":"Lawrencium","Rf":"Rutherfordium","Db":"Dubnium","Sg":"Seaborgium","Bh":"Bohrium","Hs":"Hassium","Mt":"Meitnerium","Ds":"Darmstadtium","Rg":"Roentgenium","Cn":"Copernicium","Nh":"Nihonium","Fl":"Flerovium","Mc":"Moscovium","Lv":"Livermorium","Ts":"Tennessine","Og":"Oganesson"}
-const specimens=new Set(["Li","Be","B","N","O","F","Na","Mg","Al","Si","P","S","Cl","K","Ca","Sc","Ti","V","Cr","Mn","Fe","Co","Ni","Cu","Zn","Ga","Ge","As","Se","Br","Kr","Rb","Sr","Y","Zr","Nb","Mo","Tc","Ru","Rh","Pd","Ag","Cd","In","Sn","Sb","Te","I","Xe","Cs","Ba","La","Ce","Pr","Nd","Sm","Eu","Gd","Tb","Dy","Ho","Er","Tm","Yb","Lu","Hf","Ta","W","Re","Os","Ir","Pt","Au","Hg","Tl","Pb","Bi","Ra","Ac","Th","Pa","U","Np","Pu","Am","Bk","Cf","Es"])
-function elementArt(symbol,detail=false){
- if(!specimens.has(symbol))return detail?symbol:''
- return '<img '+(detail?'alt="'+symbol+' specimen"':'class="mineral" alt="" loading="lazy"')+' decoding="async" src="assets/specimens/'+symbol+'.webp">'
-}
-const artVisibilityObserver=new IntersectionObserver(entries=>{
- for(const e of entries)e.target.classList.toggle('inView',e.isIntersecting)
-})
-
 const tiles=[],tabs=[...document.querySelectorAll('.tabs button')]
 let mode=0,category=-1,marked=localStorage.prediction||'',visible=[]
 function add(parent,tag,cls,html){let el=document.createElement(tag);el.className=cls;el.innerHTML=html;parent.append(el);return el}
@@ -685,8 +570,7 @@ row.split(' ').forEach((s,j)=>{
 let c=j+1+(i>6?3:i===0&&j?16:i>0&&i<3&&j>1?10:0)
 if(s.includes('-')){add(grid,'div','range',s).style.gridArea=r+' / 3';n+=15;return}
 let f=i>6?i+1:c===18?7:c===17?6:[1,6,7,8,15,16,34].includes(n)?5:[5,14,32,33,51,52].includes(n)?4:c<3?c-1:c<=12?2:3
-let name=models[s],el=add(grid,'button','cell'+(name?' open':''),'<small>'+n+'</small>'+(name?'<svg class=gem><use href="#star"/></svg><strong>'+name+'</strong>':'<svg class=lock><use href="#pad"/></svg>'+elementArt(s)+'<b>'+s+'</b>'))
-if(specimens.has(s)){el.style.setProperty('--drift',-(n*1.37%6)+'s');artVisibilityObserver.observe(el)}
+let name=models[s],el=add(grid,'button','cell'+(name?' open':''),'<small>'+n+'</small>'+(name?'<svg class=gem><use href="#star"/></svg><strong>'+name+'</strong>':'<svg class=lock><use href="#pad"/></svg><b>'+s+'</b>'))
 el.style.gridArea=r+' / '+c;el.style.setProperty('--number',n);paint(el,f)
 let t={el,s,f,n,name};tiles.push(t);el.title=(name||s)+' · '+n+' · '+families[f]+(name?' · Unlocked':' · Locked');el.setAttribute('aria-label',el.title)
 el.onclick=()=>detail(t)
@@ -824,19 +708,8 @@ modal.scrollTop=0;syncMotion()
 
 function detail(t){if(t.name)return profile(order.indexOf(t));
 let title=t.name?'Gemini '+(t.s==='He'?'':'4 ')+t.name:t.s
-$('#info').innerHTML='<div class=big>'+elementArt(t.s,true)+'</div><small>'+t.s+' · Atomic number '+t.n+' · '+families[t.f]+'</small><h2>'+title+'</h2><p>'+(t.name?'Unlocked in this collection. This element inspired a Gemini model name.':'Locked in this collection. Would you choose '+t.s+' for the next Gemini model?')+'</p>'
+$('#info').innerHTML='<div class=big>'+(t.name?'<svg><use href="#star"/></svg>':t.s)+'</div><small>'+t.s+' · Atomic number '+t.n+' · '+families[t.f]+'</small><h2>'+title+'</h2><p>'+(t.name?'Unlocked in this collection. This element inspired a Gemini model name.':'Locked in this collection. Would you choose '+t.s+' for the next Gemini model?')+'</p>'
 paint($('.big'),t.f)
-if(specimens.has(t.s)){
- const link=add($('#info'),'a','credit','Photo source &amp; license')
- link.href='#legal'
- link.onclick=()=>{
-  modal.close()
-  window.addEventListener('hashchange',()=>{
-   $('#specimenCredits').open=true
-   $('#sample-'+t.s).scrollIntoView({block:'center'})
-  },{once:true})
- }
-}
 let a=$('#action')
 a.textContent=t.name?'Explore another model':marked===t.s?'Remove my pick':'Pick '+t.s+' next'
 a.onclick=()=>{if(t.name){let list=tiles.filter(x=>x.name);detail(list[(list.indexOf(t)+1)%5]);return}
