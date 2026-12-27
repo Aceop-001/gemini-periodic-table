@@ -2,6 +2,7 @@
 
 <p align="center">
   <strong><a href="https://gemini-periodic-table.vercel.app/">Open the table</a></strong> &nbsp; · &nbsp;
+  <a href="https://gemini-periodic-table.vercel.app/#solar">Solar System</a> &nbsp; · &nbsp;
   <a href="https://gemini-periodic-table.vercel.app/#skills">Browse skills</a> &nbsp; · &nbsp;
   <a href="https://gemini-periodic-table.vercel.app/#reviews">Read reviews</a> &nbsp; · &nbsp;
   <a href="#quick-start">Run locally</a> &nbsp; · &nbsp;
@@ -26,13 +27,19 @@ Pick any locked element to save your guess for the next model. The prediction st
 
 <p align="center"><a href="https://raw.githubusercontent.com/Aceop-001/gemini-periodic-table/main/assets/Gemini-Day-4K.png">Download the Day artwork in 4K</a> &nbsp; · &nbsp; 3840 × 2160</p>
 
+### Gemini Solar System
+
+[![Five model planets orbit the calico kitten in a star-filled sky](assets/solar.jpg)](https://gemini-periodic-table.vercel.app/#solar)
+
+Drag the sky to spin the five orbits. Tap a planet to open its model profile, or tap empty sky to send a shooting star across it. Choose **Slow**, **Normal** or **Fast** to change the pace. With reduced motion enabled, **Back** and **Forward** move the planets one step at a time.
+
 ### On your phone
 
 | Element grid | Skills | Reviews |
 | :---: | :---: | :---: |
 | [![Phone grid showing all five unlocked elements](assets/mobile-table.jpg)](assets/mobile-table.jpg) | [![Search and install controls on a phone](assets/mobile-skills.jpg)](assets/mobile-skills.jpg) | [![Scrolling review tiles on a phone](assets/mobile-reviews.jpg)](assets/mobile-reviews.jpg) |
 
-**Grid** arranges elements by atomic number. Tap **Unlocked** to see just the five models, or search by name, symbol or number. Switch to **Table** and swipe sideways to see the traditional groups and periods.
+**Grid** arranges elements by atomic number. Swipe across it to cycle through **All**, **Unlocked** and **Locked**, or search by name, symbol or number. Switch to **Table** and swipe sideways to glide across the traditional groups and periods. Touch the table to stop the glide.
 
 Swipe a review row in either direction. It glides when you lift your finger, then eases back into the rightward loop. Tap a review once to expand it and again to open the source. With reduced motion enabled, the reviews appear in a scrollable list with direct links.
 

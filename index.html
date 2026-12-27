@@ -346,7 +346,7 @@ footer,.credits{flex-wrap:wrap}
 @media(max-width:1100px){header{flex-wrap:wrap;justify-content:center}.tools{flex-wrap:wrap;justify-content:center}}
 @media(max-width:650px){header .tools .find{order:5;flex-basis:100%}#search{width:100%}#random{font-size:0;gap:0;padding:0 9px}}
 </style><main><header><h1><a id="home" href="#table" aria-label="Gemini periodic table home"><svg><use href="#star"/></svg>Gemini periodic table<svg class="bow" viewBox="0 0 96 76" aria-hidden="true"><use href="#bowtie"/></svg></a></h1>
-<div class=tools><a class=pill id=skillsNav href="#skills">Skills</a><a class=pill id=route href="#reviews">Reviews</a><div class=find><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg><input type=search id=search placeholder="Search elements" aria-label="Search elements"></div>
+<div class=tools><a class=pill id=skillsNav href="#skills">Skills</a><a class=pill id=route href="#reviews">Reviews</a><a id="solarNav" class="pill" href="#solar" aria-label="Gemini Solar System" title="Gemini Solar System"><svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><g transform="rotate(-28 16 16)" stroke="currentColor" stroke-width="1.7"><circle cx="16" cy="16" r="10" fill="#ffc1d8"/><ellipse cx="16" cy="16" rx="15" ry="4.5"/><path d="M9 13Q16 15 23 13" stroke="#fff5b9" stroke-width="3"/></g><path d="M25 0Q26 5 30 5Q26 6 25 10Q24 6 20 5Q24 5 25 0" fill="currentColor"/></svg><span>Solar System</span></a><div class=find><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg><input type=search id=search placeholder="Search elements" aria-label="Search elements"></div>
 <button class=pill id=random><svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.8" transform="rotate(-12)"><rect x="3" y="3" width="18" height="18" rx="4"/><path stroke-width="3" stroke-linecap="round" d="M8 8h0m8 0h0m-4 4h0m-4 4h0m8 0h0"/></svg>Surprise me</button>
 <button class=pill id=theme aria-label="Toggle color theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 14A9.5 9.5 0 1110 3a8 8 0 0011 11Z"/></svg></button>
 <button class="pill" id="music" type="button" aria-label="Play music">
@@ -432,11 +432,81 @@ footer,.credits{flex-wrap:wrap}
  h1,.reading h1{font-size:6.5vw}
 }
 </style>
+<style>
+header .pill,header #search{transition-property:color,background-color,box-shadow,transform}
+#solarNav{padding:0 12px;white-space:nowrap;color:var(--pink);text-decoration:none}
+#solarNav svg{width:23px;height:23px}
+@media(max-width:1399px){#solarNav span{display:none}#solarNav{padding:0;width:42px;justify-content:center;flex:none}}
+@media(min-width:1231px){
+ header h1{font-size:min(2.8vw,44px);white-space:nowrap}
+ #search{width:clamp(130px,11vw,186px)}
+ header .tools{gap:7px}
+}
+@media(min-width:1400px) and (max-width:1480px){header h1{font-size:2.6vw}header .tools{gap:5px}}
+@media(max-width:365px){#solarNav,#theme,#random,#music,#nextSong{min-width:36px;width:36px;padding:0;justify-content:center}header .tools{column-gap:3px}#skillsNav,#route{padding:0 4px}}
+@media(max-width:350px){header .tools{column-gap:2px}#solarNav,#theme,#random,#music,#nextSong{min-width:35px;width:35px}#skillsNav,#route{padding-inline:3px}}
+@media(max-width:960px){
+ .scroll,.tabs{touch-action:pan-y pinch-zoom;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+ .scroll{overflow-x:hidden}
+ .scroll:has(#grid:not(.compact)){overflow-x:auto;scrollbar-width:thin}
+ .scroll.swiping .cell{pointer-events:none}
+ .scroll.swiping{overflow-anchor:none}
+}
+#solar,.inSpace main>:not(header,#solar),.inSpace .find,.inSpace #random{display:none}
+.inSpace #solar{display:flex}
+.inSpace header{border:none}
+#solar{--sky:#4b498b;--haze:#d687b9;--mist:#ffdeea;--cloud:#a490d3;isolation:isolate;position:relative;overflow:hidden;flex-direction:column;align-items:center;color:#fff8fa;background:radial-gradient(ellipse at 48% 64%,#fff1be25,transparent 47%),radial-gradient(ellipse at 8% 25%,#9a7eff36,transparent 48%),linear-gradient(170deg,#201c49,var(--sky) 58%,var(--haze) 118%);border-radius:32px;border:1px solid #ffffff40;box-shadow:0 5px var(--line);height:clamp(640px,calc(100svh - 118px),1020px);margin-bottom:22px}
+body[data-look=blue] #solar{--sky:#164b89;--haze:#649fdf;--mist:#b1eaff;--cloud:#547ac2}
+body[data-look=night] #solar{--sky:#241c4b;--haze:#6259ac;--mist:#a69ae6;--cloud:#514288}
+body[data-look=rose] #solar{--sky:#753460;--haze:#fb87a6;--mist:#ffd4db;--cloud:#cb6f9b}
+#solar h2{font:normal clamp(36px,4.2vw,68px)/1.1 Georgia,serif;letter-spacing:-.05em;text-align:center;margin:clamp(22px,3.4vh,45px) 0 7px;color:#fff7ed}
+#solar p{font-size:15px;line-height:1.5;text-align:center;color:#ffeffa;margin:0 12px}
+#skyStars,.skyMist{position:absolute;inset:0;height:100%;width:100%;z-index:-1;pointer-events:none}
+#skyStars{opacity:.93}
+.skyMist{top:auto;height:28%;opacity:.78}
+#orbitField{width:100%;flex:1;position:relative;touch-action:pan-y pinch-zoom;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;cursor:grab}
+#orbitField:active{cursor:grabbing}
+.meteor{position:absolute;width:clamp(48px,10vw,120px);height:2px;border-radius:100%;background:linear-gradient(90deg,transparent,#ffe6ad);pointer-events:none;filter:drop-shadow(0 0 4px #ffd796)}
+.meteor:after{content:'';position:absolute;right:-5px;top:-5px;width:12px;height:12px;background:#fff9d8;clip-path:polygon(50% 0%,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0% 50%,38% 38%)}
+#orbitField .pathway{position:absolute;border:1px solid #ffe6fa55;border-radius:50%;pointer-events:none}
+#orbitField .pathway.lit{border-color:#fff8c9bc;box-shadow:0 0 12px #ffe3ac34,inset 0 0 12px #ffe3ac34}
+#sunKit{position:absolute;left:50%;top:50%;translate:-50% -50%;border-radius:50%;width:min(23%,30vh,232px);aspect-ratio:1;display:grid;place-items:center;background:radial-gradient(circle at 40% 30%,#fffde4,#ffdc8c 63%,#ff9e74);box-shadow:0 0 0 5px #fffac95c,0 0 0 15px #ffdb8730,0 0 56px #ffce7ebd,0 0 124px #ff9f743b}
+#sunKit:before{content:'';position:absolute;inset:-15%;background:repeating-conic-gradient(#ffe7a4aa 0 1deg,transparent 2deg 10deg);border-radius:50%;mask:radial-gradient(transparent 60%,black 61%,transparent 71%);animation:turnRecord 100s linear infinite}
+#sunKit .art{width:102%;height:100%;overflow:visible;position:relative}
+.planet{position:absolute;top:0;left:0;display:grid;justify-items:center;width:var(--size);height:var(--size);border-radius:50%;will-change:transform;color:white;min-width:44px;min-height:44px}
+.planet svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 0 14px var(--glow));transition:scale .24s ease}
+.planet:is(:hover,:focus-visible) svg{scale:1.12}
+.planet span{position:absolute;top:calc(100% + 5px);font-size:clamp(13px,1.15vw,18px);letter-spacing:.01em;font-weight:600;text-shadow:0 1px 4px #181134,0 0 9px #20133f;white-space:nowrap;pointer-events:none}
+.skyControls{display:flex;align-items:center;gap:5px;padding:4px;border:1px solid #ffe9ff61;border-radius:32px;background:#241942a6;color:white;margin:6px 0 22px}
+.skyControls button{height:38px;padding:0 16px;border-radius:24px;font-weight:600;font-size:14px;color:#fff}
+.skyControls button[aria-pressed=true]{background:#fff0fa;color:#74335f}
+@media(max-width:700px){
+ #solar{border-radius:23px;height:clamp(540px,calc(100svh - 144px),840px)}
+ #solar h2{font-size:clamp(28px,8.7vw,42px)}
+ #solar p{font-size:13px;max-width:280px}
+ #sunKit{width:23%}
+ .planet span{font-size:12px}
+ .skyControls{margin-bottom:16px}
+}
+@media(prefers-reduced-motion:reduce){#sunKit:before{animation:none}}
+</style>
+<section id="solar" aria-labelledby="spaceTitle">
+<svg id="skyStars" viewBox="0 0 1400 800" preserveAspectRatio="xMidYMid slice" fill="#fff5db" aria-hidden="true"></svg>
+<svg class="skyMist" viewBox="0 0 1400 220" preserveAspectRatio="none" aria-hidden="true">
+ <path fill="var(--mist)" opacity=".54" d="M0 10Q70 3 110 82Q199 68 227 133Q326 91 380 160Q450 138 540 211H890Q916 142 1015 151Q1056 87 1140 115Q1168 61 1243 68Q1300 1 1400 22V220H0Z"/>
+ <path fill="var(--cloud)" d="M0 43Q64 20 119 121Q193 108 217 173Q322 114 361 193Q416 164 507 220H0ZM1400 50Q1312 18 1280 119Q1200 101 1165 173Q1091 130 1037 197Q962 168 871 220H1400Z"/>
+ <path fill="var(--mist)" opacity=".83" d="M0 110Q83 91 126 175Q172 153 227 220H0ZM1400 92Q1319 77 1280 165Q1214 148 1172 220H1400Z"/>
+</svg>
+<h2 id="spaceTitle">Gemini Solar System</h2>
+<p>Drag the sky to spin the orbits. Pick a planet to explore its model.</p>
+<div id="orbitField"><div id="sunKit"></div></div>
+<div class="skyControls" role="group" aria-label="Orbit speed"><button value=".4">Slow</button><button value="1">Normal</button><button value="2.5">Fast</button></div>
+</section>
 <div id=mobile></div><div class=bar><div class=tabs><button>All <span>118</span></button><button>Unlocked <span>5</span></button><button>Locked <span>113</span></button></div><button id=pick>Which element is next? →</button></div>
 <div class="phoneViews" role="group" aria-label="Element layout">
   <button id="compactView" aria-pressed="true">Grid</button>
   <button id="classicView" aria-pressed="false">Table</button>
-  <span id="layoutHint">Atomic number order</span>
+  <span id="layoutHint">Swipe to filter</span>
 </div>
 <div class=scroll><div id=grid class="compact"><div id=hero>
 <svg class=art viewBox="0 0 180 160"><defs><linearGradient id="orb"><stop stop-color="#ef7ab3"/><stop offset="1" stop-color="#9073e8"/></linearGradient></defs><g fill="none" stroke="url(#orb)" stroke-width="3">
@@ -798,11 +868,101 @@ switcher.onclick=async()=>{
  finally{shifting=false}
 }
 let mq=matchMedia('(max-width:960px)')
+// Track only deliberate horizontal drags. Vertical scrolling and zoom stay native.
+function swipeSurface(surface,handlers){
+ let gesture=null,suppress=false
+ surface.addEventListener('pointerdown',e=>{
+  if(e.button!==0||!e.isPrimary)return
+  suppress=false
+  if(!handlers.enabled())return
+  gesture={id:e.pointerId,x:e.clientX,y:e.clientY,last:e.timeStamp,start:e.clientX,v:0,moving:false}
+  handlers.stop()
+ })
+ surface.addEventListener('pointermove',e=>{
+  const g=gesture
+  if(!g||e.pointerId!==g.id)return
+  const total=e.clientX-g.start,dy=e.clientY-g.y
+  if(!g.moving){
+   if(Math.max(Math.abs(total),Math.abs(dy))<8)return
+   if(Math.abs(dy)>Math.abs(total)){gesture=null;return}
+   surface.setPointerCapture(g.id)
+   suppress=g.moving=true
+   surface.classList.add('swiping')
+  }
+  const dx=e.clientX-g.x,ms=Math.max(1,e.timeStamp-g.last)
+  g.v+=(Math.max(-2200,Math.min(2200,dx*1000/ms))-g.v)*(1-Math.exp(-ms/40))
+  g.x=e.clientX;g.last=e.timeStamp
+  handlers.move(dx,total)
+ })
+ function finish(e){
+  if(e.type==='lostpointercapture'&&e.target!==surface)return
+  const g=gesture
+  if(!g||g.id!==e.pointerId)return
+  gesture=null
+  surface.classList.remove('swiping')
+  if(g.moving)handlers.release(g.x-g.start,e.timeStamp-g.last<90?g.v:0,e.type!=='pointerup')
+ }
+ for(const type of ['pointerup','pointercancel','lostpointercapture'])surface.addEventListener(type,finish)
+ surface.addEventListener('click',e=>{
+  if(suppress&&e.detail){e.preventDefault();e.stopImmediatePropagation();suppress=false}
+ },true)
+}
+const tableViewport=grid.parentElement
+let coast=0,slide
+function stopTable(){
+ cancelAnimationFrame(coast)
+ slide?.cancel()
+ grid.style.translate=''
+}
+function panTable(dx){
+ const before=tableViewport.scrollLeft
+ tableViewport.scrollLeft-=dx
+ return before!==tableViewport.scrollLeft
+}
+function glideTable(v){
+ let last=performance.now()
+ function tick(now){
+  const dt=Math.max(1,Math.min(45,now-last));last=now
+  const decay=Math.exp(-dt/230)
+  if(Math.abs(v)>8&&panTable(v*.23*(1-decay))){
+   v*=decay;coast=requestAnimationFrame(tick)
+  }
+ }
+ coast=requestAnimationFrame(tick)
+}
+function swipeFilters(surface){
+ const compact=()=>surface!==tableViewport||grid.classList.contains('compact')
+ swipeSurface(surface,{
+  enabled:()=>mq.matches,
+  stop:stopTable,
+  move(dx,total){
+   if(!compact())panTable(dx)
+   else if(!motion.matches)grid.style.translate=Math.max(-120,Math.min(120,total*.48))+'px'
+  },
+  release(total,v,cancelled){
+   if(!compact()){
+    if(!cancelled&&!motion.matches)glideTable(v)
+    return
+   }
+   const commit=!cancelled&&(Math.abs(total)>Math.min(75,innerWidth*.16)||Math.abs(total)>18&&Math.abs(v)>380)
+   const dir=Math.sign(total)
+   if(commit)tabs[(mode-dir+3)%3].click()
+   const from=commit?-dir*65:parseFloat(grid.style.translate)||0
+   grid.style.translate=''
+   if(!motion.matches)slide=grid.animate([{translate:from+'px',opacity:commit ? .45 : 1},{translate:'0px',opacity:1}],{duration:270,easing:'cubic-bezier(.18,.8,.28,1)'})
+  }
+ })
+}
+swipeFilters(tableViewport)
+swipeFilters($('.tabs'))
+mq.addEventListener('change',stopTable)
+motion.addEventListener('change',stopTable)
 function setLayout(compact){
+ stopTable()
  grid.classList.toggle('compact',compact)
  $('#compactView').setAttribute('aria-pressed',compact)
  $('#classicView').setAttribute('aria-pressed',!compact)
- $('#layoutHint').textContent=compact?'Atomic number order':'Swipe sideways to explore'
+ $('#layoutHint').textContent=compact?'Swipe to filter':'Swipe sideways to explore'
  grid.parentElement.scrollLeft=0
 }
 $('#compactView').onclick=()=>setLayout(true)
@@ -1101,7 +1261,149 @@ for(const name of ['All',...Object.keys(groups)]){
  }
 }
 query.oninput=showRepos;showRepos()
+const field=$('#orbitField'),sun=$('#sunKit')
+field.addEventListener('click',e=>{
+ if(e.target!==field||motion.matches)return
+ const box=field.getBoundingClientRect()
+ const star=add(field,'i','meteor','')
+ star.style.left=(e.clientX-box.left)+'px'
+ star.style.top=(e.clientY-box.top)+'px'
+ const direction=e.clientX-box.left<box.width/2?1:-1
+ const path=direction===1?'rotate(26deg)':'rotate(154deg)'
+ star.animate([
+  {transform:path+' translateX(-130%)',opacity:0},
+  {opacity:1,offset:.24},
+  {transform:path+' translateX(125%)',opacity:0}
+ ],{duration:820,easing:'ease-out'}).onfinish=()=>star.remove()
+})
+const explorer=mascot.cloneNode(true)
+explorer.setAttribute('aria-label','Pet the solar kitten')
+sun.append(explorer)
+artVisibility.observe(explorer)
+const paletteByModel=[
+ ['H','#fff3cc','#ff8878','#a13465',.61,0,1],
+ ['He','#dcfff7','#53c6de','#374398',.78,1.19,.88],
+ ['C','#fff1ed','#b18bf6','#553393',.97,2.51,1.2],
+ ['Ne','#fffbbe','#ef73ca','#7a2995',.69,3.84,.9],
+ ['Ar','#eeffd4','#50d6af','#20588b',.9,5.08,1.06]
+]
+function worldArt(symbol,light,mid,deep){
+ const id='sphere'+symbol
+ const ring=symbol==='C'||symbol==='Ar'
+ const band=(front)=>'<path d="M-14 50A64 15 0 0 '+(front?0:1)+' 114 50" fill="none" stroke="'+light+'" stroke-width="6" opacity=".9"/><path d="M-20 50A70 19 0 0 '+(front?0:1)+' 120 50" fill="none" stroke="'+mid+'" stroke-width="2"/>'
+ const tilt={H:-13,He:28,C:-19,Ne:12,Ar:20}[symbol]
+ const texture={
+  H:'<path d="M-5 20Q25 10 59 25T110 18M-5 56Q42 44 65 57T109 50M10 76Q37 68 94 81" fill="none" stroke-width="9"/><ellipse cx="59" cy="56" rx="12" ry="6"/>',
+  He:'<path d="M-4 35Q9 23 23 32T53 29T91 34T120 25M1 65Q22 51 44 61T87 55T105 60" fill="none" stroke-width="10"/>',
+  C:'<circle cx="27" cy="27" r="10"/><circle cx="65" cy="58" r="14"/><circle cx="75" cy="30" r="5"/><circle cx="39" cy="74" r="6"/><circle cx="49" cy="37" r="4"/>',
+  Ne:'<path d="M0 16Q17 53 49 27T96 29M-3 51Q24 80 59 50T112 50M7 78Q26 95 56 71T103 74" fill="none" stroke-width="6"/>',
+  Ar:'<path d="M9 12L34 19L41 37L25 53L22 76L7 60ZM66 8L52 31L69 44L95 37L98 18ZM53 68L77 57L89 82L64 97Z"/>'
+ }[symbol]
+ return `<svg viewBox="0 0 100 100" aria-hidden="true">
+ <defs>
+ <radialGradient id="${id}" cx="30%" cy="24%" r="78%"><stop stop-color="${light}"/><stop offset=".52" stop-color="${mid}"/><stop offset="1" stop-color="${deep}"/></radialGradient>
+ <clipPath id="cut${symbol}"><circle cx="50" cy="50" r="47"/></clipPath></defs>
+ <g transform="rotate(${tilt} 50 50)">
+ ${ring?band(false):''}
+ <circle cx="50" cy="50" r="47" fill="url(#${id})" stroke="${light}" stroke-width="2"/>
+ <g clip-path="url(#cut${symbol})" fill="${light}" stroke="${light}" opacity=".38">${texture}</g>
+ <path d="M14 38Q20 16 43 12" stroke="white" stroke-linecap="round" stroke-width="4" opacity=".63" fill="none"/>
+ ${ring?band(true):''}</g></svg>`
+}
+const worlds=paletteByModel.map(([symbol,light,mid,deep,distance,angle,scale])=>{
+ const t=tiles.find(item=>item.s===symbol)
+ const path=add(field,'div','pathway','')
+ const planet=add(field,'button','planet',worldArt(symbol,light,mid,deep)+'<span>'+t.name+'</span>')
+ planet.style.setProperty('--glow',mid+'75')
+ planet.setAttribute('aria-label','Open '+t.name+' profile')
+ planet.onclick=()=>detail(t)
+ for(const event of ['pointerenter','focus'])planet.addEventListener(event,()=>path.classList.add('lit'))
+ for(const event of ['pointerleave','blur'])planet.addEventListener(event,()=>path.classList.remove('lit'))
+ return {planet,path,distance,angle,scale}
+})
+const sky=$('#skyStars')
+let seed=12
+function rand(){seed=seed*16807%2147483647;return seed/2147483647}
+sky.innerHTML=Array.from({length:360},(_,i)=>{
+ const x=rand()*1400,y=rand()*800,r=rand()*1.65+.25
+ return i%12?'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" opacity="'+(.25+rand()*.75)+'"/>':
+ '<path transform="translate('+x+' '+y+') scale('+(.35+rand())+')" d="M0 -9Q1 -1 7 0Q1 1 0 9Q-1 1 -7 0Q-1 -1 0 -9" fill="#ffe6aa"/>'
+}).join('')
+let rotation=-.58,spin=0,solarRate=1,orbitFrame,orbitTime=0,fieldWidth=0,fieldHeight=0
+function positionWorlds(){
+ for(const item of worlds){
+  const a=rotation+item.angle
+  const x=fieldWidth/2+item.rx*Math.cos(a)
+  const y=fieldHeight/2+item.ry*Math.sin(a)-6
+  item.planet.style.transform='translate3d('+x+'px,'+y+'px,0) translate(-50%,-50%)'
+ }
+}
+function measureSpace(){
+ fieldWidth=field.clientWidth;fieldHeight=field.clientHeight
+ if(!fieldWidth)return
+ const size=Math.max(44,Math.min(98,fieldWidth*.105,fieldHeight*.15))
+ sun.style.width=Math.min(fieldWidth*.22,fieldHeight*.26,205)+'px'
+ for(const item of worlds){
+  item.rx=(fieldWidth/2-Math.max(48,size*.95))*item.distance
+  item.ry=(fieldHeight/2-size*.59-23)*(.38+.62*item.distance)
+  Object.assign(item.path.style,{width:item.rx*2+'px',height:item.ry*2+'px',left:fieldWidth/2-item.rx+'px',top:fieldHeight/2-item.ry-6+'px'})
+  item.planet.style.setProperty('--size',size*item.scale+'px')
+ }
+ positionWorlds()
+}
+new ResizeObserver(measureSpace).observe(field)
+function orbitTick(now){
+ const dt=orbitTime?Math.min(50,now-orbitTime):0
+ orbitTime=now
+ if(!field.classList.contains('swiping')&&!modal.open&&!field.querySelector('.planet:focus-visible,.planet:active')&&
+   !(matchMedia('(hover:hover)').matches&&field.querySelector('.planet:hover'))){
+  rotation+=dt*(solarRate*.000081+spin)
+  spin*=Math.exp(-dt/340)
+  positionWorlds()
+ }
+ if(!motion.matches&&(solarRate||Math.abs(spin)>.00001))orbitFrame=requestAnimationFrame(orbitTick)
+}
+function startSpace(){
+ cancelAnimationFrame(orbitFrame);orbitTime=0
+ if(!document.body.classList.contains('inSpace')||document.hidden)return
+ measureSpace()
+ if(!motion.matches)orbitFrame=requestAnimationFrame(orbitTick)
+}
+const controls=[...document.querySelectorAll('.skyControls button')]
+function setRate(rate){
+ solarRate=rate;spin=0
+ controls.forEach(btn=>btn.setAttribute('aria-pressed',Number(btn.value)===rate))
+ startSpace()
+}
+for(const btn of controls)btn.onclick=()=>{
+ if(motion.matches&&Number(btn.value)){rotation+=Number(btn.value)*.35;positionWorlds();return}
+ setRate(Number(btn.value))
+}
+function spaceMotion(){
+ controls[0].textContent=motion.matches?'Back':'Slow'
+ controls[1].textContent=motion.matches?'Forward':'Normal'
+ controls[2].hidden=motion.matches
+ controls[0].value=motion.matches?-1:.4
+ if(motion.matches){controls.forEach(b=>b.removeAttribute('aria-pressed'));spin=0;startSpace()}
+ else setRate(1)
+}
+spaceMotion()
+motion.addEventListener('change',spaceMotion)
+document.addEventListener('visibilitychange',startSpace)
+swipeSurface(field,{
+ enabled:()=>true,
+ stop(){spin=0},
+ move(dx){rotation+=dx*4/fieldWidth;positionWorlds()},
+ release(total,v,cancelled){spin=cancelled||motion.matches||!solarRate?0:v*.003/fieldWidth;startSpace()}
+})
 function changePage(){
+ const space=location.hash==="#solar"
+ document.body.classList.toggle("inSpace",space)
+ const solarNav=$("#solarNav")
+ solarNav.href=space?"#table":"#solar"
+ solarNav.title=space?"Back to table":"Gemini Solar System"
+ solarNav.setAttribute("aria-label",solarNav.title)
+ solarNav.querySelector("span").textContent=space?"← Table":"Solar System"
  if(guide.open)guide.close()
  const on=location.hash==='#reviews',skills=location.hash==='#skills'
  document.body.classList.toggle('reading',on)
@@ -1110,8 +1412,8 @@ function changePage(){
  document.body.classList.toggle('legal',legal)
  route.href=on?'#table':'#reviews';route.textContent=on?'← Table':'Reviews'
  skillLink.href=skills?'#table':'#skills';skillLink.textContent=skills?'← Table':'Skills'
- document.title=(on?'Reviews · ':skills?'Skills · ':legal?'Legal & credits · ':'')+'Gemini periodic table'
- window.scrollTo(0,0);restart();syncMotion()
+ document.title=space?"Gemini Solar System":(on?'Reviews · ':skills?'Skills · ':legal?'Legal & credits · ':'')+'Gemini periodic table'
+ window.scrollTo(0,0);restart();syncMotion();startSpace()
 }
 addEventListener('hashchange',changePage);changePage()
 
