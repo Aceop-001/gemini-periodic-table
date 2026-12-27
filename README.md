@@ -26,10 +26,6 @@ Pick any locked element to save your guess for the next model. The prediction st
 
 <p align="center"><a href="https://raw.githubusercontent.com/Aceop-001/gemini-periodic-table/main/assets/Gemini-Day-4K.png">Download the Day artwork in 4K</a> &nbsp; · &nbsp; 3840 × 2160</p>
 
-### The illustrated elements
-
-Each of the 118 tiles pairs a chemical symbol and full name with a small character. Look for the lithium battery, the iron magnet and the gold coin. Hover or use keyboard focus to see a wink. Open a locked tile to see its portrait and save your prediction. The five Gemini sparkles open model profiles.
-
 ### On your phone
 
 | Element grid | Skills | Reviews |
